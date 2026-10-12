@@ -5,7 +5,9 @@
 This is a **category-neutral service-site architecture**, not a visual design or a claim that all Indian users behave alike. It defines the structure that a specific product should configure with its validated user goals, language coverage, regulatory obligations, and support operations.
 
 **Primary source of truth:** `indian-ux-framework.md` (**UXF**).  
-**Context and guardrails:** `indian-digital-culture-framework.md` (**DCF**) and `Indian Digital Context Behavioural Foundations for Design.md` (**IDC**).
+**Context and guardrails:** `indian-digital-culture-framework.md` (**DCF**) and `Indian Digital Context  Behavioural Foundations for Design.md` (**IDC**).
+
+This document intentionally uses those three top-level files as its canonical source set. It does not mix in the alternate `changes/` copies or `Indian-Digital-Context-Behavioural-Foundations-for-Design.md`; those files differ and should be formally promoted before they replace a source of truth.
 
 The documents support firm architecture decisions about mobile-first access, task-first organization, language access, verifiable trust, contextual help, and accessibility. They do **not** establish a universal set of tasks, a default language, an authentication method, a regional persona, or a desktop navigation pattern. Bracketed labels below must be replaced only after product research.
 
@@ -15,7 +17,7 @@ Decision status:
 - **Validate** — moderate, context-specific, or a UXF-based IA implementation inference.
 - **Conditional** — include only when the product/service genuinely supports it.
 
-## 1. Sitemap
+## Sitemap
 
 `{locale}` is an architectural layer, not a single translation page. Every critical route—including errors, recovery, account access, privacy, support, and trust information—has an equivalent localized route or a clearly disclosed availability state.
 
@@ -27,7 +29,7 @@ flowchart TB
     G --> TL[Task landing]
     TL --> ST[Start or resume task]
     ST --> RV[Review and confirm]
-    RV --> O[Outcome, record, receipt or recovery]
+    RV --> O[Outcome, record or receipt where applicable, or recovery]
 
     R --> S[Search]
     S --> SR[Results]
@@ -39,9 +41,8 @@ flowchart TB
     HP --> HPD[Privacy, data and safety]
     HP --> HT[Troubleshooting]
     HP --> HC[Contact support]
-    HP --> HCS[My support cases]
 
-    R -. Validate: public trust and service information .-> TS[Trust and service information]
+    R -. Validate: public trust information .-> TS[Trust & verification]
     TS --> TV[Operator / affiliation verification where applicable]
     TS --> TSD[Privacy and data-use explanation]
     TS --> TF[Fees, eligibility and terms where applicable]
@@ -66,20 +67,20 @@ flowchart TB
 
 - **Tasks** is a directory of validated user goals, not internal departments, teams, product lines, or policy categories.
 - A task landing page owns its requirements, start/resume state, help, review, receipt, and recovery. That prevents users from having to reconstruct a journey across unrelated parts of the site.
-- A public `Trust and service information` route is a **Validate** IA pattern for services where people need a durable verification/recourse destination. It is not a substitute for showing relevant, verifiable trust information at the moment of choice or action.
-- Public Help remains accessible without an account. `My support cases` is an **if applicable** authenticated route when it contains personal information.
+- A public `Trust & verification` route is a **Validate** IA pattern for services where people need a durable verification/recourse destination. It is not a substitute for showing relevant, verifiable trust information at the moment of choice or action.
+- Public Help remains accessible without an account. Support-case history, where it exists, has one authenticated home under Account/access.
 - `Fees, eligibility, terms, service status, records, or complaint paths` appear only where the real product has them. The structure reserves a clear home for them; it does not invent a financial or regulated service.
 
 ### Sitemap decision register
 
 | Decision | Research source | UX reasoning | Tradeoff | Mobile impact | Accessibility impact |
 |---|---|---|---|---|---|
-| **Required — apply the language layer to every critical route.** | UXF §§4.3, 7.1–7.2 | Language affects whether a user can understand a task, recover access, control data, or get help. | Complete localized route parity has content and operational cost; explicitly disclose genuinely unavailable content. | Prevents a mobile-only user from reaching a different-language dead end. | Correct route/content language supports suitable screen-reader pronunciation. |
+| **Validate — apply the language layer consistently to every critical route.** | UXF §§4.3, 7.1–7.2; cross-route consistency is an IA inference | Language affects whether a user can understand a task, recover access, control data, or get help. | Complete localized route parity has content and operational cost; explicitly disclose genuinely unavailable content. | Prevents a mobile-only user from reaching a different-language dead end. | Correct route/content language supports suitable screen-reader pronunciation. |
 | **Required — make each task landing own its applicable requirements, progress, review, outcome, Help, and recovery.** | UXF §§1.2, 2.3, 3.2–3.3 | Keeping a journey together prevents hidden steps and gives users contextual help and an escape route. | Product teams must coordinate one canonical task model rather than split it across department pages. | Preserves a short, stateful mobile journey. | One clear heading/step structure makes the active task understandable to assistive technology. |
 | **Validate — maintain public Help and a protected support-case history when the product has cases.** | UXF §§1.2, 9.1–9.3; UXF §1.3; protected-history separation is an IA inference | People need Help even if they cannot sign in, while case history and personal context need account protection. | Two access states need clear boundary labels and secure handling. | Prevents access failure from blocking support on a phone. | Public recovery remains reachable; protected routes have a clear accessible sign-in/recovery path. |
 | **Validate — give verification, privacy/data explanation, and recourse a public information home when the service warrants it.** | UXF §§1.1–1.3; DCF §§2.1–2.3; route placement is an IA inference | Users may need a durable way to verify the service and understand accountability outside a single task. | The route must stay factual and maintainable; it cannot compensate for missing in-flow disclosures. | Keeps essential information reachable without desktop or a heavy homepage. | Use plain text links, semantic sections, and explicit relationships rather than logo- or colour-only signals. |
 
-## 2. Navigation architecture
+## 1. Navigation architecture
 
 ### Navigation model
 
@@ -88,7 +89,7 @@ flowchart TB
     U[Global / contextual access] --> L[Language: current selection and switch]
     U --> Q[Get help]
     U --> X[Account / access if offered]
-    U --> V[Trust / verification information where applicable]
+    U --> V[Trust & verification where applicable]
 
     P[Persistent mobile primary navigation: 3–5 validated user tasks] --> PT1[Top task 1]
     P --> PT2[Top task 2]
@@ -119,7 +120,7 @@ flowchart TB
 | **Required — task-local back, cancel, confirmation, and recovery.** | UXF §2.3; UXF §1.2 | A user must be able to leave, correct, or understand an irreversible step without a dead end. | Confirmations add a step; reserve them for genuinely irreversible or high-consequence actions. | Keep these routes within the active flow, not in an unreachable global menu. | Use explicit text/action names and programmatic status updates; never signal success/error by colour alone. |
 | **Validate — use an overflow/More destination only for genuinely low-frequency secondary routes.** | UXF §§2.1–2.2 support shallow/familiar navigation; no source specifies overflow behaviour. | It preserves the five-route mobile ceiling without hiding core work. | A “More” layer can conceal content; analytics and task research must prove its contents are secondary. | Never put Help, language, account recovery, or a primary task only in overflow. | The overflow must be a labeled, keyboard-operable navigation control with an announced expanded state. |
 
-## 3. Account architecture
+## 2. Account architecture
 
 ### Account hierarchy
 
@@ -154,7 +155,7 @@ flowchart TB
 | **Required — when the service sends notifications, provide notification preferences.** | UXF §8.3 | Important notices need a durable settings home; notification overload must be controllable. | More settings can create complexity; group by purpose and disclose advanced choices progressively. | Users can manage alerts from the same device where they receive them. | Use text labels for each notification type and do not rely on a colour/state cue alone. |
 | **Conditional — offer voice, camera, document capture, or selection as alternate input methods where the task supports them.** | UXF §5.3 (Strong); UXF §4.2 voice search is Moderate | Alternate input can reduce typing burden, but only where it is accurate, secure, and useful for the particular field. | It adds permission, privacy, error-handling, and quality requirements. | Alternatives can reduce keyboard effort; none may be the sole completion path. | Keep typed/manual entry available; provide editable transcripts and non-visual alternatives to camera-only capture. |
 
-## 4. Homepage architecture
+## 3. Homepage architecture
 
 The homepage is a **task-routing and orientation layer**, not an organisational index or a promotional feed.
 
@@ -165,7 +166,7 @@ flowchart TB
     H --> G[Prioritized validated goal shortcuts]
     H --> R[Resume, track or manage an existing task when relevant]
     H --> T[Task-relevant, verifiable trust information where applicable]
-    T --> TV[Trust detail / verification route where applicable]
+    T --> TV[Trust & verification route where applicable]
     H --> W[Requirements / how it works on demand]
     H --> S[Get help]
     H --> SP[Verified social proof or sharing only where product-relevant]
@@ -182,7 +183,7 @@ flowchart TB
 | **Validate — make Help discoverable from the homepage as well as inside a task, when first-use/task risk warrants it.** | UXF §§3.3, 9.1–9.2; homepage placement is an IA inference | Users may need a dependable recovery route before and during action. | Prominence competes with task shortcuts; contextual Help remains the direct requirement. | Use a familiar, labeled route rather than requiring long scrolling. | Use a labeled Help route, not an unlabelled icon or visual-only assistant. |
 | **Conditional — show social proof, sharing, referrals, or community only when the product has an appropriate decision or referral context.** | UXF §§10.1–10.3; DCF §2.4 is Moderate | Peer validation can matter, but it is not evidence for a mandatory community destination or for exposing private social data. | Adds moderation, consent, authenticity, and privacy obligations. | Sharing should not block task completion or require a large content load. | Text equivalents and clearly labelled sharing controls are required; do not make social proof the only trust route. |
 
-## 5. Search architecture
+## 4. Search architecture
 
 ### Search model
 
@@ -219,7 +220,7 @@ flowchart TB
 | **Validate — separate public search from authenticated personal-record search when both scopes exist.** | UXF §§1.3, 3.1; privacy boundary is an IA inference | Public tasks/help/trust information and private account history have different permissions and expectations. | Two scopes require clear labeling and can create extra navigation. | Prevents an accidental, slow, all-purpose search surface. | Scope labels must be explicit; private results require secure, accessible sign-in and no unexpected exposure. |
 | **Required — provide a zero-result recovery model.** | UXF §§1.2, 2.3, 3.3 | A failed query should offer alternatives, tasks, and Help rather than an empty dead end. | Suggestions must avoid falsely implying a match. | Offers a lightweight fallback when connectivity or spelling is a problem. | Announce “no results” in text and retain an obvious next action. |
 
-## 6. Support architecture
+## 5. Support architecture
 
 ### Support hierarchy and escalation model
 
@@ -252,7 +253,7 @@ flowchart TB
 | **Validate — return users to the task or a safe recovery state after support.** | UXF §§1.2, 2.3, 9.2; return/state preservation is an IA inference | Support is part of the journey, not a terminal destination. | Deep links and state preservation take engineering effort. | Prevents repeating steps after network or support interruptions. | Restore focus and context to the affected step; expose outcome and next steps in text. |
 | **Required — use AI/automation for common answers and routing, with available human escalation.** | UXF §9.3 (Strong) | Automation can save time but must not create an inescapable loop or make unsupported claims. | Requires quality controls, escalation policies, and content governance. | A lightweight text-first route is safer on slow devices than a heavy assistant. | AI output must be accessible, reviewable, and never the sole way to obtain human help. |
 
-## 7. Trust architecture
+## 6. Trust architecture
 
 Trust is a cross-journey information layer—not a badge, an About page, or a one-time onboarding statement. For consequential or ongoing service journeys, use the choice → use → post-use structure below; validate the exact trust pattern outside financial or other high-consequence contexts because DCF's strongest direct evidence is digital lending.
 
@@ -285,7 +286,7 @@ flowchart LR
 | **Required — provide a plain-language privacy explanation and, where the service collects controllable user data, a durable account control destination.** | UXF §1.3 | Policy text alone does not provide control. Public explanation supports informed choice; account controls support ongoing choice. | Requires synchronization between policy, consent, and controls. | Controls must be usable on the primary device. | Direct language, keyboard-operable controls, and clear outcome feedback are mandatory. |
 | **Conditional — place verified social proof near a relevant decision.** | UXF §10.1; DCF §2.4 is Moderate | Social validation can supplement, not replace, formal verification. | Needs authenticity, moderation, consent, and privacy safeguards. | Avoid heavy embeds that delay the task route. | Provide text equivalents; rating colour, avatars, or imagery cannot be the only evidence. |
 
-## 8. Language architecture
+## 7. Language architecture
 
 ### Language model
 
@@ -313,45 +314,45 @@ flowchart TB
 | Decision | Research source | UX reasoning | Tradeoff | Mobile impact | Accessibility impact |
 |---|---|---|---|---|---|
 | **Required — make language a global, persistent preference available before and after sign-in.** | UXF §7.1; UXF §4.3; DCF §§3.2, 7.1 | Language affects comprehension, trust, navigation, search, support, and recovery; it cannot be a footer-only fallback. | Localized content parity is costly; partial coverage must be disclosed rather than hidden. | Avoids a long path through settings just to understand a task. | Mark page and component language correctly so assistive technology uses suitable pronunciation. |
-| **Required — preserve route/query/task state when switching language where it is safe.** | UXF §7.1; UXF §§1.2, 2.3 | A switch should not discard progress or force the user to rediscover a page. | Some user-entered data may need confirmation before localization; define safe state rules. | Avoids re-entry on small screens and unstable networks. | Announce the language change and retain logical focus/context. |
+| **Validate — preserve route/query/task state when switching language where it is safe.** | UXF §7.1; UXF §§1.2, 2.3; state preservation is an IA inference | A switch should not discard progress or force the user to rediscover a page. | Some user-entered data may need confirmation before localization; define safe state rules. | Avoids re-entry on small screens and unstable networks. | Announce the language change and retain logical focus/context. |
 | **Required — use simple, direct language in navigation, task instructions, validation, privacy, and support.** | UXF §7.2 | Clear wording lowers comprehension burden without presuming a user's capability. | Legal and technical material needs careful plain-language translation and links to full detail. | Short text reduces scanning and payload. | Direct labels work better with screen readers and cognitive accessibility needs. |
 | **Required — accept code-mixed input in Search and relevant text inputs.** | UXF §§4.1, 7.3 | Input acceptance lets people express a goal naturally without mandating a single script/register. | Language processing and quality assurance are complex. | Reduces keyboard/script switching friction. | Keep standard text entry available and do not infer language solely from an assistive technology setting. |
 | **Validate — use Hinglish in outbound interface copy only for a tested audience/context.** | UXF §7.3 is Moderate; DCF §7.2 calls it a context-dependent register | Code-mixed display language is not a universal substitute for professional localization. | Additional content variants can fragment governance and create ambiguity in high-stakes instructions. | Keep the selected formal display language coherent across a flow. | Ensure each variant has correct language metadata and clear plain-language semantics. |
 | **Validate — choose the language catalogue and default from product audience research.** | UXF §7.1 mandates multiple Indian languages but names no set; DCF warns dated figures are directional | The supplied research supports multilingual architecture, not a universal coverage order. | More languages increase localization/support/search costs. | Prioritize complete core-task coverage over a large, partial catalogue. | Test translations with users who use assistive technology and each supported script. |
 
-## 9. Footer architecture
+## 8. Footer architecture
 
-The footer is a durable **secondary** information layer. It must not be the only route to language, Help, accessibility, privacy controls, or task-relevant verification.
+The footer is a durable **secondary** information layer. UXF directly supports factual, verifiable trust information there. Other footer groups below are **Validate** patterns that can give cross-site information a dependable fallback; none may be the only route to language, Help, privacy controls, accessibility, or task-relevant verification.
 
 ```mermaid
 flowchart TB
-    F[Footer] --> V[Verification and accountability]
-    V --> V1[Verify service / genuine affiliations]
-    V --> V2[Relevant policies, fees and terms]
-    F --> D[Privacy and data]
+    F[Footer] --> V[Trust & verification where applicable]
+    V --> V1[Real operator / affiliation information]
+    V --> V2[Applicable policies, fees and terms]
+    F -. Validate .-> D[Privacy and data links]
     D --> D1[Privacy explanation]
-    D --> D2[Data controls / account route]
-    F --> H[Help and recourse]
+    D --> D2[Data controls / account route where relevant]
+    F -. Validate .-> H[Help / contact fallback]
     H --> H1[Help Centre]
-    H --> H2[Contact channels]
+    H --> H2[Available contact channels]
     H --> H3[Status / complaint route where applicable]
-    F --> A[Accessibility]
-    A --> A1[Accessibility statement and feedback route]
-    F --> L[Language]
-    L --> L1[Duplicate language switch]
-    F --> O[About / operational information]
+    F -. Validate .-> A[Accessibility link]
+    A --> A1[Accessibility statement / feedback where supported]
+    F -. Validate .-> L[Language fallback]
+    L --> L1[Optional duplicate language switch]
+    F -. Conditional .-> O[About / operational information]
 ```
 
 ### Footer decision register
 
 | Decision | Research source | UX reasoning | Tradeoff | Mobile impact | Accessibility impact |
 |---|---|---|---|---|---|
-| **Required — include a visible, verifiable trust/accountability layer.** | UXF §1.1 explicitly includes footer placement | A dependable secondary route lets users verify a service and find the relevant factual policies. | Footer density can grow; group by user purpose, not legal-owner department. | Do not force a mobile user to scroll to the end before learning essential trust facts. | Use text link labels and semantic sections/headings; logos alone cannot carry a trust claim. |
-| **Required — include privacy/data, Help/contact, and accessibility routes.** | UXF §§1.3, 6.1, 9.1; derived footer placement | These are cross-site needs with a reliable global location, while primary/contextual routes remain elsewhere. | More links can make the footer long; use concise, purpose-based groups. | Use expandable groups only if all essential links remain reachable and no primary task depends on them. | Groups must be keyboard-operable and announce expanded/collapsed state; maintain sensible heading order. |
-| **Required — duplicate the language switch in the footer, but never make it footer-only.** | UXF §7.1 | The footer is a useful fallback, whereas a header/utility route makes switching easy at any point. | Duplication needs one shared preference/state model. | A fixed primary route avoids long scrolling; footer remains a recovery option. | Use the selected language in the control's accessible name and state. |
+| **Required — where real and applicable, include a visible, verifiable trust/accountability layer.** | UXF §1.1 explicitly includes footer placement | A dependable secondary route lets users verify a service and find factual accountability information. | Footer density can grow; group by user purpose, not legal-owner department. | Do not force a mobile user to scroll to the end before learning essential trust facts. | Use text link labels and semantic sections/headings; logos alone cannot carry a trust claim. |
+| **Validate — include privacy/data, Help/contact, and accessibility links as a footer fallback.** | UXF §§1.3, 6.1, 9.1; footer placement is an IA inference | These can be cross-site needs with a reliable global location, while primary/contextual routes remain elsewhere. | More links can make the footer long; use concise, purpose-based groups. | Use expandable groups only if all essential links remain reachable and no primary task depends on them. | Groups must be keyboard-operable and announce expanded/collapsed state; maintain sensible heading order. |
+| **Validate — duplicate the language switch in the footer, but never make it footer-only.** | UXF §7.1; footer duplication is an IA inference | The footer can be a useful fallback, whereas a global route makes switching easy at any point. | Duplication needs one shared preference/state model. | A global route avoids long scrolling; footer remains a recovery option. | Use the selected language in the control's accessible name and state. |
 | **Conditional — include fees, status, complaint, and operational links only when they exist.** | UXF §1.1; UXF §1.2; DCF trust evidence is context-bounded | A clear home for real recourse/support information reinforces transparency without falsely implying a regulated transaction. | Category-specific content must not turn into irrelevant legal clutter. | Link from the task moment as well as the footer when it affects a decision. | Plain labels and text status keep information available without visual interpretation. |
 
-## 10. Core user flows
+## User flows
 
 ### A. Goal completion
 
@@ -369,14 +370,14 @@ flowchart LR
     X --> I[Safe exit or support]
 ```
 
-### B. Account gate and recovery
+### B. Configured access gate and recovery (if offered)
 
 ```mermaid
 flowchart LR
     A[Start task] --> B{Access/identity required now?}
     B -- No --> C[Continue]
     B -- Yes --> D[Explain purpose and data needed]
-    D --> E[Sign in / create / recover]
+    D --> E[Configured access / create / recover]
     E --> F[Preserved task state]
     F --> C
     E --> G[Help or safe exit]
@@ -409,17 +410,18 @@ flowchart LR
     G --> H[Alternative query / Tasks / Help]
 ```
 
-## 11. Cross-cutting mobile and accessibility requirements
+## Cross-cutting mobile and accessibility requirements
 
 | Requirement | Research source | UX reasoning | Tradeoff | Mobile impact | Accessibility impact |
 |---|---|---|---|---|---|
 | **Required — every core route is complete on mobile, without desktop fallback.** | UXF §§8.1–8.2; DCF §6.1; IDC “Key Findings” | Mobile is the principal, often exclusive access route; a desktop-only recovery/verification process breaks the journey. | Requires prioritising small-screen states early in product development. | Bottom-reachable actions, short steps, and mobile-complete help/trust/account routes. | Mobile screen-reader and switch/keyboard users receive the same complete route. |
 | **Required — plan low-bandwidth, low-end-device, retry, and offline-continuation states for core work.** | UXF §8.2; IDC “Access and infrastructure” | A slow or failed state must explain what happened and allow safe recovery rather than lose work. | Caching, retry, conflict, and privacy rules add technical complexity. | Avoid heavy entry content; preserve safely saved progress when connectivity changes. | Loading/retry/error state must be textually announced and actionable, not animation-only. |
 | **Required — use semantic landmarks, heading hierarchy, labelled controls, keyboard operation, and text alternatives.** | UXF §6.1; IDC “Accessibility Findings” | Critical information architecture only works if people can find and operate it with assistive technology. | Requires content and engineering discipline across every route. | Supports users who navigate with alternative mobile input methods. | Direct requirement: semantic headings, labels, alt text, keyboard navigation, and accessible relationships. |
-| **Required — make state/error/success understandable without colour alone.** | UXF §§6.2–6.3 | Trust, task completion, and recovery depend on unambiguous feedback. | Each status needs words/icons/structure as well as any visual treatment. | Clear textual status is robust in bright light and constrained devices. | Meets non-colour-only information requirement and improves screen-reader announcements. |
-| **Required — keep language, Help, recovery, and verification accessible before sign-in.** | UXF §§1.1–1.3, 7.1, 9.1; derived structural requirement | A user must be able to understand the service and seek help even if access fails. | More public content must be maintained across languages. | Avoids locking support behind an account on a user’s only device. | Makes recovery paths available to users who cannot complete an inaccessible sign-in state. |
+| **Required — ensure readable text and sufficient contrast for all structural information.** | UXF §6.2; WCAG thresholds cited in the framework | Navigation labels, search results, status, help, and trust information must remain readable across conditions. | This constrains design-system choices without determining the visual design. | Supports use in bright light and on constrained displays. | Maintain at least 4.5:1 contrast for normal text and 3:1 for large text. |
+| **Required — make state/error/success understandable without colour alone.** | UXF §6.3 | Trust, task completion, and recovery depend on unambiguous feedback. | Each status needs words/icons/structure as well as any visual treatment. | Clear textual status is robust in bright light and constrained devices. | Meets non-colour-only information requirement and improves screen-reader announcements. |
+| **Validate — keep language, Help, recovery, and applicable verification accessible before sign-in.** | UXF §§1.1–1.3, 7.1, 9.1; pre-sign-in access is a structural inference | A user needs to understand the service and seek help even if access fails. | More public content must be maintained across languages. | Avoids locking support behind an account on a user’s only device. | Makes recovery paths available to users who cannot complete an inaccessible sign-in state. |
 
-## 12. Validation agenda and anti-assumption guardrails
+## Validation agenda and anti-assumption guardrails
 
 Before converting this blueprint into a product sitemap, validate:
 
