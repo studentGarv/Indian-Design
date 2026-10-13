@@ -1,0 +1,212 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "description": "Global and semantic color tokens for Indian Context Website Framework"
+  },
+  "tokens": {
+    "color.primary.50": {
+      "value": "#F4F8FB",
+      "darkValue": "#0F1720",
+      "type": "color",
+      "description": "Subtlest primary tint for quiet grouping and hover states"
+    },
+    "color.primary.100": {
+      "value": "#E8F0F6",
+      "darkValue": "#16212C",
+      "type": "color",
+      "description": "Light primary surface tint"
+    },
+    "color.primary.300": {
+      "value": "#7FB2DA",
+      "darkValue": "#3A6E93",
+      "type": "color",
+      "description": "Muted primary accent, focus ring in dark mode"
+    },
+    "color.primary.600": {
+      "value": "#3E7CA8",
+      "darkValue": "#5C9AC4",
+      "type": "color",
+      "description": "Primary action fill in dark mode (4.51:1 contrast floor)"
+    },
+    "color.primary.700": {
+      "value": "#1B3D5A",
+      "darkValue": "#7FB2DA",
+      "type": "color",
+      "description": "Primary action hover fill in light mode"
+    },
+    "color.primary.900": {
+      "value": "#12304A",
+      "darkValue": "#EAF1F6",
+      "type": "color",
+      "description": "Primary anchor navy for high-commitment actions and headings (13.57:1 on white)"
+    },
+    "color.secondary.50": {
+      "value": "#F2FAF9",
+      "darkValue": "#0E1B1A",
+      "type": "color",
+      "description": "Subtle teal tint for information and assistance cards"
+    },
+    "color.secondary.100": {
+      "value": "#DDF1F0",
+      "darkValue": "#15302E",
+      "type": "color",
+      "description": "Light teal surface tint"
+    },
+    "color.secondary.600": {
+      "value": "#199B94",
+      "darkValue": "#4FC0B6",
+      "type": "color",
+      "description": "Secondary teal interactive accent"
+    },
+    "color.secondary.800": {
+      "value": "#0D5D63",
+      "darkValue": "#6FD3C7",
+      "type": "color",
+      "description": "Secondary teal supporting information anchor (7.60:1 on white)"
+    },
+    "color.accent.berry.700": {
+      "value": "#9C2D44",
+      "darkValue": "#FF9DAE",
+      "type": "color",
+      "description": "Restrained berry accent for editorial and category differentiation"
+    },
+    "color.accent.amber.800": {
+      "value": "#A53F00",
+      "darkValue": "#FFB067",
+      "type": "color",
+      "description": "Restrained amber accent for alerts and pending statuses"
+    },
+    "color.accent.violet.700": {
+      "value": "#56459B",
+      "darkValue": "#B5A6EE",
+      "type": "color",
+      "description": "Restrained violet accent for category tags"
+    },
+    "color.accent.sky.700": {
+      "value": "#246B9B",
+      "darkValue": "#8FCBEF",
+      "type": "color",
+      "description": "Restrained sky blue accent for auxiliary highlights"
+    },
+    "color.neutral.0": {
+      "value": "#FFFFFF",
+      "darkValue": "#0B1117",
+      "type": "color",
+      "description": "Pure white background in light mode, deepest surface in dark mode"
+    },
+    "color.neutral.50": {
+      "value": "#F7F9FB",
+      "darkValue": "#0F1720",
+      "type": "color",
+      "description": "Default page background"
+    },
+    "color.neutral.100": {
+      "value": "#EAF0F3",
+      "darkValue": "#16212C",
+      "type": "color",
+      "description": "Surface card background in dark mode, light divider fill in light mode"
+    },
+    "color.neutral.200": {
+      "value": "#D9E1E7",
+      "darkValue": "#1D2B38",
+      "type": "color",
+      "description": "Default border and divider line"
+    },
+    "color.neutral.300": {
+      "value": "#C3CDD6",
+      "darkValue": "#2B3A47",
+      "type": "color",
+      "description": "Muted border and inactive control fill"
+    },
+    "color.neutral.400": {
+      "value": "#9AA6B2",
+      "darkValue": "#5B7185",
+      "type": "color",
+      "description": "Strong functional input border (meets 3:1 non-text contrast)"
+    },
+    "color.neutral.600": {
+      "value": "#5E6B78",
+      "darkValue": "#B9C6D1",
+      "type": "color",
+      "description": "Secondary supporting text (meets 5.45:1 contrast floor)"
+    },
+    "color.neutral.700": {
+      "value": "#4B5A68",
+      "darkValue": "#CBD6DE",
+      "type": "color",
+      "description": "Mid-weight neutral for icons and metadata"
+    },
+    "color.neutral.800": {
+      "value": "#334155",
+      "darkValue": "#DCE5EA",
+      "type": "color",
+      "description": "Deep neutral body text alternative"
+    },
+    "color.neutral.950": {
+      "value": "#1B2733",
+      "darkValue": "#EAF1F6",
+      "type": "color",
+      "description": "Primary high-contrast body and title text (15.82:1 in dark mode)"
+    },
+    "color.success.050": {
+      "value": "#EEF9F3",
+      "darkValue": "#0E1E17",
+      "type": "color",
+      "description": "Success status background tint"
+    },
+    "color.success.800": {
+      "value": "#075E3B",
+      "darkValue": "#5FD79B",
+      "type": "color",
+      "description": "Success status foreground text and icon (7.86:1 on white)"
+    },
+    "color.warning.050": {
+      "value": "#FFF5ED",
+      "darkValue": "#231608",
+      "type": "color",
+      "description": "Warning status background tint"
+    },
+    "color.warning.800": {
+      "value": "#A53F00",
+      "darkValue": "#FFB067",
+      "type": "color",
+      "description": "Warning status foreground text and icon (6.34:1 on white)"
+    },
+    "color.error.050": {
+      "value": "#FFF4F5",
+      "darkValue": "#250F13",
+      "type": "color",
+      "description": "Error status background tint"
+    },
+    "color.error.800": {
+      "value": "#8D1F2D",
+      "darkValue": "#FF8A93",
+      "type": "color",
+      "description": "Error status foreground text and icon (8.00:1 on white)"
+    },
+    "color.info.050": {
+      "value": "#F2FAF9",
+      "darkValue": "#0E1B1A",
+      "type": "color",
+      "description": "Informational status background tint"
+    },
+    "color.info.800": {
+      "value": "#0D5D63",
+      "darkValue": "#6FD3C7",
+      "type": "color",
+      "description": "Informational status foreground text and icon (7.60:1 on white)"
+    },
+    "color.pending.050": {
+      "value": "#F5F3FE",
+      "darkValue": "#1B1730",
+      "type": "color",
+      "description": "Pending and in-progress status background tint"
+    },
+    "color.pending.800": {
+      "value": "#56459B",
+      "darkValue": "#B5A6EE",
+      "type": "color",
+      "description": "Pending and in-progress status foreground text and icon (7.00:1 on white)"
+    }
+  }
+}

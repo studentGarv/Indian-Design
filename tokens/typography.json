@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "description": "Typography tokens with multi-script stack and Indian script spacing restrictions"
+  },
+  "tokens": {
+    "font.family.base": {
+      "value": "\"Noto Sans\", \"Noto Sans Devanagari\", \"Noto Sans Tamil\", \"Noto Sans Telugu\", \"Noto Sans Bengali\", \"Noto Sans Gujarati\", \"Noto Sans Kannada\", \"Noto Sans Malayalam\", \"Noto Sans Gurmukhi\", \"Noto Sans Oriya\", system-ui, sans-serif",
+      "type": "typography",
+      "description": "Multi-script font stack covering all 10 supported Indian official languages plus Latin"
+    },
+    "font.family.mono": {
+      "value": "\"Noto Sans Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+      "type": "typography",
+      "description": "Monospace stack for reference codes, transaction IDs, and receipt numbers"
+    },
+    "font.size.xs": {
+      "value": "0.75rem",
+      "pxValue": "12px",
+      "type": "typography",
+      "description": "Captions and metadata only"
+    },
+    "font.size.sm": {
+      "value": "0.875rem",
+      "pxValue": "14px",
+      "type": "typography",
+      "description": "Secondary text and input field labels"
+    },
+    "font.size.base": {
+      "value": "1rem",
+      "pxValue": "16px",
+      "type": "typography",
+      "description": "Body and UI default readability floor"
+    },
+    "font.size.md": {
+      "value": "1.125rem",
+      "pxValue": "18px",
+      "type": "typography",
+      "description": "Component titles and card headers"
+    },
+    "font.size.lg": {
+      "value": "1.25rem",
+      "pxValue": "20px",
+      "type": "typography",
+      "description": "Subsection headings (H3)"
+    },
+    "font.size.xl": {
+      "value": "1.5rem",
+      "pxValue": "24px",
+      "type": "typography",
+      "description": "Section headings (H2)"
+    },
+    "font.size.2xl": {
+      "value": "1.75rem",
+      "pxValue": "28px",
+      "type": "typography",
+      "description": "Page title on mobile (H1)"
+    },
+    "font.size.3xl": {
+      "value": "2rem",
+      "pxValue": "32px",
+      "type": "typography",
+      "description": "Page title on desktop (H1)"
+    },
+    "font.size.4xl": {
+      "value": "2.5rem",
+      "pxValue": "40px",
+      "type": "typography",
+      "description": "Display hero statements"
+    },
+    "line.height.tight": {
+      "value": "1.20",
+      "type": "typography",
+      "description": "Display hero statements and large H1 headings"
+    },
+    "line.height.snug": {
+      "value": "1.30",
+      "type": "typography",
+      "description": "H2 and H3 section headings"
+    },
+    "line.height.normal": {
+      "value": "1.40",
+      "type": "typography",
+      "description": "Titles and input field labels"
+    },
+    "line.height.relaxed": {
+      "value": "1.55",
+      "type": "typography",
+      "description": "Body text default"
+    },
+    "line.height.loose": {
+      "value": "1.65",
+      "type": "typography",
+      "description": "Dense Devanagari and regional-script paragraphs to prevent vowel sign clipping"
+    },
+    "font.weight.regular": {
+      "value": "400",
+      "type": "typography",
+      "description": "Body copy default"
+    },
+    "font.weight.medium": {
+      "value": "500",
+      "type": "typography",
+      "description": "Inline emphasis and captions"
+    },
+    "font.weight.semibold": {
+      "value": "600",
+      "type": "typography",
+      "description": "Titles, labels, buttons"
+    },
+    "font.weight.bold": {
+      "value": "700",
+      "type": "typography",
+      "description": "Headings (H1 and H2)"
+    },
+    "letter.spacing.tight": {
+      "value": "-0.01em",
+      "type": "typography",
+      "description": "Large display headings (RESTRICTED TO LATIN ONLY; never apply to Indian scripts)"
+    },
+    "letter.spacing.normal": {
+      "value": "0em",
+      "type": "typography",
+      "description": "Default for body, UI, and all Indian scripts (Devanagari, Tamil, Telugu, etc.)"
+    },
+    "letter.spacing.wide": {
+      "value": "0.02em",
+      "type": "typography",
+      "description": "All-caps labels and eyebrows (RESTRICTED TO LATIN ONLY; never apply to Indian scripts)"
+    }
+  }
+}

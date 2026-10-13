@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "description": "Spacing and sizing tokens with 4px base scale and 44px minimum target size"
+  },
+  "tokens": {
+    "space.0": { "value": "0rem", "pxValue": "0px", "type": "spacing" },
+    "space.1": { "value": "0.25rem", "pxValue": "4px", "type": "spacing" },
+    "space.2": { "value": "0.5rem", "pxValue": "8px", "type": "spacing" },
+    "space.3": { "value": "0.75rem", "pxValue": "12px", "type": "spacing" },
+    "space.4": { "value": "1rem", "pxValue": "16px", "type": "spacing" },
+    "space.5": { "value": "1.25rem", "pxValue": "20px", "type": "spacing" },
+    "space.6": { "value": "1.5rem", "pxValue": "24px", "type": "spacing" },
+    "space.8": { "value": "2rem", "pxValue": "32px", "type": "spacing" },
+    "space.10": { "value": "2.5rem", "pxValue": "40px", "type": "spacing" },
+    "space.12": { "value": "3rem", "pxValue": "48px", "type": "spacing" },
+    "space.16": { "value": "4rem", "pxValue": "64px", "type": "spacing" },
+    "space.20": { "value": "5rem", "pxValue": "80px", "type": "spacing" },
+
+    "size.target.min": {
+      "value": "44px",
+      "type": "sizing",
+      "description": "Enforced minimum touch/click target size per WCAG 2.2 AA (Requirement 3.5)"
+    },
+    "size.icon.sm": { "value": "16px", "type": "sizing", "description": "Inline icon" },
+    "size.icon.md": { "value": "20px", "type": "sizing", "description": "Default UI icon" },
+    "size.icon.lg": { "value": "24px", "type": "sizing", "description": "Nav/standalone icon" },
+    "size.control.height.sm": { "value": "36px", "type": "sizing", "description": "Compact desktop control" },
+    "size.control.height.md": { "value": "44px", "type": "sizing", "description": "Default control height" },
+    "size.control.height.lg": { "value": "52px", "type": "sizing", "description": "Primary mobile CTA height" },
+    "size.avatar.sm": { "value": "32px", "type": "sizing", "description": "Compact avatar" },
+    "size.avatar.md": { "value": "40px", "type": "sizing", "description": "Default avatar" }
+  }
+}

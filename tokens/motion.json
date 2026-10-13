@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "description": "Motion tokens with durations, easings, and prefers-reduced-motion overrides"
+  },
+  "tokens": {
+    "motion.duration.instant": { "value": "0ms", "type": "motion" },
+    "motion.duration.fast": { "value": "120ms", "type": "motion", "description": "Fast state changes (checkbox, hover)" },
+    "motion.duration.standard": { "value": "180ms", "type": "motion", "description": "Standard transitions (dropdown, accordion)" },
+    "motion.duration.slow": { "value": "240ms", "type": "motion", "description": "Large view transitions (dialog, sheet)" },
+    "motion.easing.standard": {
+      "value": "cubic-bezier(0.2, 0, 0, 1)",
+      "type": "motion",
+      "description": "Standard acceleration curve"
+    },
+    "motion.easing.exit": {
+      "value": "cubic-bezier(0.4, 0, 1, 1)",
+      "type": "motion",
+      "description": "Exit deceleration curve"
+    },
+    "motion.reduced.duration": {
+      "value": "0ms",
+      "type": "motion",
+      "description": "Override duration for users with prefers-reduced-motion: reduce (0-50ms)"
+    }
+  }
+}
