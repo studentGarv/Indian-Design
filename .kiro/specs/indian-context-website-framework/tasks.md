@@ -10,7 +10,7 @@ This implementation plan covers the full build of an Indian-context digital serv
 
 ## Stage 1: Project Scaffold and Build Tooling
 
-- [ ] 1. Initialize Next.js project with TypeScript strict mode
+- [x] 1. Initialize Next.js project with TypeScript strict mode
   - Next.js 14+ App Router project created with `create-next-app` or equivalent
   - `tsconfig.json` includes `"strict": true`, `"target": "ES2022"`, `"moduleResolution": "bundler"`, and path aliases `@/components`, `@/lib`, `@/styles`, `@/tokens`
   - `package.json` specifies `"engines": { "node": ">=18" }` and exact/tightly-pinned dependency versions (no open `^` ranges on direct dependencies)
@@ -20,23 +20,23 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 18.1, 18.13, 20.1, 20.2, 20.4, 20.5, 20.13, 20.14, 20.15
   - **Priority:** required
 
-  - [ ] 1.1 Scaffold Next.js 14+ App Router project
+  - [x] 1.1 Scaffold Next.js 14+ App Router project
     - Run `create-next-app` with App Router, TypeScript, Tailwind CSS options
     - Verify `app/` directory structure and `layout.tsx` root entry point exist
     - **Requirements:** 18.1, 2.1
 
-  - [ ] 1.2 Configure tsconfig.json with strict mode and path aliases
+  - [x] 1.2 Configure tsconfig.json with strict mode and path aliases
     - Set `"strict": true`, `"target": "ES2022"`, `"moduleResolution": "bundler"`
     - Add `paths` entries for `@/components`, `@/lib`, `@/styles`, `@/tokens`
     - Run `tsc --noEmit` with zero errors on the empty scaffold
     - **Requirements:** 18.1, 20.9
 
-  - [ ] 1.3 Configure package.json scripts and engines field
+  - [x] 1.3 Configure package.json scripts and engines field
     - Add `engines.node >= 18` and all 15 required `scripts` entries
     - Pin all direct dependency versions to exact values (no `^` or `~`)
     - **Requirements:** 20.13, 20.14, 20.15
 
-- [ ] 2. Configure Tailwind CSS with custom breakpoints and dark mode selector
+- [x] 2. Configure Tailwind CSS with custom breakpoints and dark mode selector
   - `tailwind.config.ts` overrides default breakpoints: `sm: 480px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`
   - `darkMode` set to `["selector", '[data-theme="dark"]']`
   - `content` array covers all source file paths under `app/`, `components/`, `lib/`
@@ -45,17 +45,17 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 1.7, 5.2, 18.8, 20.8
   - **Priority:** required
 
-  - [ ] 2.1 Override Tailwind breakpoints and set dark mode strategy
+  - [x] 2.1 Override Tailwind breakpoints and set dark mode strategy
     - Configure `theme.screens` with five custom breakpoints matching token documentation
     - Set `darkMode: ["selector", '[data-theme="dark"]']`
     - **Requirements:** 1.7, 20.8
 
-  - [ ] 2.2 Create initial globals.css with Tailwind directives
+  - [x] 2.2 Create initial globals.css with Tailwind directives
     - Add `@tailwind base; @tailwind components; @tailwind utilities;`
     - Leave a placeholder comment for `tokens.css` import (populated in Stage 2)
     - **Requirements:** 1.11
 
-- [ ] 3. Set up shadcn/ui CLI and base configuration
+- [x] 3. Set up shadcn/ui CLI and base configuration
   - `shadcn/ui` CLI initialized (`npx shadcn-ui@latest init`) with the project
   - `components.json` committed with correct `tailwind.config`, `aliases`, and `style` settings
   - `components/ui/` directory created and in `.gitignore`-safe state
@@ -63,7 +63,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 7.1, 21.2
   - **Priority:** required
 
-- [ ] 4. Configure ESLint and Prettier
+- [x] 4. Configure ESLint and Prettier
   - `.eslintrc.json` includes `next/recommended`, `react/recommended`, `eslint-plugin-jsx-a11y` (all rules), `@typescript-eslint/recommended`
   - `.prettierrc` specifies `tabWidth: 2`, `singleQuote: true`, `trailingComma: "es5"`, `printWidth: 100`
   - `npm run lint` exits with zero errors on the clean scaffold
@@ -71,14 +71,14 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 18.2, 18.3, 20.10
   - **Priority:** required
 
-- [ ] 5. Configure Husky pre-commit hooks and commitlint
+- [x] 5. Configure Husky pre-commit hooks and commitlint
   - Husky installed and `.husky/pre-commit` runs on staged files: `eslint --fix`, `prettier --write`, `tsc --noEmit`
   - `commitlint` configured with `@commitlint/config-conventional`; commit message linting fires on `commit-msg` hook
   - Pre-commit hook confirmed working on a test commit
   - **Requirements:** 18.4, 18.5
   - **Priority:** required
 
-- [ ] 6. Set up Vitest and React Testing Library
+- [x] 6. Set up Vitest and React Testing Library
   - Vitest configured with TypeScript support, React Testing Library, and `jsdom` environment
   - `vitest.config.ts` includes coverage thresholds: statements ≥80%, branches ≥75%, functions ≥80%
   - A trivial passing test (`1 + 1 === 2`) confirms the test runner works end to end
@@ -86,7 +86,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 17.1, 20.11
   - **Priority:** required
 
-- [ ] 7. Set up Playwright for E2E testing
+- [x] 7. Set up Playwright for E2E testing
   - Playwright installed and configured with Chromium, Firefox, WebKit browsers
   - `playwright.config.ts` sets baseURL, viewport sizes (375px, 768px, 1280px), and projects for each browser
   - A trivial smoke test navigating to localhost confirms the E2E runner starts correctly
@@ -94,14 +94,14 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 17.20, 17.21
   - **Priority:** required
 
-- [ ] 8. Set up fast-check for property-based testing
+- [x] 8. Set up fast-check for property-based testing
   - `fast-check` installed as a dev dependency
   - `vitest.config.ts` includes `**/*.property.test.ts` in the test glob pattern
   - A trivial fast-check property test (e.g., string reverse idempotence) runs successfully under Vitest
   - **Requirements:** 21 (design.md PBT section)
   - **Priority:** required
 
-- [ ] 9. Configure @next/bundle-analyzer and Lighthouse CI
+- [x] 9. Configure @next/bundle-analyzer and Lighthouse CI
   - `@next/bundle-analyzer` installed and wired into `next.config.ts` behind `ANALYZE=true` env flag
   - `npm run analyze` generates bundle report without build errors
   - `lighthouse-ci` (or `@lhci/cli`) installed with `lighthouserc.js` / `lighthouserc.json` specifying thresholds: Performance ≥80, Accessibility ≥95, Best Practices ≥90, SEO ≥90
@@ -113,7 +113,7 @@ This implementation plan covers the full build of an Indian-context digital serv
 
 ## Stage 2: Design Token System
 
-- [ ] 10. Create global token JSON source files
+- [x] 10. Create global token JSON source files
   - `/tokens/color.json` defines primary navy ramp (50–950), secondary teal ramp, accents (berry, amber, violet, sky), neutrals (0–950), semantic status hues (success, warning, error, info, pending), each with `value`, `darkValue`, `type: "color"`, and `description`
   - `/tokens/typography.json` defines font families (multi-script Noto Sans stack + mono), sizes xs–4xl, line heights tight/normal/relaxed/loose, font weights 400/500/600/700, letter-spacing tokens with Indian-script restriction documented
   - `/tokens/spacing.json` defines 4px-base scale space.0–space.20, sizing (44px target min, icon sm/md/lg, control heights sm/md/lg, avatar sizes)
@@ -124,7 +124,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 1.1, 1.5, 1.13
   - **Priority:** required
 
-  - [ ] 10.1 Create /tokens/color.json
+  - [x] 10.1 Create /tokens/color.json
     - Primary navy: `#12304A` (900), full ramp 50–950 per approved documentation
     - Secondary teal ramp, berry/amber/violet/sky accent ramps
     - Neutrals 0–950; semantic status hue ramps for success/warning/error/info/pending
@@ -132,20 +132,20 @@ This implementation plan covers the full build of an Indian-context digital serv
     - Zero colors derived from national symbols, religious associations, or flag palettes
     - **Requirements:** 1.1, 1.13
 
-  - [ ] 10.2 Create /tokens/typography.json
+  - [x] 10.2 Create /tokens/typography.json
     - Multi-script font family stack as `font.family.base` token
     - Sizes xs–4xl, line heights, font weights 400–700
     - Letter-spacing tokens (`wide`: +0.02em, `tight`: -0.01em) with documented restriction to Latin-script only
     - **Requirements:** 1.1, 4.5, 4.16
 
-  - [ ] 10.3 Create /tokens/spacing.json, radius-border-shadow.json, motion.json, layout.json
+  - [x] 10.3 Create /tokens/spacing.json, radius-border-shadow.json, motion.json, layout.json
     - Spacing: 4px-base scale (space.0 = 0, space.1 = 4px, …, space.20 = 80px)
     - Sizing: `size.target.min = 44px` enforced; icon sizes sm/md/lg; control heights sm/md/lg
     - Radius, border, shadow, motion, layout tokens per spec
     - Motion `reduced-motion` override produces 0–50ms durations
     - **Requirements:** 1.1, 3.5, 5.1
 
-- [ ] 11. Implement build-tokens.ts pipeline script
+- [x] 11. Implement build-tokens.ts pipeline script
   - `scripts/build-tokens.ts` reads all JSON files from `/tokens/*.json` and emits `styles/tokens.css`
   - Generated `styles/tokens.css` contains `:root` block (light defaults) and `[data-theme="dark"]` block (dark overrides) using CSS custom property names matching semantic token naming convention
   - Script exits with non-zero code if a required token is missing or a value is malformed
@@ -155,14 +155,14 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 1.4, 1.6, 18.6, 21.1
   - **Priority:** required
 
-- [ ] 12. Configure globals.css to import tokens.css before Tailwind
+- [x] 12. Configure globals.css to import tokens.css before Tailwind
   - `globals.css` begins with `@import './tokens.css';` before all Tailwind directives
   - Verified: CSS variables are defined and resolved before Tailwind utility classes in the browser
   - No raw hex values or arbitrary `px` values in `globals.css` outside of the token system
   - **Requirements:** 1.11
   - **Priority:** required
 
-- [ ] 13. Extend tailwind.config.ts with semantic token CSS variable references
+- [x] 13. Extend tailwind.config.ts with semantic token CSS variable references
   - `theme.extend.colors` maps semantic token names (`action-primary`, `bg-surface`, `text-primary`, `border-default`, `focus-ring`, all status pairs, etc.) to `var(--css-variable-name)` references
   - `theme.extend.fontFamily`, `fontSizes`, `spacing`, `borderRadius`, `boxShadow`, `transitionDuration`, `zIndex` all extended with token CSS variable references
   - Utility classes like `bg-action-primary`, `text-content-primary`, `border-border-default`, `min-h-target` resolve correctly in a test component
@@ -170,7 +170,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 1.2, 1.3, 1.7, 1.9, 20.8
   - **Priority:** required
 
-- [ ] 14. Implement token lint rule for raw hex and arbitrary px enforcement
+- [x] 14. Implement token lint rule for raw hex and arbitrary px enforcement
   - Custom ESLint rule or `eslint-plugin-tailwindcss` configuration flags raw hex colors (e.g., `#12304A`) in `className` strings as a lint error
   - Rule also flags arbitrary `px` spacing values (e.g., `p-[14px]`, `w-[360px]`) in className strings
   - `npm run lint` fails on a test file containing a raw hex in a className; passes after replacing with a semantic token class
@@ -178,7 +178,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 1.10, 19.2
   - **Priority:** required
 
-- [ ] 15. Write property-based tests: token propagation and contrast compliance
+- [x] 15. Write property-based tests: token propagation and contrast compliance
   - **P1 — Token Propagation**: fast-check generates random valid hex color strings; test writes to a global token, runs build pipeline, asserts all semantic tokens referencing that global token reflect the updated value
   - **P2 — Contrast Compliance**: test enumerates all semantic foreground/background pairs; computes WCAG relative luminance formula contrast ratio; asserts ≥4.5:1 for normal text pairs and ≥3:1 for large text/UI component pairs; zero violations permitted
   - Both tests run in CI on every change to `/tokens/*.json`
