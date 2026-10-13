@@ -61,7 +61,9 @@ export function buildTokens(tokensDir: string, outputFile: string): void {
 
     for (const [key, item] of Object.entries(parsed.tokens)) {
       if (!item || typeof item.value !== 'string') {
-        throw new Error(`[build-tokens] Token "${key}" in ${filename} is missing a valid string "value"`);
+        throw new Error(
+          `[build-tokens] Token "${key}" in ${filename} is missing a valid string "value"`
+        );
       }
       allTokens[key] = item;
     }

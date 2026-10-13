@@ -90,23 +90,24 @@ apps/web/
 
 ## 2. App Router Route Structure
 
-| Route | Page type (from wireframes) | Rendering strategy |
-|---|---|---|
-| `/[locale]` | Homepage | Static + revalidate (ISR) |
-| `/[locale]/tasks` | Listing page | Server component, dynamic filters via URL params |
-| `/[locale]/tasks/[taskSlug]` | Detail page / Form page (task landing) | Server component shell + client island for form |
-| `/[locale]/(marketing)/[slug]` | Standard content page | Static (MDX/CMS) + ISR |
-| `/[locale]/search` | Search page | Server component + client search interactions |
-| `/[locale]/help` | Help/FAQ page | Static + ISR |
-| `/[locale]/help/[articleSlug]` | Standard content page (Help variant) | Static + ISR |
-| `/[locale]/account/*` | Account/dashboard page | Dynamic, authenticated, no static caching |
-| `/[locale]/trust` | Trust/verification detail | Static + ISR (low change frequency, high accuracy requirement) |
-| `/[locale]/(auth)/sign-in` | Form page | Dynamic |
-| `/[locale]/(auth)/recover-access` | Form page | Dynamic |
-| `/[locale]/error` (boundary) | Error page | Rendered by `error.tsx` |
-| `/[locale]/not-found` (boundary) | Error page (404 variant) | Rendered by `not-found.tsx` |
+| Route                             | Page type (from wireframes)            | Rendering strategy                                             |
+| --------------------------------- | -------------------------------------- | -------------------------------------------------------------- |
+| `/[locale]`                       | Homepage                               | Static + revalidate (ISR)                                      |
+| `/[locale]/tasks`                 | Listing page                           | Server component, dynamic filters via URL params               |
+| `/[locale]/tasks/[taskSlug]`      | Detail page / Form page (task landing) | Server component shell + client island for form                |
+| `/[locale]/(marketing)/[slug]`    | Standard content page                  | Static (MDX/CMS) + ISR                                         |
+| `/[locale]/search`                | Search page                            | Server component + client search interactions                  |
+| `/[locale]/help`                  | Help/FAQ page                          | Static + ISR                                                   |
+| `/[locale]/help/[articleSlug]`    | Standard content page (Help variant)   | Static + ISR                                                   |
+| `/[locale]/account/*`             | Account/dashboard page                 | Dynamic, authenticated, no static caching                      |
+| `/[locale]/trust`                 | Trust/verification detail              | Static + ISR (low change frequency, high accuracy requirement) |
+| `/[locale]/(auth)/sign-in`        | Form page                              | Dynamic                                                        |
+| `/[locale]/(auth)/recover-access` | Form page                              | Dynamic                                                        |
+| `/[locale]/error` (boundary)      | Error page                             | Rendered by `error.tsx`                                        |
+| `/[locale]/not-found` (boundary)  | Error page (404 variant)               | Rendered by `not-found.tsx`                                    |
 
 **Route group rationale:**
+
 - `(marketing)` groups content pages without adding a URL segment, keeping `/about`, `/policy/x` clean.
 - `(auth)` isolates authentication flows so they can share a minimal/task-focused layout distinct from the main shell, matching the wireframe's "task-focused header" variant.
 - `account` is a plain segment (not a group) because it needs its own persistent authenticated layout with account navigation.
@@ -129,15 +130,15 @@ Routes (App Router pages consuming templates with real data)
 
 ### Directory-to-layer mapping
 
-| Layer | Location | Examples |
-|---|---|---|
-| Primitives | `components/ui/` | Button, Input, Select, Checkbox, RadioGroup, Textarea, Dialog, Sheet, Accordion, Tabs, Toast |
-| Shell patterns | `components/shell/` | Header, MobileNav, DesktopNav, LanguageSelector, Footer |
-| Product patterns | `components/patterns/` | TrustIndicator, PricingBlock, HelpContactModule, EmptyState, ErrorState, LoadingState, Testimonial |
-| Content patterns | `components/content/` | ContentSection, Card, Breadcrumbs, FAQAccordion, TabsPanel |
-| Data patterns | `components/data/` | Table, Filters, ResultList, Pagination |
-| Form patterns | `components/forms/` | FormField, FormStepper, ErrorSummary, FieldGroup |
-| Templates | `app/[locale]/**/page.tsx` (co-located `*.template.tsx` if complex) | HomepageTemplate, ListingTemplate, DetailTemplate, FormTemplate |
+| Layer            | Location                                                            | Examples                                                                                           |
+| ---------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Primitives       | `components/ui/`                                                    | Button, Input, Select, Checkbox, RadioGroup, Textarea, Dialog, Sheet, Accordion, Tabs, Toast       |
+| Shell patterns   | `components/shell/`                                                 | Header, MobileNav, DesktopNav, LanguageSelector, Footer                                            |
+| Product patterns | `components/patterns/`                                              | TrustIndicator, PricingBlock, HelpContactModule, EmptyState, ErrorState, LoadingState, Testimonial |
+| Content patterns | `components/content/`                                               | ContentSection, Card, Breadcrumbs, FAQAccordion, TabsPanel                                         |
+| Data patterns    | `components/data/`                                                  | Table, Filters, ResultList, Pagination                                                             |
+| Form patterns    | `components/forms/`                                                 | FormField, FormStepper, ErrorSummary, FieldGroup                                                   |
+| Templates        | `app/[locale]/**/page.tsx` (co-located `*.template.tsx` if complex) | HomepageTemplate, ListingTemplate, DetailTemplate, FormTemplate                                    |
 
 **Rule:** components never import raw color/spacing values; they consume Tailwind semantic classes (`bg-surface`, `text-content-primary`, `border-border-strong`) that resolve to CSS variables. This mirrors the token system's "components consume semantic tokens only" rule.
 
@@ -166,12 +167,12 @@ RootLayout (app/[locale]/layout.tsx)
 
 ### Header variant resolution
 
-| Route context | Header variant |
-|---|---|
-| Public marketing/task/listing/detail/search/help | `default` |
-| Task form flows, sign-in, recover-access | `task-focused` |
-| `account/*` | `authenticated` |
-| `error`, `not-found` | `minimal-safe` |
+| Route context                                    | Header variant  |
+| ------------------------------------------------ | --------------- |
+| Public marketing/task/listing/detail/search/help | `default`       |
+| Task form flows, sign-in, recover-access         | `task-focused`  |
+| `account/*`                                      | `authenticated` |
+| `error`, `not-found`                             | `minimal-safe`  |
 
 Resolved via a small `getHeaderVariant(pathname)` utility in `lib/utils/`, not per-page hardcoding, so header logic stays centralized and auditable.
 
@@ -209,24 +210,24 @@ Resolved via a small `getHeaderVariant(pathname)` utility in `lib/utils/`, not p
 
 ## 7. shadcn/ui Mapping
 
-| Component library element | shadcn/ui primitive | Customization needed |
-|---|---|---|
-| Buttons | `button` | Restyle variants to token classes; add `isLoading` prop |
-| Inputs | `input` | Add label/help/error wrapper; `aria-describedby` wiring |
-| Selects | `select` (native-first) + `command`/`popover` for searchable case | Wrap in `FormField`; enforce native select as default |
-| Checkboxes | `checkbox` | Add label/description wrapper, indeterminate support |
-| Radio buttons | `radio-group` | Add fieldset/legend wrapper |
-| Textareas | `textarea` | Add character guidance, autosize option |
-| Accordion (FAQ, task details) | `accordion` | Restyle to token spacing/radius; enforce heading-button pattern |
-| Tabs | `tabs` | Restyle; enforce max 5–6 tabs, mobile fallback to Select |
-| Toasts | `sonner` | Restyle variants to status tokens; enforce max 3 stacked |
-| Modals | `dialog` | Enforce max-width 560px default, focus trap, mobile → full-screen/sheet |
-| Drawers | `sheet` | Side variants for filters/menu (bottom on mobile, right on desktop) |
-| Tables | `table` | Wrap with responsive stacked-record fallback renderer |
-| Tooltip (icon-only labels) | `tooltip` | Used only as supplement, never sole label source |
-| Command palette (help/search suggestions) | `command` | Used only for validated searchable lists |
-| Navigation menu (desktop nav) | `navigation-menu` | Restyle to token classes; avoid hover-only disclosure |
-| Form | `form` (React Hook Form integration) | Central `FormField` wrapper standardizes error/help pattern |
+| Component library element                 | shadcn/ui primitive                                               | Customization needed                                                    |
+| ----------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Buttons                                   | `button`                                                          | Restyle variants to token classes; add `isLoading` prop                 |
+| Inputs                                    | `input`                                                           | Add label/help/error wrapper; `aria-describedby` wiring                 |
+| Selects                                   | `select` (native-first) + `command`/`popover` for searchable case | Wrap in `FormField`; enforce native select as default                   |
+| Checkboxes                                | `checkbox`                                                        | Add label/description wrapper, indeterminate support                    |
+| Radio buttons                             | `radio-group`                                                     | Add fieldset/legend wrapper                                             |
+| Textareas                                 | `textarea`                                                        | Add character guidance, autosize option                                 |
+| Accordion (FAQ, task details)             | `accordion`                                                       | Restyle to token spacing/radius; enforce heading-button pattern         |
+| Tabs                                      | `tabs`                                                            | Restyle; enforce max 5–6 tabs, mobile fallback to Select                |
+| Toasts                                    | `sonner`                                                          | Restyle variants to status tokens; enforce max 3 stacked                |
+| Modals                                    | `dialog`                                                          | Enforce max-width 560px default, focus trap, mobile → full-screen/sheet |
+| Drawers                                   | `sheet`                                                           | Side variants for filters/menu (bottom on mobile, right on desktop)     |
+| Tables                                    | `table`                                                           | Wrap with responsive stacked-record fallback renderer                   |
+| Tooltip (icon-only labels)                | `tooltip`                                                         | Used only as supplement, never sole label source                        |
+| Command palette (help/search suggestions) | `command`                                                         | Used only for validated searchable lists                                |
+| Navigation menu (desktop nav)             | `navigation-menu`                                                 | Restyle to token classes; avoid hover-only disclosure                   |
+| Form                                      | `form` (React Hook Form integration)                              | Central `FormField` wrapper standardizes error/help pattern             |
 
 **Rule:** every shadcn primitive is wrapped once in `components/ui/` with token classes baked in; feature code never imports the raw shadcn defaults directly.
 
@@ -234,17 +235,17 @@ Resolved via a small `getHeaderVariant(pathname)` utility in `lib/utils/`, not p
 
 ## 8. Page Template Mapping
 
-| Wireframe page | Template component | Primary data source | Key patterns used |
-|---|---|---|---|
-| Desktop/Mobile Homepage | `HomepageTemplate` | CMS (hero, goal shortcuts, trust copy) + user session (resume state) | Hero, TrustIndicator, Card (task), ContentSection (how-it-works), Testimonial (conditional), HelpContactModule |
-| Standard Content Page | `ContentPageTemplate` | CMS/MDX | Breadcrumbs, ContentSection, Card (related), HelpContactModule (feedback) |
-| Listing Page | `ListingTemplate` | API (paginated/filterable) | Filters, ResultList/Card, EmptyState, Pagination |
-| Detail Page | `DetailTemplate` | API + CMS | Breadcrumbs, ContentSection, PricingBlock, TrustIndicator, Tabs/Accordion, Card (related), HelpContactModule |
-| Search Page | `SearchTemplate` | API (search endpoint) | Search input, grouped ResultList, EmptyState |
-| Form Page | `FormTemplate` | API (submit) + local draft state | FormStepper, FormField group, ErrorSummary, Alert (data-use) |
-| Help/FAQ Page | `HelpTemplate` | CMS (articles/FAQ) + API (case status) | Search, Card (categories), FAQAccordion, HelpContactModule, Card (support case) |
-| Account/Dashboard Page | `AccountTemplate` | API (session, records) | AccountNav, Table, FormField (preferences), HelpContactModule |
-| Error Page | `ErrorTemplate` | Runtime error boundary context | ErrorState, Alert (preserved-context), HelpContactModule |
+| Wireframe page          | Template component    | Primary data source                                                  | Key patterns used                                                                                              |
+| ----------------------- | --------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Desktop/Mobile Homepage | `HomepageTemplate`    | CMS (hero, goal shortcuts, trust copy) + user session (resume state) | Hero, TrustIndicator, Card (task), ContentSection (how-it-works), Testimonial (conditional), HelpContactModule |
+| Standard Content Page   | `ContentPageTemplate` | CMS/MDX                                                              | Breadcrumbs, ContentSection, Card (related), HelpContactModule (feedback)                                      |
+| Listing Page            | `ListingTemplate`     | API (paginated/filterable)                                           | Filters, ResultList/Card, EmptyState, Pagination                                                               |
+| Detail Page             | `DetailTemplate`      | API + CMS                                                            | Breadcrumbs, ContentSection, PricingBlock, TrustIndicator, Tabs/Accordion, Card (related), HelpContactModule   |
+| Search Page             | `SearchTemplate`      | API (search endpoint)                                                | Search input, grouped ResultList, EmptyState                                                                   |
+| Form Page               | `FormTemplate`        | API (submit) + local draft state                                     | FormStepper, FormField group, ErrorSummary, Alert (data-use)                                                   |
+| Help/FAQ Page           | `HelpTemplate`        | CMS (articles/FAQ) + API (case status)                               | Search, Card (categories), FAQAccordion, HelpContactModule, Card (support case)                                |
+| Account/Dashboard Page  | `AccountTemplate`     | API (session, records)                                               | AccountNav, Table, FormField (preferences), HelpContactModule                                                  |
+| Error Page              | `ErrorTemplate`       | Runtime error boundary context                                       | ErrorState, Alert (preserved-context), HelpContactModule                                                       |
 
 Each template is a **server component** that fetches data and passes typed props to patterns; only leaf interactive pieces (filter drawer, form fields, language selector) are client components.
 

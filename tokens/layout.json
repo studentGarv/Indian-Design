@@ -4,27 +4,67 @@
     "description": "Layout tokens: custom breakpoints, containers, and z-index hierarchy"
   },
   "tokens": {
-    "breakpoint.xs": { "value": "0px", "type": "layout", "description": "Mobile baseline constraint (320px+)" },
-    "breakpoint.sm": { "value": "480px", "type": "layout", "description": "Large mobile phones / small phablets" },
+    "breakpoint.xs": {
+      "value": "0px",
+      "type": "layout",
+      "description": "Mobile baseline constraint (320px+)"
+    },
+    "breakpoint.sm": {
+      "value": "480px",
+      "type": "layout",
+      "description": "Large mobile phones / small phablets"
+    },
     "breakpoint.md": { "value": "768px", "type": "layout", "description": "Tablets in portrait" },
-    "breakpoint.lg": { "value": "1024px", "type": "layout", "description": "Tablets in landscape / desktop" },
-    "breakpoint.xl": { "value": "1280px", "type": "layout", "description": "Wide desktop monitors" },
+    "breakpoint.lg": {
+      "value": "1024px",
+      "type": "layout",
+      "description": "Tablets in landscape / desktop"
+    },
+    "breakpoint.xl": {
+      "value": "1280px",
+      "type": "layout",
+      "description": "Wide desktop monitors"
+    },
 
     "container.xs": { "value": "100%", "type": "layout" },
     "container.sm": { "value": "100%", "type": "layout" },
     "container.md": { "value": "704px", "type": "layout", "description": "Tablet container width" },
-    "container.lg": { "value": "1184px", "type": "layout", "description": "Desktop container width" },
-    "container.xl": { "value": "1200px", "type": "layout", "description": "Max grid container width" },
-    "container.reading": { "value": "720px", "type": "layout", "description": "Optimized long-form prose container" },
+    "container.lg": {
+      "value": "1184px",
+      "type": "layout",
+      "description": "Desktop container width"
+    },
+    "container.xl": {
+      "value": "1200px",
+      "type": "layout",
+      "description": "Max grid container width"
+    },
+    "container.reading": {
+      "value": "720px",
+      "type": "layout",
+      "description": "Optimized long-form prose container"
+    },
 
     "z.base": { "value": "0", "type": "layout" },
-    "z.sticky": { "value": "10", "type": "layout", "description": "Sticky header and sticky bottom bar" },
+    "z.sticky": {
+      "value": "10",
+      "type": "layout",
+      "description": "Sticky header and sticky bottom bar"
+    },
     "z.dropdown": { "value": "20", "type": "layout", "description": "Combobox and menus" },
     "z.overlay": { "value": "30", "type": "layout", "description": "Backdrops" },
-    "z.drawer": { "value": "40", "type": "layout", "description": "Mobile filters sheet and side panels" },
+    "z.drawer": {
+      "value": "40",
+      "type": "layout",
+      "description": "Mobile filters sheet and side panels"
+    },
     "z.modal-backdrop": { "value": "50", "type": "layout" },
     "z.modal": { "value": "60", "type": "layout", "description": "Dialogs" },
-    "z.toast": { "value": "70", "type": "layout", "description": "Sonner toast notification stack" },
+    "z.toast": {
+      "value": "70",
+      "type": "layout",
+      "description": "Sonner toast notification stack"
+    },
     "z.tooltip": { "value": "80", "type": "layout", "description": "Momentary tooltips" }
   }
 }

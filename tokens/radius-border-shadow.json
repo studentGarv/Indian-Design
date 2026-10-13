@@ -5,16 +5,40 @@
   },
   "tokens": {
     "radius.none": { "value": "0px", "type": "radius" },
-    "radius.sm": { "value": "4px", "type": "radius", "description": "Subtle rounded corners on badges and tags" },
-    "radius.md": { "value": "8px", "type": "radius", "description": "Default control and card radius" },
+    "radius.sm": {
+      "value": "4px",
+      "type": "radius",
+      "description": "Subtle rounded corners on badges and tags"
+    },
+    "radius.md": {
+      "value": "8px",
+      "type": "radius",
+      "description": "Default control and card radius"
+    },
     "radius.lg": { "value": "12px", "type": "radius", "description": "Modals and bottom sheets" },
     "radius.xl": { "value": "16px", "type": "radius", "description": "Prominent surface cards" },
-    "radius.full": { "value": "9999px", "type": "radius", "description": "Pills and circular avatars" },
+    "radius.full": {
+      "value": "9999px",
+      "type": "radius",
+      "description": "Pills and circular avatars"
+    },
 
     "border.width.hairline": { "value": "1px", "type": "border" },
-    "border.width.default": { "value": "1px", "type": "border", "description": "Default border width" },
-    "border.width.strong": { "value": "2px", "type": "border", "description": "Input and focus active border" },
-    "border.width.focus": { "value": "2px", "type": "border", "description": "Visible focus ring width" },
+    "border.width.default": {
+      "value": "1px",
+      "type": "border",
+      "description": "Default border width"
+    },
+    "border.width.strong": {
+      "value": "2px",
+      "type": "border",
+      "description": "Input and focus active border"
+    },
+    "border.width.focus": {
+      "value": "2px",
+      "type": "border",
+      "description": "Visible focus ring width"
+    },
     "border.offset.focus": { "value": "2px", "type": "border", "description": "Focus ring offset" },
 
     "shadow.0": { "value": "none", "darkValue": "none", "type": "shadow" },

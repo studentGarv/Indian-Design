@@ -21,23 +21,23 @@
 
 ## Evidence Strength Matrix
 
-| Theme | Evidence strength | Representative sources | Notes |
-| --- | --- | --- | --- |
-| Rural–urban digital divide | Strong | [^1][^2][^15][^12][^3][^4] | Multiple official/government and academic datasets converge on significant disparities in access and literacy. |
-| Mobile-first behaviour | Strong | [^10][^5][^11][^23][^12] | IAMAI/Kantar and MMA/Kantar smartphone studies plus operator data consistently show mobile as primary access channel. |
-| Multilingual and vernacular dominance | Strong | [^5][^7][^17][^18][^24] | Google–KPMG, linguistic analyses, and social media studies show Indian languages and Hinglish dominate growth and engagement. |
-| Collectivism, family/community influence | Strong | [^9][^19][^20] | Cross-cultural psychology and marketing research consistently position India as collectivist with strong family influence on decisions. |
-| Digital literacy constraints | Strong | [^3][^25] | NSS-based household study and school-level digital literacy research indicate limited and uneven digital skills. |
-| Price sensitivity and comparison behaviour | Moderate | [^26][^27] | Category-specific and city-level studies show moderate-to-high price sensitivity; evidence is strong locally but heterogeneous nationally. |
-| Trust in government vs private platforms | Moderate | [^8][^6][^21] | Survey data show government relatively more trusted with data; UPI/DFS reports show trust in regulated payments rails. |
-| Transparency expectations | Moderate | [^28][^29] | Policy analyses highlight normative emphasis on transparency; empirical user-side expectations need more targeted UX research. |
-| Hinglish and code-mixing online | Strong | [^17][^18] | Linguistic and econometric studies with large corpora show widespread Hinglish usage and engagement benefit. |
-| Accessibility and disability inclusion | Strong (legal), Moderate (practice) | [^14][^30][^13] | Laws and guidelines clearly mandate accessibility; empirical reviews show widespread non-compliance but data are mostly descriptive. |
-| Customer support expectations | Strong | [^22] | Large-scale CX survey reports very high expectations and willingness to pay/switch based on service quality. |
-| Digital onboarding patterns (fintech) | Moderate | [^31][^32][^6][^21] | Industry UX analyses and payment reports give robust structural patterns, but user micro-behaviours need more lab/field validation. |
-| Authority and expertise perception online | Hypothesis | [^9][^18][^33] | Cross-cultural work implies respect for expertise and hierarchy; specific digital contexts in India need dedicated studies. |
-| Regional cultural differences (north/south/east/west) | Moderate | [^15][^16][^5][^7] | Digital divide and language studies show systematic regional differences; broader cultural generalizations risk stereotype if not localized. |
-| Price sensitivity stereotypes (“India is cheap”) | Stereotype | [^27][^26] | Global consumer research cautions against assuming uniformly high price sensitivity; context and category matter. |
+| Theme                                                 | Evidence strength                   | Representative sources     | Notes                                                                                                                                        |
+| ----------------------------------------------------- | ----------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rural–urban digital divide                            | Strong                              | [^1][^2][^15][^12][^3][^4] | Multiple official/government and academic datasets converge on significant disparities in access and literacy.                               |
+| Mobile-first behaviour                                | Strong                              | [^10][^5][^11][^23][^12]   | IAMAI/Kantar and MMA/Kantar smartphone studies plus operator data consistently show mobile as primary access channel.                        |
+| Multilingual and vernacular dominance                 | Strong                              | [^5][^7][^17][^18][^24]    | Google–KPMG, linguistic analyses, and social media studies show Indian languages and Hinglish dominate growth and engagement.                |
+| Collectivism, family/community influence              | Strong                              | [^9][^19][^20]             | Cross-cultural psychology and marketing research consistently position India as collectivist with strong family influence on decisions.      |
+| Digital literacy constraints                          | Strong                              | [^3][^25]                  | NSS-based household study and school-level digital literacy research indicate limited and uneven digital skills.                             |
+| Price sensitivity and comparison behaviour            | Moderate                            | [^26][^27]                 | Category-specific and city-level studies show moderate-to-high price sensitivity; evidence is strong locally but heterogeneous nationally.   |
+| Trust in government vs private platforms              | Moderate                            | [^8][^6][^21]              | Survey data show government relatively more trusted with data; UPI/DFS reports show trust in regulated payments rails.                       |
+| Transparency expectations                             | Moderate                            | [^28][^29]                 | Policy analyses highlight normative emphasis on transparency; empirical user-side expectations need more targeted UX research.               |
+| Hinglish and code-mixing online                       | Strong                              | [^17][^18]                 | Linguistic and econometric studies with large corpora show widespread Hinglish usage and engagement benefit.                                 |
+| Accessibility and disability inclusion                | Strong (legal), Moderate (practice) | [^14][^30][^13]            | Laws and guidelines clearly mandate accessibility; empirical reviews show widespread non-compliance but data are mostly descriptive.         |
+| Customer support expectations                         | Strong                              | [^22]                      | Large-scale CX survey reports very high expectations and willingness to pay/switch based on service quality.                                 |
+| Digital onboarding patterns (fintech)                 | Moderate                            | [^31][^32][^6][^21]        | Industry UX analyses and payment reports give robust structural patterns, but user micro-behaviours need more lab/field validation.          |
+| Authority and expertise perception online             | Hypothesis                          | [^9][^18][^33]             | Cross-cultural work implies respect for expertise and hierarchy; specific digital contexts in India need dedicated studies.                  |
+| Regional cultural differences (north/south/east/west) | Moderate                            | [^15][^16][^5][^7]         | Digital divide and language studies show systematic regional differences; broader cultural generalizations risk stereotype if not localized. |
+| Price sensitivity stereotypes (“India is cheap”)      | Stereotype                          | [^27][^26]                 | Global consumer research cautions against assuming uniformly high price sensitivity; context and category matter.                            |
 
 ## Regional Variations
 
@@ -281,7 +281,7 @@ Evidence for UPI supports this staged model; similar patterns likely exist for o
 
 20. [Family Influence on Consumer Behavior in India | PDF - Scribd](https://www.scribd.com/doc/282723350/Family-Infuence) - Indian consumer behavior is greatly influenced by family values and traditions. In India, family for...
 
-21. [UPI Adoption in India: Usage Patterns, Behavioural Shifts ... - IRJEdT](https://www.irjweb.com/viewarticle.php?aid=UPI-Adoption-in-India:-Usage-Patterns,-Behavioural-Shifts,-and-Economic-Impact-(2019-to-2024)) - This paper analyses UPI's economic and behavioural footprint over the five-year period from 2019 to ...
+21. [UPI Adoption in India: Usage Patterns, Behavioural Shifts ... - IRJEdT](<https://www.irjweb.com/viewarticle.php?aid=UPI-Adoption-in-India:-Usage-Patterns,-Behavioural-Shifts,-and-Economic-Impact-(2019-to-2024)>) - This paper analyses UPI's economic and behavioural footprint over the five-year period from 2019 to ...
 
 22. [84% of Indian Consumers Feel Like Service is an afterthought: Study](https://www.itnext.in/article/2022/01/21/84-indian-consumers-feel-service-afterthought-study) - Customer expectations grew over the past year as 88% of Indian consumers say their customer service ...
 
@@ -308,4 +308,3 @@ Evidence for UPI supports this staged model; similar patterns likely exist for o
 33. [The Virality Gap : Political Misinformation and the Information Crisis ...](https://www.ijert.org/the-virality-gap-political-misinformation-and-the-information-crisis-in-india-s-digital-democracy-ijertv15is050041) - CASE STUDIES: THE VIRALITY GAP IN ACTION. The following four case studies represent distinct categor...
 
 34. [Styles of Communication: Direct and Indirect - Peace Corps](https://files.peacecorps.gov/wws/interactive/culturematters/Ch3/stylescommunication.html) - Because people in high context cultures already know and understand each other quite well, they have...
-

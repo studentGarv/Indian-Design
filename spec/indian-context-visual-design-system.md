@@ -33,12 +33,12 @@ The system uses color to support hierarchy and state—not to make cultural clai
 
 ### Primary palette — Anchor Navy
 
-| Token | Value | Primary use | Functional purpose |
-|---|---:|---|---|
+| Token               |     Value | Primary use                                                          | Functional purpose                                                           |
+| ------------------- | --------: | -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `color.primary.900` | `#12304A` | Primary actions, key links, high-emphasis headings on light surfaces | Creates a stable anchor for navigation, accountability, and decisive actions |
-| `color.primary.800` | `#1B3D5A` | Hover/active variants, strong navigation states | Sustains interaction feedback without introducing a new hue |
-| `color.primary.100` | `#E8F0F6` | Selected backgrounds, low-emphasis information surfaces | Gives selection/state context without relying on saturated fill |
-| `color.primary.050` | `#F4F8FB` | Soft primary surface | Supports grouping and orientation |
+| `color.primary.800` | `#1B3D5A` | Hover/active variants, strong navigation states                      | Sustains interaction feedback without introducing a new hue                  |
+| `color.primary.100` | `#E8F0F6` | Selected backgrounds, low-emphasis information surfaces              | Gives selection/state context without relying on saturated fill              |
+| `color.primary.050` | `#F4F8FB` | Soft primary surface                                                 | Supports grouping and orientation                                            |
 
 **Functional purpose:** A deep blue family gives the system a dependable control and reading anchor. `#12304A` on white has an approximately **13.57:1** contrast ratio, suitable for normal text and primary action labels.
 
@@ -52,11 +52,11 @@ The system uses color to support hierarchy and state—not to make cultural clai
 
 ### Secondary palette — Teal
 
-| Token | Value | Primary use | Functional purpose |
-|---|---:|---|---|
+| Token                 |     Value | Primary use                                                             | Functional purpose                                           |
+| --------------------- | --------: | ----------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `color.secondary.800` | `#0D5D63` | Secondary actions, navigation emphasis, supportive interactive elements | Differentiates helpful action from the single primary action |
-| `color.secondary.100` | `#DDF1F0` | Informational highlights and selected support states | Gives calm grouping for help and explanatory content |
-| `color.secondary.050` | `#F2FAF9` | Soft informational surfaces | Separates explanatory modules from neutral content |
+| `color.secondary.100` | `#DDF1F0` | Informational highlights and selected support states                    | Gives calm grouping for help and explanatory content         |
+| `color.secondary.050` | `#F2FAF9` | Soft informational surfaces                                             | Separates explanatory modules from neutral content           |
 
 **Functional purpose:** Teal provides a second functional channel for assistive, informational, or secondary actions without diluting primary-action clarity.
 
@@ -72,12 +72,12 @@ The system uses color to support hierarchy and state—not to make cultural clai
 
 Accents may be used for content emphasis, differentiation of non-critical categories, and data visualization. They are not default action colors.
 
-| Token | Value | Suggested role | Constraint |
-|---|---:|---|---|
-| `color.accent.berry.700` | `#9C2D44` | Editorial emphasis, optional featured content, categorical data | Not for destructive/error state |
-| `color.accent.amber.800` | `#A53F00` | Attention/amber warning, time-sensitive non-emergency state | Always pair with explicit warning text/icon |
-| `color.accent.violet.700` | `#56459B` | Optional categorization or data series | Must pass contextual contrast testing |
-| `color.accent.sky.700` | `#246B9B` | Optional data series or neutral status | Not a replacement for links unless treated as a link token |
+| Token                     |     Value | Suggested role                                                  | Constraint                                                 |
+| ------------------------- | --------: | --------------------------------------------------------------- | ---------------------------------------------------------- |
+| `color.accent.berry.700`  | `#9C2D44` | Editorial emphasis, optional featured content, categorical data | Not for destructive/error state                            |
+| `color.accent.amber.800`  | `#A53F00` | Attention/amber warning, time-sensitive non-emergency state     | Always pair with explicit warning text/icon                |
+| `color.accent.violet.700` | `#56459B` | Optional categorization or data series                          | Must pass contextual contrast testing                      |
+| `color.accent.sky.700`    | `#246B9B` | Optional data series or neutral status                          | Not a replacement for links unless treated as a link token |
 
 **Functional purpose:** Accents create limited differentiation in editorial modules and complex content without turning the website into a multicolor dashboard.
 
@@ -91,17 +91,17 @@ Accents may be used for content emphasis, differentiation of non-critical catego
 
 ### Neutral palette — Reading and surface infrastructure
 
-| Token | Value | Use |
-|---|---:|---|
-| `color.neutral.950` | `#1B2733` | Highest-emphasis text, headings |
-| `color.neutral.800` | `#334155` | Body text and strong icons |
-| `color.neutral.700` | `#4B5A68` | Secondary text, metadata where contrast passes |
-| `color.neutral.600` | `#5E6B78` | Supporting text on white; approximately 5.45:1 on white |
+| Token               |     Value | Use                                                           |
+| ------------------- | --------: | ------------------------------------------------------------- |
+| `color.neutral.950` | `#1B2733` | Highest-emphasis text, headings                               |
+| `color.neutral.800` | `#334155` | Body text and strong icons                                    |
+| `color.neutral.700` | `#4B5A68` | Secondary text, metadata where contrast passes                |
+| `color.neutral.600` | `#5E6B78` | Supporting text on white; approximately 5.45:1 on white       |
 | `color.neutral.400` | `#9AA6B2` | Disabled/non-essential visual treatment only; never body text |
-| `color.neutral.200` | `#D9E1E7` | Borders and dividers |
-| `color.neutral.100` | `#EAF0F3` | Subtle surface separation |
-| `color.neutral.050` | `#F7F9FB` | Page background / quiet surface |
-| `color.white` | `#FFFFFF` | Primary content surface |
+| `color.neutral.200` | `#D9E1E7` | Borders and dividers                                          |
+| `color.neutral.100` | `#EAF0F3` | Subtle surface separation                                     |
+| `color.neutral.050` | `#F7F9FB` | Page background / quiet surface                               |
+| `color.white`       | `#FFFFFF` | Primary content surface                                       |
 
 **Functional purpose:** Neutrals carry most of the system. They support long reading, multiple scripts, information grouping, and state clarity without visual noise.
 
@@ -115,12 +115,12 @@ Accents may be used for content emphasis, differentiation of non-critical catego
 
 ### Semantic colors — Status is always dual-coded
 
-| Semantic token | Value | Light surface | Required non-color cue |
-|---|---:|---|---|
-| `color.success.800` | `#075E3B` | `color.success.050: #EEF9F3` | Success icon + “Completed” / explicit outcome text |
-| `color.warning.800` | `#A53F00` | `color.warning.050: #FFF5ED` | Warning icon + reason + next action |
-| `color.error.800` | `#8D1F2D` | `color.error.050: #FFF4F5` | Error icon + field/task explanation + recovery path |
-| `color.info.800` | `#0D5D63` | `color.info.050: #F2FAF9` | Information icon + concise explanation |
+| Semantic token      |     Value | Light surface                | Required non-color cue                                 |
+| ------------------- | --------: | ---------------------------- | ------------------------------------------------------ |
+| `color.success.800` | `#075E3B` | `color.success.050: #EEF9F3` | Success icon + “Completed” / explicit outcome text     |
+| `color.warning.800` | `#A53F00` | `color.warning.050: #FFF5ED` | Warning icon + reason + next action                    |
+| `color.error.800`   | `#8D1F2D` | `color.error.050: #FFF4F5`   | Error icon + field/task explanation + recovery path    |
+| `color.info.800`    | `#0D5D63` | `color.info.050: #F2FAF9`    | Information icon + concise explanation                 |
 | `color.pending.800` | `#56459B` | `color.pending.050: #F5F3FE` | “Pending” label + timestamp/next update where relevant |
 
 **Functional purpose:** Semantic colors allow fast scanning of status in complex flows such as application, payment, support, and recovery.
@@ -142,11 +142,9 @@ Accents may be used for content emphasis, differentiation of non-critical catego
 **Recommended production family: `Noto Sans` / `Noto Sans Devanagari`, with regional Noto Sans script families as fallbacks.**
 
 ```css
-font-family:
-  "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil",
-  "Noto Sans Telugu", "Noto Sans Bengali", "Noto Sans Gujarati",
-  "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi",
-  "Noto Sans Oriya", system-ui, sans-serif;
+font-family: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Telugu',
+  'Noto Sans Bengali', 'Noto Sans Gujarati', 'Noto Sans Kannada', 'Noto Sans Malayalam',
+  'Noto Sans Gurmukhi', 'Noto Sans Oriya', system-ui, sans-serif;
 ```
 
 **Optional product-branding alternative:** Use `Noto Sans` as the UI/text system and a separate display family only if it offers tested Devanagari and future-script parity. Do not pair a highly stylized Latin-only display face with a generic fallback for Indian scripts; that makes non-Latin languages visually second-class.
@@ -165,17 +163,17 @@ font-family:
 
 Base size: **16 px** minimum for body/UI text. Use a 1.25-ish scale with practical mobile values rather than rigid mathematical purity.
 
-| Token | Desktop / wide | Mobile | Weight | Line height | Use |
-|---|---:|---:|---:|---:|---|
-| `type.display` | 40 px / 2.5 rem | 32 px / 2 rem | 700 | 1.20 | Rare page-level statements |
-| `type.h1` | 32 px / 2 rem | 28 px / 1.75 rem | 700 | 1.25 | Page title |
-| `type.h2` | 24 px / 1.5 rem | 22 px / 1.375 rem | 700 | 1.30 | Major sections |
-| `type.h3` | 20 px / 1.25 rem | 20 px / 1.25 rem | 600 | 1.35 | Subsections / cards |
-| `type.title` | 18 px / 1.125 rem | 18 px / 1.125 rem | 600 | 1.40 | Components, list group titles |
-| `type.body` | 16 px / 1 rem | 16 px / 1 rem | 400 | 1.55 | Default body / form text |
-| `type.body-sm` | 14 px / .875 rem | 14 px / .875 rem | 400 | 1.50 | Secondary copy; never critical dense text alone |
-| `type.label` | 14 px / .875 rem | 14 px / .875 rem | 600 | 1.35 | Buttons, fields, navigation |
-| `type.caption` | 12 px / .75 rem | 12 px / .75 rem | 400–500 | 1.40 | Supplemental metadata only |
+| Token          |    Desktop / wide |            Mobile |  Weight | Line height | Use                                             |
+| -------------- | ----------------: | ----------------: | ------: | ----------: | ----------------------------------------------- |
+| `type.display` |   40 px / 2.5 rem |     32 px / 2 rem |     700 |        1.20 | Rare page-level statements                      |
+| `type.h1`      |     32 px / 2 rem |  28 px / 1.75 rem |     700 |        1.25 | Page title                                      |
+| `type.h2`      |   24 px / 1.5 rem | 22 px / 1.375 rem |     700 |        1.30 | Major sections                                  |
+| `type.h3`      |  20 px / 1.25 rem |  20 px / 1.25 rem |     600 |        1.35 | Subsections / cards                             |
+| `type.title`   | 18 px / 1.125 rem | 18 px / 1.125 rem |     600 |        1.40 | Components, list group titles                   |
+| `type.body`    |     16 px / 1 rem |     16 px / 1 rem |     400 |        1.55 | Default body / form text                        |
+| `type.body-sm` |  14 px / .875 rem |  14 px / .875 rem |     400 |        1.50 | Secondary copy; never critical dense text alone |
+| `type.label`   |  14 px / .875 rem |  14 px / .875 rem |     600 |        1.35 | Buttons, fields, navigation                     |
+| `type.caption` |   12 px / .75 rem |   12 px / .75 rem | 400–500 |        1.40 | Supplemental metadata only                      |
 
 ### Script rules
 
@@ -201,19 +199,19 @@ Base size: **16 px** minimum for body/UI text. Use a 1.25-ish scale with practic
 
 ### Base unit: 4 px
 
-| Token | Value | Typical use |
-|---|---:|---|
-| `space.1` | 4 px | Icon-to-label adjustments, tight inline gaps |
-| `space.2` | 8 px | Field label to control, inline groups |
-| `space.3` | 12 px | List-item internal gaps, compact card padding |
-| `space.4` | 16 px | Default mobile page inset, body rhythm, control gaps |
-| `space.5` | 20 px | Card padding, grouped-content separation |
-| `space.6` | 24 px | Component separation, section subgroups |
-| `space.8` | 32 px | Major component separation |
-| `space.10` | 40 px | Mobile section spacing |
-| `space.12` | 48 px | Desktop section spacing |
-| `space.16` | 64 px | Large desktop section spacing |
-| `space.20` | 80 px | Page-level spacing only |
+| Token      | Value | Typical use                                          |
+| ---------- | ----: | ---------------------------------------------------- |
+| `space.1`  |  4 px | Icon-to-label adjustments, tight inline gaps         |
+| `space.2`  |  8 px | Field label to control, inline groups                |
+| `space.3`  | 12 px | List-item internal gaps, compact card padding        |
+| `space.4`  | 16 px | Default mobile page inset, body rhythm, control gaps |
+| `space.5`  | 20 px | Card padding, grouped-content separation             |
+| `space.6`  | 24 px | Component separation, section subgroups              |
+| `space.8`  | 32 px | Major component separation                           |
+| `space.10` | 40 px | Mobile section spacing                               |
+| `space.12` | 48 px | Desktop section spacing                              |
+| `space.16` | 64 px | Large desktop section spacing                        |
+| `space.20` | 80 px | Page-level spacing only                              |
 
 **Functional purpose:** A compact but breathable scale supports one-handed mobile scanning, clear grouping, and progressive disclosure without wasting vertical space.
 
@@ -231,13 +229,13 @@ Base size: **16 px** minimum for body/UI text. Use a 1.25-ish scale with practic
 
 ### Mobile-first grid
 
-| Breakpoint | Content columns | Gutters | Outer margin | Max content width |
-|---|---:|---:|---:|---:|
-| 320–479 px | 4 | 12 px | 16 px | Full width |
-| 480–767 px | 4 | 16 px | 20 px | Full width |
-| 768–1023 px | 8 | 20 px | 32 px | 704 px |
-| 1024–1279 px | 12 | 24 px | 48 px | 1184 px |
-| ≥1280 px | 12 | 24 px | 64 px | 1200 px |
+| Breakpoint   | Content columns | Gutters | Outer margin | Max content width |
+| ------------ | --------------: | ------: | -----------: | ----------------: |
+| 320–479 px   |               4 |   12 px |        16 px |        Full width |
+| 480–767 px   |               4 |   16 px |        20 px |        Full width |
+| 768–1023 px  |               8 |   20 px |        32 px |            704 px |
+| 1024–1279 px |              12 |   24 px |        48 px |           1184 px |
+| ≥1280 px     |              12 |   24 px |        64 px |           1200 px |
 
 ### Layout rules
 
@@ -264,14 +262,14 @@ Base size: **16 px** minimum for body/UI text. Use a 1.25-ish scale with practic
 
 Use mostly rectangular forms with modest rounding, clear edges, and generous internal spacing. Shapes should clarify containment, interactivity, and grouping—not express cultural motifs.
 
-| Element | Shape rule |
-|---|---|
-| Page/surface | Square or 4 px rounding where needed |
-| Cards / grouped modules | 12 px rounding |
-| Inputs / selectors | 8 px rounding |
-| Buttons | 8 px rounding |
-| Tags / compact status chips | 999 px pill only when compact and non-primary |
-| Avatars | Circle only for an actual person/organization avatar |
+| Element                     | Shape rule                                           |
+| --------------------------- | ---------------------------------------------------- |
+| Page/surface                | Square or 4 px rounding where needed                 |
+| Cards / grouped modules     | 12 px rounding                                       |
+| Inputs / selectors          | 8 px rounding                                        |
+| Buttons                     | 8 px rounding                                        |
+| Tags / compact status chips | 999 px pill only when compact and non-primary        |
+| Avatars                     | Circle only for an actual person/organization avatar |
 
 **Functional purpose:** Modest rounding differentiates controls and grouped information while preserving an accountable, service-oriented structure.
 
@@ -287,13 +285,13 @@ Use mostly rectangular forms with modest rounding, clear edges, and generous int
 
 ## 6. Border Radius System
 
-| Token | Value | Use |
-|---|---:|---|
-| `radius.none` | 0 px | Data tables, edge-to-edge layout sections if needed |
-| `radius.sm` | 4 px | Small containers, checkboxes, utility items |
-| `radius.md` | 8 px | Inputs, buttons, dropdowns |
-| `radius.lg` | 12 px | Cards, dialogs, grouped surface modules |
-| `radius.xl` | 16 px | Large lightweight panels only |
+| Token         |  Value | Use                                                     |
+| ------------- | -----: | ------------------------------------------------------- |
+| `radius.none` |   0 px | Data tables, edge-to-edge layout sections if needed     |
+| `radius.sm`   |   4 px | Small containers, checkboxes, utility items             |
+| `radius.md`   |   8 px | Inputs, buttons, dropdowns                              |
+| `radius.lg`   |  12 px | Cards, dialogs, grouped surface modules                 |
+| `radius.xl`   |  16 px | Large lightweight panels only                           |
 | `radius.full` | 999 px | Compact tags, avatar masks, not primary page containers |
 
 **Functional purpose:** Creates a consistent containment hierarchy: controls are clearly interactive, grouped content is clearly related, and large panels do not feel visually aggressive.
@@ -314,12 +312,12 @@ Use mostly rectangular forms with modest rounding, clear edges, and generous int
 
 In a service website, elevation should establish relationship and temporary state—not create a glossy or “app-like” illusion. Prefer neutral borders for persistent grouping. Use shadows sparingly for overlays, menus, sticky action areas, and focused floating elements.
 
-| Token | CSS shadow | Use |
-|---|---|---|
-| `elevation.0` | `none` | Page surface; default content |
-| `elevation.1` | `0 1px 2px rgba(18, 48, 74, 0.08)` | Hoverable card or low-priority raised element |
-| `elevation.2` | `0 4px 12px rgba(18, 48, 74, 0.12)` | Menus, sticky action bars, selected floating elements |
-| `elevation.3` | `0 12px 28px rgba(18, 48, 74, 0.16)` | Dialogs, modal sheets, high-attention overlays |
+| Token         | CSS shadow                           | Use                                                   |
+| ------------- | ------------------------------------ | ----------------------------------------------------- |
+| `elevation.0` | `none`                               | Page surface; default content                         |
+| `elevation.1` | `0 1px 2px rgba(18, 48, 74, 0.08)`   | Hoverable card or low-priority raised element         |
+| `elevation.2` | `0 4px 12px rgba(18, 48, 74, 0.12)`  | Menus, sticky action bars, selected floating elements |
+| `elevation.3` | `0 12px 28px rgba(18, 48, 74, 0.16)` | Dialogs, modal sheets, high-attention overlays        |
 
 **Functional purpose:** Helps users distinguish persistent content from temporary overlays and identifies the active layer in a task.
 
@@ -335,17 +333,17 @@ In a service website, elevation should establish relationship and temporary stat
 
 ## 8. Surface System
 
-| Surface token | Value | Intended use |
-|---|---:|---|
-| `surface.page` | `#F7F9FB` | Site background; low-contrast framing |
-| `surface.default` | `#FFFFFF` | Main reading/task surface |
-| `surface.subtle` | `#F4F8FB` | Quiet grouping, sidebar/support content |
-| `surface.info` | `#F2FAF9` | Informational explanation modules |
-| `surface.selected` | `#E8F0F6` | Selected list/item state, not hover-only |
-| `surface.success` | `#EEF9F3` | Completion summary, noncritical success notice |
-| `surface.warning` | `#FFF5ED` | Warning/contextual attention state |
-| `surface.error` | `#FFF4F5` | Error explanation/recovery container |
-| `surface.inverse` | `#12304A` | Limited high-emphasis footer or action context |
+| Surface token      |     Value | Intended use                                   |
+| ------------------ | --------: | ---------------------------------------------- |
+| `surface.page`     | `#F7F9FB` | Site background; low-contrast framing          |
+| `surface.default`  | `#FFFFFF` | Main reading/task surface                      |
+| `surface.subtle`   | `#F4F8FB` | Quiet grouping, sidebar/support content        |
+| `surface.info`     | `#F2FAF9` | Informational explanation modules              |
+| `surface.selected` | `#E8F0F6` | Selected list/item state, not hover-only       |
+| `surface.success`  | `#EEF9F3` | Completion summary, noncritical success notice |
+| `surface.warning`  | `#FFF5ED` | Warning/contextual attention state             |
+| `surface.error`    | `#FFF4F5` | Error explanation/recovery container           |
+| `surface.inverse`  | `#12304A` | Limited high-emphasis footer or action context |
 
 ### Surface rules
 
@@ -437,14 +435,14 @@ In a service website, elevation should establish relationship and temporary stat
 
 Motion should explain a causal relationship: a panel opened, a task moved forward, a result arrived, or a status changed. It should not be required to understand content and must never delay a core action.
 
-| Motion token | Value | Use |
-|---|---:|---|
-| `motion.instant` | 0 ms | Reduced-motion preference; immediate status changes |
-| `motion.fast` | 120 ms | Press/hover feedback, small icon state change |
-| `motion.standard` | 180 ms | Accordion, dropdown, inline validation expansion |
-| `motion.slow` | 240 ms | Modal/sheet enter/exit, step transition when appropriate |
-| `motion.easing.standard` | `cubic-bezier(0.2, 0, 0, 1)` | Most enter/exit transitions |
-| `motion.easing.exit` | `cubic-bezier(0.4, 0, 1, 1)` | Dismissal/exit only |
+| Motion token             |                        Value | Use                                                      |
+| ------------------------ | ---------------------------: | -------------------------------------------------------- |
+| `motion.instant`         |                         0 ms | Reduced-motion preference; immediate status changes      |
+| `motion.fast`            |                       120 ms | Press/hover feedback, small icon state change            |
+| `motion.standard`        |                       180 ms | Accordion, dropdown, inline validation expansion         |
+| `motion.slow`            |                       240 ms | Modal/sheet enter/exit, step transition when appropriate |
+| `motion.easing.standard` | `cubic-bezier(0.2, 0, 0, 1)` | Most enter/exit transitions                              |
+| `motion.easing.exit`     | `cubic-bezier(0.4, 0, 1, 1)` | Dismissal/exit only                                      |
 
 ### Motion rules
 
@@ -525,19 +523,19 @@ The target baseline is **WCAG 2.2 AA**, with higher contrast and simpler interac
 
 ## Component-Level Visual Implications
 
-| Component | Visual system implication | Behavioral reason |
-|---|---|---|
-| Primary button | `primary.900` fill, white text, 8 px radius, 44 px min height, explicit action label | One decisive action per task step reduces ambiguity |
-| Secondary button | White/subtle surface, `primary.900` text/border, same target and label clarity | Provides a safe alternative without competing with the main action |
-| Destructive action | `error.800` only after explicit consequence/review context; never as a casual primary CTA | Reduces irreversible-action uncertainty |
-| Form field | 16 px text, persistent label, 8 px radius, visible boundary, inline help/error | Supports comprehension, validation, and multilingual expansion |
-| Status notice | Semantic tint + icon + heading/label + action/next step | Status must be understood without color alone |
-| Card | `surface.default`, `neutral.200` border, 12 px radius, no shadow by default | Group related information without card-grid overload |
-| Dialog/sheet | `surface.default`, elevation.3, visible title/close/cancel, focus trap, safe exit | Temporary high-attention state with recoverability |
-| Navigation item | Icon + text label; selected state uses color plus text/indicator | Familiar task-first navigation and accessible selection |
-| Help module | `surface.info` only when it adds contextual value; concise title and direct next action | Help should be part of doing, not a dead-end destination |
-| Trust/verification block | Factual operator/affiliation statement in text, verification link, terms/recourse route | Trust through proof, not decorative badges |
-| Receipt/outcome | Clear status, reference ID, timestamp when applicable, next step, share/download only if real | Supports post-action confidence and verification |
+| Component                | Visual system implication                                                                     | Behavioral reason                                                  |
+| ------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Primary button           | `primary.900` fill, white text, 8 px radius, 44 px min height, explicit action label          | One decisive action per task step reduces ambiguity                |
+| Secondary button         | White/subtle surface, `primary.900` text/border, same target and label clarity                | Provides a safe alternative without competing with the main action |
+| Destructive action       | `error.800` only after explicit consequence/review context; never as a casual primary CTA     | Reduces irreversible-action uncertainty                            |
+| Form field               | 16 px text, persistent label, 8 px radius, visible boundary, inline help/error                | Supports comprehension, validation, and multilingual expansion     |
+| Status notice            | Semantic tint + icon + heading/label + action/next step                                       | Status must be understood without color alone                      |
+| Card                     | `surface.default`, `neutral.200` border, 12 px radius, no shadow by default                   | Group related information without card-grid overload               |
+| Dialog/sheet             | `surface.default`, elevation.3, visible title/close/cancel, focus trap, safe exit             | Temporary high-attention state with recoverability                 |
+| Navigation item          | Icon + text label; selected state uses color plus text/indicator                              | Familiar task-first navigation and accessible selection            |
+| Help module              | `surface.info` only when it adds contextual value; concise title and direct next action       | Help should be part of doing, not a dead-end destination           |
+| Trust/verification block | Factual operator/affiliation statement in text, verification link, terms/recourse route       | Trust through proof, not decorative badges                         |
+| Receipt/outcome          | Clear status, reference ID, timestamp when applicable, next step, share/download only if real | Supports post-action confidence and verification                   |
 
 ---
 
@@ -548,14 +546,54 @@ The target baseline is **WCAG 2.2 AA**, with higher contrast and simpler interac
   "color": {
     "primary": { "900": "#12304A", "800": "#1B3D5A", "100": "#E8F0F6", "050": "#F4F8FB" },
     "secondary": { "800": "#0D5D63", "100": "#DDF1F0", "050": "#F2FAF9" },
-    "neutral": { "950": "#1B2733", "800": "#334155", "700": "#4B5A68", "600": "#5E6B78", "400": "#9AA6B2", "200": "#D9E1E7", "100": "#EAF0F3", "050": "#F7F9FB", "white": "#FFFFFF" },
-    "semantic": { "success": "#075E3B", "warning": "#A53F00", "error": "#8D1F2D", "info": "#0D5D63", "pending": "#56459B" }
+    "neutral": {
+      "950": "#1B2733",
+      "800": "#334155",
+      "700": "#4B5A68",
+      "600": "#5E6B78",
+      "400": "#9AA6B2",
+      "200": "#D9E1E7",
+      "100": "#EAF0F3",
+      "050": "#F7F9FB",
+      "white": "#FFFFFF"
+    },
+    "semantic": {
+      "success": "#075E3B",
+      "warning": "#A53F00",
+      "error": "#8D1F2D",
+      "info": "#0D5D63",
+      "pending": "#56459B"
+    }
   },
-  "font": { "family": "Noto Sans, Noto Sans Devanagari, regional Noto Sans fallbacks, system-ui, sans-serif", "baseSize": "16px" },
-  "space": { "1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "20px", "6": "24px", "8": "32px", "10": "40px", "12": "48px", "16": "64px", "20": "80px" },
+  "font": {
+    "family": "Noto Sans, Noto Sans Devanagari, regional Noto Sans fallbacks, system-ui, sans-serif",
+    "baseSize": "16px"
+  },
+  "space": {
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "20px",
+    "6": "24px",
+    "8": "32px",
+    "10": "40px",
+    "12": "48px",
+    "16": "64px",
+    "20": "80px"
+  },
   "radius": { "sm": "4px", "md": "8px", "lg": "12px", "xl": "16px", "full": "999px" },
-  "elevation": { "1": "0 1px 2px rgba(18,48,74,.08)", "2": "0 4px 12px rgba(18,48,74,.12)", "3": "0 12px 28px rgba(18,48,74,.16)" },
-  "motion": { "fast": "120ms", "standard": "180ms", "slow": "240ms", "easing": "cubic-bezier(0.2, 0, 0, 1)" }
+  "elevation": {
+    "1": "0 1px 2px rgba(18,48,74,.08)",
+    "2": "0 4px 12px rgba(18,48,74,.12)",
+    "3": "0 12px 28px rgba(18,48,74,.16)"
+  },
+  "motion": {
+    "fast": "120ms",
+    "standard": "180ms",
+    "slow": "240ms",
+    "easing": "cubic-bezier(0.2, 0, 0, 1)"
+  }
 }
 ```
 

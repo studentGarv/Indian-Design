@@ -35,7 +35,22 @@ describe('Feature: indian-context-website-framework, Property 1 & Property 2: De
   it('Property 1: Token change propagates through semantic layer', () => {
     const tokensSrcDir = path.resolve(process.cwd(), 'tokens');
     const hexChar = fc.constantFrom(
-      '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'
+      '0',
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+      '6',
+      '7',
+      '8',
+      '9',
+      'A',
+      'B',
+      'C',
+      'D',
+      'E',
+      'F'
     );
     const hexColorArb = fc
       .tuple(hexChar, hexChar, hexChar, hexChar, hexChar, hexChar)
@@ -189,7 +204,10 @@ describe('Feature: indian-context-website-framework, Property 1 & Property 2: De
     fc.assert(
       fc.property(fc.constantFrom(...allNormalPairs), (pair) => {
         const ratio = getContrastRatio(pair.fg, pair.bg);
-        expect(ratio, `${pair.name} (${pair.fg} on ${pair.bg}) ratio=${ratio.toFixed(2)}`).toBeGreaterThanOrEqual(4.5);
+        expect(
+          ratio,
+          `${pair.name} (${pair.fg} on ${pair.bg}) ratio=${ratio.toFixed(2)}`
+        ).toBeGreaterThanOrEqual(4.5);
       }),
       { numRuns: 100 }
     );

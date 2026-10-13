@@ -96,14 +96,14 @@ The experience should be:
 
 The desired emotional outcomes are not “Indian” emotions; they are human outcomes made especially important by the documented environment of variable access, multilingual use, and trust risk.
 
-| Emotional goal | What should cause it | Evidence connection | Confidence |
-|---|---|---|---|
-| **Orientation** | A user can immediately answer: “What is this service, and what can I do now?” | Task-first navigation and plain-language orientation are required by the UX and IA frameworks.[file:70][file:71] | Strong |
-| **Calm** | The interface does not rush, surprise, overload, or trap people; it shows progress and safe exits | Progressive disclosure, explicit validation, feedback, recovery, and low cognitive load are supported principles.[file:69][file:70][file:71] | Strong |
-| **Agency** | A user can change language, understand permissions, correct input, control data, and choose support channels | Data control, language continuity, input support, and multi-channel help are core framework decisions.[file:70][file:71] | Strong |
-| **Competence** | The site helps people complete meaningful tasks without making them feel novice or dependent | The research warns against equating rurality or demographics with ability; digital maturity and task context matter.[file:68] | Strong as a guardrail; Moderate as an emotional outcome to measure |
-| **Reassurance** | The user can verify the operator, see real conditions, receive a clear outcome, and find recourse | Institutional/accountability signals, transparency, records, and post-action support reinforce trust.[file:68][file:69][file:70][file:71] | Strong in consequential contexts |
-| **Belonging** | The site recognizes the user’s chosen language and context without performing a generic national identity | Language can function as accessibility, relatability, and perceived credibility; no evidence supports decorative nationalism.[file:68][file:69] | Strong for language recognition; Hypothesis for the broader belonging effect |
+| Emotional goal  | What should cause it                                                                                         | Evidence connection                                                                                                                             | Confidence                                                                   |
+| --------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **Orientation** | A user can immediately answer: “What is this service, and what can I do now?”                                | Task-first navigation and plain-language orientation are required by the UX and IA frameworks.[file:70][file:71]                                | Strong                                                                       |
+| **Calm**        | The interface does not rush, surprise, overload, or trap people; it shows progress and safe exits            | Progressive disclosure, explicit validation, feedback, recovery, and low cognitive load are supported principles.[file:69][file:70][file:71]    | Strong                                                                       |
+| **Agency**      | A user can change language, understand permissions, correct input, control data, and choose support channels | Data control, language continuity, input support, and multi-channel help are core framework decisions.[file:70][file:71]                        | Strong                                                                       |
+| **Competence**  | The site helps people complete meaningful tasks without making them feel novice or dependent                 | The research warns against equating rurality or demographics with ability; digital maturity and task context matter.[file:68]                   | Strong as a guardrail; Moderate as an emotional outcome to measure           |
+| **Reassurance** | The user can verify the operator, see real conditions, receive a clear outcome, and find recourse            | Institutional/accountability signals, transparency, records, and post-action support reinforce trust.[file:68][file:69][file:70][file:71]       | Strong in consequential contexts                                             |
+| **Belonging**   | The site recognizes the user’s chosen language and context without performing a generic national identity    | Language can function as accessibility, relatability, and perceived credibility; no evidence supports decorative nationalism.[file:68][file:69] | Strong for language recognition; Hypothesis for the broader belonging effect |
 
 ### What should feel expressive
 
@@ -138,22 +138,26 @@ This is not a call for simplistic content. It is a call for **progressive comple
 A website should create trust through the following hierarchy:
 
 1. **Verifiable accountability**
+
    - Identify the real operator.
    - State real institutional, regulatory, or partner affiliation only if it is genuine and verifiable.
    - Provide relevant contact, policy, status, complaint, or recourse information when the service has these mechanisms.
    - Never substitute generic safety claims, uncheckable badges, or borrowed institutional imagery for proof.
 
 2. **Decision-time transparency**
+
    - Explain data requests at the moment they are made.
    - Explain relevant fees, eligibility, terms, limitations, and consequences before commitment.
    - State what users will receive, when, and how they can verify it.
 
 3. **Operational certainty**
+
    - Show progress during a task.
    - Confirm completion, failure, pending state, and next action in plain language.
    - Offer records, receipts, history, and recovery where the product context requires them.
 
 4. **Visible user control**
+
    - Give users understandable privacy and notification controls where data or alerts are involved.
    - Let them correct input, cancel safely, and choose among available support routes.
 

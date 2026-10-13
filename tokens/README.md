@@ -17,14 +17,14 @@ This directory contains the canonical JSON source files for the **Indian-Context
 
 ## Token Files
 
-| File | Responsibility |
-| --- | --- |
-| `color.json` | Anchor navy (`primary`), supporting teal (`secondary`), restrained editorial accents (`berry`, `amber`, `violet`, `sky`), neutrals (`0`–`950`), and semantic status pairs (`success`, `warning`, `error`, `info`, `pending`). |
-| `typography.json` | 10-script `Noto Sans` font stack, rem-based fluid type scale (`xs`–`4xl`), script-safe line heights (`1.20`–`1.65`), weights (`400`–`700`), and Latin-only letter spacing. |
-| `spacing.json` | 4px base spacing scale (`space.0`–`space.20`) and sizing tokens including the mandatory `44px` minimum touch target (`size.target.min`). |
-| `radius-border-shadow.json` | Border radii (`none`–`full`), border widths (`hairline`, `default`, `strong`, `focus`), focus offset (`2px`), and elevation shadows (`shadow.0`–`shadow.3`). |
-| `motion.json` | Transition durations (`instant`, `fast`, `standard`, `slow`), cubic-bezier easings, and `prefers-reduced-motion: reduce` overrides (`0ms`). |
-| `layout.json` | Mobile-first custom breakpoints (`xs: 0px`, `sm: 480px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`), container max-widths, and z-index hierarchy (`0`–`80`). |
+| File                        | Responsibility                                                                                                                                                                                                                |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `color.json`                | Anchor navy (`primary`), supporting teal (`secondary`), restrained editorial accents (`berry`, `amber`, `violet`, `sky`), neutrals (`0`–`950`), and semantic status pairs (`success`, `warning`, `error`, `info`, `pending`). |
+| `typography.json`           | 10-script `Noto Sans` font stack, rem-based fluid type scale (`xs`–`4xl`), script-safe line heights (`1.20`–`1.65`), weights (`400`–`700`), and Latin-only letter spacing.                                                    |
+| `spacing.json`              | 4px base spacing scale (`space.0`–`space.20`) and sizing tokens including the mandatory `44px` minimum touch target (`size.target.min`).                                                                                      |
+| `radius-border-shadow.json` | Border radii (`none`–`full`), border widths (`hairline`, `default`, `strong`, `focus`), focus offset (`2px`), and elevation shadows (`shadow.0`–`shadow.3`).                                                                  |
+| `motion.json`               | Transition durations (`instant`, `fast`, `standard`, `slow`), cubic-bezier easings, and `prefers-reduced-motion: reduce` overrides (`0ms`).                                                                                   |
+| `layout.json`               | Mobile-first custom breakpoints (`xs: 0px`, `sm: 480px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`), container max-widths, and z-index hierarchy (`0`–`80`).                                                                    |
 
 ---
 

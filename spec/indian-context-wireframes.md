@@ -7,6 +7,7 @@ These are text-based, ASCII-diagrammed wireframes built from the prior informati
 None of these wireframes reproduce a specific existing website. Cultural relevance is expressed through **task clarity, verifiable trust, language access, contextual help, and mobile-complete behavior**—not through visual motifs.
 
 Legend used across diagrams:
+
 ```
 [ ]      = component boundary
 ──       = divider
@@ -57,6 +58,7 @@ Legend used across diagrams:
 ### Section breakdown
 
 **Header**
+
 - Purpose: persistent orientation, access to language, help, and account.
 - Content priority: identity > primary tasks > utility actions.
 - Component used: Header, Desktop Navigation, Language Selector.
@@ -67,6 +69,7 @@ Legend used across diagrams:
 - Order rationale: users must know where they are and how to change language/find help before anything else loads meaning.
 
 **Hero / Orientation**
+
 - Purpose: answer "what is this and what can I do" within the first screen.
 - Content priority: plain-language purpose > primary task > resume state.
 - Component used: Content Section, Buttons, Alert (resume banner).
@@ -77,6 +80,7 @@ Legend used across diagrams:
 - Order rationale: BCG-style research shows users are task-oriented; delaying purpose clarity increases abandonment risk.[file:68][file:70]
 
 **Trust Strip**
+
 - Purpose: expose real accountability early, not buried in footer.
 - Content priority: operator identity > verifiable affiliation > verification link.
 - Component used: Trust Indicator (inline choice-point variant).
@@ -87,6 +91,7 @@ Legend used across diagrams:
 - Order rationale: trust research shows this needs to appear before deeper commitment, not after.
 
 **Goal Shortcuts**
+
 - Purpose: give direct routes to a short, validated set of top tasks.
 - Content priority: most frequent goal first, no more than 4–6 shortcuts.
 - Component used: Cards (task variant).
@@ -97,6 +102,7 @@ Legend used across diagrams:
 - Order rationale: appears after trust/orientation because users first need to believe the service is legitimate before browsing options.
 
 **How It Works**
+
 - Purpose: reduce uncertainty about process length and requirements before commitment.
 - Content priority: 3–4 short steps, no jargon.
 - Component used: Content Section (how-it-works variant).
@@ -107,6 +113,7 @@ Legend used across diagrams:
 - Order rationale: placed after shortcuts because it supports users who need more certainty before clicking a task.
 
 **Social Proof (conditional)**
+
 - Purpose: supplementary reassurance, only if authentic and consented.
 - Content priority: 2–3 short, attributed, verifiable items maximum.
 - Component used: Testimonial Block.
@@ -117,6 +124,7 @@ Legend used across diagrams:
 - Order rationale: appears after functional explanation, never before real evidence, to avoid over-relying on persuasion.
 
 **Help Entry**
+
 - Purpose: reduce anxiety by showing help is reachable before any task is started.
 - Content priority: short prompt + two real routes (self-serve, contact).
 - Component used: Help and Contact Module (inline-help variant).
@@ -127,6 +135,7 @@ Legend used across diagrams:
 - Order rationale: placed before footer as a dedicated reassurance step, not left to accidental footer discovery.
 
 **Footer**
+
 - Purpose: durable secondary access to verification, privacy, help, accessibility, and language.
 - Content priority: verification/legal > privacy/data > help/contact > accessibility > language.
 - Component used: Footer.
@@ -189,6 +198,7 @@ Legend used across diagrams:
 ### Section breakdown
 
 **Compact Header**
+
 - Purpose: preserve identity, menu, language, and help with minimal vertical space.
 - Content priority: identity > menu trigger > language/help.
 - Component used: Header (compact/sticky), Mobile Navigation trigger, Language Selector.
@@ -199,6 +209,7 @@ Legend used across diagrams:
 - Order rationale: mobile screens need the orientation layer compressed but not removed.
 
 **Hero (full-width primary action)**
+
 - Purpose: same as desktop, adapted to a single column with the primary action prioritized above the fold.
 - Content priority: purpose line > single primary CTA > resume banner.
 - Component used: Content Section, primary Button (full-width), Alert (resume).
@@ -209,16 +220,18 @@ Legend used across diagrams:
 - Order rationale: mobile users need the single most important action immediately reachable without scrolling past ornamental content.
 
 **Trust Line**
+
 - Purpose: compress the Trust Strip into a mobile-safe single line with expansion option.
 - Content priority: operator name > verify link.
 - Component used: Trust Indicator (inline, condensed).
-- Trust function: same as desktop, condensed but not removed—mobile is often the *only* interface, so trust cannot be desktop-exclusive.[file:68][file:70]
+- Trust function: same as desktop, condensed but not removed—mobile is often the _only_ interface, so trust cannot be desktop-exclusive.[file:68][file:70]
 - Accessibility: expandable detail must be keyboard/screen-reader operable, not hover-only.
 - Mobile behavior: tapping expands full Trust Detail Block or routes to Trust page.
 - Language behavior: fully localized short claim text.
 - Order rationale: same logic as desktop—trust before deeper commitment—compressed for space.
 
 **Goal Shortcuts (vertical list)**
+
 - Purpose: task-first browsing without horizontal scrolling.
 - Content priority: top 3 tasks only; additional tasks via "More"/Tasks directory.
 - Component used: Cards (task variant) or list rows.
@@ -229,6 +242,7 @@ Legend used across diagrams:
 - Order rationale: appears right after trust because most mobile users arrive with a specific goal already in mind.[file:68]
 
 **How It Works**
+
 - Purpose: same as desktop, vertically stacked steps.
 - Content priority: 3 steps maximum on mobile to avoid scroll fatigue.
 - Component used: Content Section.
@@ -239,6 +253,7 @@ Legend used across diagrams:
 - Order rationale: supports hesitant users without blocking fast users who already tapped a shortcut.
 
 **Social Proof (optional, single item)**
+
 - Purpose: light reassurance without visual weight.
 - Content priority: one authentic, attributed item.
 - Component used: Testimonial Block (single quote variant).
@@ -249,6 +264,7 @@ Legend used across diagrams:
 - Order rationale: placed after functional explanation, matching desktop logic.
 
 **Help Entry**
+
 - Purpose: same reassurance function as desktop, compressed to one line and one action.
 - Content priority: short prompt + one primary help action; secondary channels revealed on tap.
 - Component used: Help and Contact Module (compact).
@@ -259,6 +275,7 @@ Legend used across diagrams:
 - Order rationale: same placement logic as desktop, just before the footer.
 
 **Collapsible Footer**
+
 - Purpose: preserve required legal/help/accessibility/language routes without long scroll cost.
 - Content priority: verification > privacy > help > accessibility > language.
 - Component used: Footer (accordion groups).
@@ -269,6 +286,7 @@ Legend used across diagrams:
 - Order rationale: last since it is reference material, not the main path.
 
 **Bottom Navigation (conditional)**
+
 - Purpose: quick return access to 3–5 validated recurring tasks.
 - Content priority: Home > top 2 tasks > More.
 - Component used: Mobile Navigation (bottom-task-nav).
@@ -313,6 +331,7 @@ Legend used across diagrams:
 ### Section breakdown
 
 **Breadcrumb**
+
 - Purpose: orientation within information hierarchy for deep content.
 - Content priority: ancestor path > current page (not a link).
 - Component used: Breadcrumbs.
@@ -323,6 +342,7 @@ Legend used across diagrams:
 - Order rationale: appears before title since it frames where the content sits before reading begins.
 
 **Page Title**
+
 - Purpose: state exactly what the page covers.
 - Content priority: title > one-line context.
 - Component used: Content Section (page-intro).
@@ -333,6 +353,7 @@ Legend used across diagrams:
 - Order rationale: users must know the page's purpose before scanning content.
 
 **Main Content**
+
 - Purpose: deliver the substantive information in a scannable structure.
 - Content priority: most important section first; use clear subheadings.
 - Component used: Content Section, Accordion (for optional depth).
@@ -343,6 +364,7 @@ Legend used across diagrams:
 - Order rationale: primary purpose of the page; comes right after orientation elements.
 
 **Contextual Sidebar (optional)**
+
 - Purpose: support the main content with related actions, terms, or in-page navigation.
 - Content priority: related task > relevant trust/terms > on-page nav.
 - Component used: Cards, Trust Indicator (inline), on-page anchor list.
@@ -353,6 +375,7 @@ Legend used across diagrams:
 - Order rationale: supports, but must not distract from, main reading; hence secondary placement.
 
 **Related Task CTA**
+
 - Purpose: connect informational content to an actionable next step.
 - Content priority: one clear CTA tied to the content's purpose.
 - Component used: Button (primary), Content Section.
@@ -363,6 +386,7 @@ Legend used across diagrams:
 - Order rationale: appears after the reader has enough context to decide, not before.
 
 **Help Link ("Was this helpful?")**
+
 - Purpose: capture content-quality feedback and route unresolved confusion to help.
 - Content priority: short question > Yes/No > escalation path.
 - Component used: Help and Contact Module (inline-help), Toast (for feedback confirmation).
@@ -405,6 +429,7 @@ Legend used across diagrams:
 ### Section breakdown
 
 **Page Title + Result Count**
+
 - Purpose: confirm what is being browsed and how many results exist.
 - Content priority: title > accurate live count.
 - Component used: Content Section, live-region count text.
@@ -415,6 +440,7 @@ Legend used across diagrams:
 - Order rationale: users need scope before deciding whether to filter or scroll.
 
 **Filters**
+
 - Purpose: narrow results to relevant items without hiding recovery.
 - Content priority: most-used filter group first; Apply/Reset always visible.
 - Component used: Filters (sidebar desktop / drawer mobile).
@@ -425,6 +451,7 @@ Legend used across diagrams:
 - Order rationale: placed beside results on desktop for immediate refinement; converted to a drawer on mobile to preserve vertical space for results.
 
 **Sort + Applied Filters**
+
 - Purpose: show current view state and allow quick adjustment.
 - Content priority: sort control > applied filter chips (removable).
 - Component used: Select (sort), filter chips.
@@ -435,6 +462,7 @@ Legend used across diagrams:
 - Order rationale: sits directly above results since it explains what the user is currently viewing.
 
 **Result List**
+
 - Purpose: present comparable items for evaluation.
 - Content priority: most relevant/default-sorted item first; consistent card facts across items.
 - Component used: Cards (content/task variant), Pagination.
@@ -445,6 +473,7 @@ Legend used across diagrams:
 - Order rationale: main content of the page, placed after filter/sort context is established.
 
 **Zero Result State (conditional)**
+
 - Purpose: explain no matches honestly and offer recovery.
 - Content priority: reason > reset filters action > help route.
 - Component used: Empty State (filtered-empty variant).
@@ -490,6 +519,7 @@ Legend used across diagrams:
 ### Section breakdown
 
 **Primary Detail**
+
 - Purpose: give the complete, accurate description users need to decide.
 - Content priority: identifying facts > description > specifications.
 - Component used: Content Section, Table (for specifications where relevant).
@@ -500,6 +530,7 @@ Legend used across diagrams:
 - Order rationale: primary content leads because users need understanding before a decision panel appears meaningful.
 
 **Decision Panel**
+
 - Purpose: consolidate the exact commitment: price, eligibility, terms, and action.
 - Content priority: price/eligibility > fees/terms > action buttons > trust verification.
 - Component used: Pricing Block, Buttons, Trust Indicator.
@@ -510,6 +541,7 @@ Legend used across diagrams:
 - Order rationale: positioned prominently on desktop (side-by-side) because experienced users scan for the decision quickly, but never before the facts exist for new users—hence mobile reorders it below.
 
 **Additional Detail Tabs/Accordion**
+
 - Purpose: hold secondary depth (extended terms, reviews, FAQ) without cluttering primary decision path.
 - Content priority: Details > Terms > Reviews > FAQ (adjust per product).
 - Component used: Tabs (desktop) or Accordion (mobile).
@@ -520,6 +552,7 @@ Legend used across diagrams:
 - Order rationale: placed after the main decision info since it serves users who want more depth, not those ready to act immediately.
 
 **Related Items**
+
 - Purpose: support comparison or alternative discovery.
 - Content priority: closely related items only, not generic promotion.
 - Component used: Cards.
@@ -530,6 +563,7 @@ Legend used across diagrams:
 - Order rationale: placed after full detail and decision content so it doesn't distract from the primary task.
 
 **Help Entry**
+
 - Purpose: resolve doubts before or after the decision.
 - Content priority: contextual question > help routes.
 - Component used: Help and Contact Module.
@@ -577,6 +611,7 @@ Legend used across diagrams:
 ### Section breakdown
 
 **Search Bar**
+
 - Purpose: let users express their goal in whichever language/script/register feels natural.
 - Content priority: input field > optional voice input > submit.
 - Component used: Search.
@@ -587,6 +622,7 @@ Legend used across diagrams:
 - Order rationale: first because search pages exist specifically for query-driven discovery.
 
 **Result Summary**
+
 - Purpose: confirm what was searched and in which language context, and expose filter access.
 - Content priority: query confirmation > result count > filter toggle.
 - Component used: live-region text, Filters trigger.
@@ -597,6 +633,7 @@ Legend used across diagrams:
 - Order rationale: sits directly under the search bar to confirm the system understood the query before showing results.
 
 **Result List (grouped by type)**
+
 - Purpose: prioritize direct task completion over passive content, while keeping categories distinguishable.
 - Content priority: direct task match > help answers > trust/policy answers > other content.
 - Component used: result rows/cards with explicit type labels.
@@ -607,6 +644,7 @@ Legend used across diagrams:
 - Order rationale: task-first ranking matches the framework's finding that most users have a specific goal, not a browsing intent.[file:68][file:70][file:71]
 
 **Zero Result State**
+
 - Purpose: recover from failed search without a dead end.
 - Content priority: clear no-match statement > spelling/alternative suggestion > Browse Tasks/Get Help.
 - Component used: Empty State (no-search-results).
@@ -658,6 +696,7 @@ Legend used across diagrams:
 ### Section breakdown
 
 **Task-Focused Header**
+
 - Purpose: minimize distraction while preserving exit and help routes.
 - Content priority: Back > Cancel > Help.
 - Component used: Header (task-focused variant).
@@ -668,6 +707,7 @@ Legend used across diagrams:
 - Order rationale: replaces the full marketing header because task focus reduces cognitive load during data entry.[file:70][file:71]
 
 **Form Title + Purpose**
+
 - Purpose: confirm what the form accomplishes and how long it takes.
 - Content priority: purpose statement > estimated time/step count.
 - Component used: Content Section.
@@ -678,6 +718,7 @@ Legend used across diagrams:
 - Order rationale: users need to know the commitment size before starting to fill fields.
 
 **Progress Indicator**
+
 - Purpose: show where the user is in a multi-step process.
 - Content priority: current step name > step count.
 - Component used: progress stepper (custom, token-based).
@@ -688,6 +729,7 @@ Legend used across diagrams:
 - Order rationale: appears before fields so users always know their place in the journey.
 
 **Data Use / Permission Note (conditional)**
+
 - Purpose: explain why sensitive data is being requested, at the moment it's requested.
 - Content priority: short explanation > link to full privacy detail.
 - Component used: Alert (info variant) or inline Trust Indicator.
@@ -698,6 +740,7 @@ Legend used across diagrams:
 - Order rationale: placed right before the fields it explains, not in a separate policy page only.
 
 **Form Fields**
+
 - Purpose: collect only essential information with format clarity.
 - Content priority: required fields first where logically sequenced; optional fields clearly marked.
 - Component used: Inputs, Selects, Checkboxes, Radio Buttons, Textareas.
@@ -708,6 +751,7 @@ Legend used across diagrams:
 - Order rationale: the core content of the page, sequenced logically after context-setting elements.
 
 **Error Summary (conditional)**
+
 - Purpose: give a single, clear location listing what needs correction after a failed submission.
 - Content priority: count of issues > direct links to each affected field.
 - Component used: Alert (error, `role="alert"`), field-level error text.
@@ -718,6 +762,7 @@ Legend used across diagrams:
 - Order rationale: appears above the action buttons and fields it references, since it must be seen before the user tries again.
 
 **Actions**
+
 - Purpose: let the user proceed or preserve progress without losing work.
 - Content priority: primary "Save & continue" > "Save for later" where real persistence exists.
 - Component used: Buttons.
@@ -728,6 +773,7 @@ Legend used across diagrams:
 - Order rationale: placed after fields, as the natural conclusion of the visible step.
 
 **Help Footnote**
+
 - Purpose: offer support specific to the current step, not a generic help page.
 - Content priority: step-specific question > support contact.
 - Component used: Help and Contact Module (inline).
@@ -774,6 +820,7 @@ Legend used across diagrams:
 ### Section breakdown
 
 **Help Search**
+
 - Purpose: let users search directly for their specific problem rather than browse categories.
 - Content priority: search field first, above category browsing.
 - Component used: Search (help-search variant).
@@ -784,6 +831,7 @@ Legend used across diagrams:
 - Order rationale: placed first because most Help visits are need-driven, not exploratory.
 
 **Topic Categories**
+
 - Purpose: support browsing when users don't have an exact query.
 - Content priority: most common categories first (getting started, account, payments, privacy, troubleshooting).
 - Component used: Cards or list links.
@@ -794,6 +842,7 @@ Legend used across diagrams:
 - Order rationale: placed beside/near Popular Questions as an alternate discovery path.
 
 **Popular Questions**
+
 - Purpose: directly answer the most frequent, validated questions.
 - Content priority: highest-frequency questions first.
 - Component used: FAQ Block (Accordion).
@@ -804,6 +853,7 @@ Legend used across diagrams:
 - Order rationale: appears prominently because it resolves the largest share of visits without escalation.
 
 **Still Need Help**
+
 - Purpose: escalate beyond self-service with real, honestly described channels.
 - Content priority: prompt > available channels > response-time honesty.
 - Component used: Help and Contact Module (contact-options variant).
@@ -814,6 +864,7 @@ Legend used across diagrams:
 - Order rationale: placed after self-service content as the designed escalation path, not the first resort.
 
 **Support Case Status (conditional)**
+
 - Purpose: let signed-in users track an existing support issue without repeating themselves.
 - Content priority: case reference > status > link to detail.
 - Component used: Cards (record variant), status Alert.
@@ -857,6 +908,7 @@ Legend used across diagrams:
 ### Section breakdown
 
 **Account Overview**
+
 - Purpose: confirm identity and give an accurate one-glance account status.
 - Content priority: greeting > current status (e.g., verified, pending, action needed).
 - Component used: Content Section, Alert (if action required).
@@ -867,6 +919,7 @@ Legend used across diagrams:
 - Order rationale: first because returning users need immediate confirmation that their account is in the expected state.
 
 **Account Navigation**
+
 - Purpose: group authenticated areas by user goal (privacy, security, activity, preferences, support) rather than internal system structure.
 - Content priority: Overview > Activity > Security > Privacy & data > Preferences > Support cases.
 - Component used: Tabs (desktop side or top) / Select or stacked list (mobile).
@@ -877,6 +930,7 @@ Legend used across diagrams:
 - Order rationale: placed beside content on desktop for quick switching; must remain a single reachable control on mobile, not hidden in multiple taps.
 
 **Active Content Panel**
+
 - Purpose: display the actual data/controls for the selected section (records, security settings, privacy controls, preferences, support cases).
 - Content priority: most actionable/urgent information first within each section.
 - Component used: Tables (activity/records), Forms (security/preferences), Trust/privacy controls, Cards (support cases).
@@ -887,6 +941,7 @@ Legend used across diagrams:
 - Order rationale: the main working area, directly tied to whichever navigation item is active.
 
 **Quick Actions**
+
 - Purpose: shortcut to the most common return tasks without navigating through the full nav.
 - Content priority: 1–2 validated high-frequency actions only.
 - Component used: Buttons or Cards.
@@ -897,6 +952,7 @@ Legend used across diagrams:
 - Order rationale: placed after the main panel since it's a convenience layer, not the primary content of a dashboard visit.
 
 **Help Entry**
+
 - Purpose: same reassurance function as other pages, now aware of authenticated context (can offer case-aware support).
 - Content priority: contextual question > support routes > (if applicable) link to existing case.
 - Component used: Help and Contact Module (support-case aware variant).
@@ -940,6 +996,7 @@ Legend used across diagrams:
 ### Section breakdown
 
 **Minimal Safe Header**
+
 - Purpose: preserve orientation and escape routes even during failure.
 - Content priority: identity/home link > language > help (no full navigation that might also fail).
 - Component used: Header (compact/minimal).
@@ -950,6 +1007,7 @@ Legend used across diagrams:
 - Order rationale: even error pages need a way out; this must not itself be broken.
 
 **Error Status**
+
 - Purpose: state exactly what happened without blame, jargon, or false certainty.
 - Content priority: plain explanation > reference code (secondary, not the headline).
 - Component used: Error State (page-level variant).
@@ -960,6 +1018,7 @@ Legend used across diagrams:
 - Order rationale: first substantive content, since users need to understand the failure before deciding what to do.
 
 **What You Can Do**
+
 - Purpose: give concrete, actionable recovery steps rather than a dead end.
 - Content priority: most likely successful action first (retry/back/home) > alternative (search/browse).
 - Component used: Buttons, Links.
@@ -970,6 +1029,7 @@ Legend used across diagrams:
 - Order rationale: directly follows the explanation, since users need it while the context is still fresh.
 
 **Preserved Context Note (conditional)**
+
 - Purpose: tell the user explicitly whether their prior work/data was retained.
 - Content priority: explicit saved/not-saved statement.
 - Component used: Alert (info or warning depending on outcome).
@@ -980,6 +1040,7 @@ Legend used across diagrams:
 - Order rationale: placed after recovery actions since it directly informs which recovery action makes sense.
 
 **Get Help**
+
 - Purpose: offer a direct path to human/automated support with context already attached.
 - Content priority: prompt > support action pre-filled with reference code.
 - Component used: Help and Contact Module (with consented context transfer).

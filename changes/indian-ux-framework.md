@@ -17,6 +17,7 @@ This document translates behavioral understanding into UX principles. It exclude
 ## How to Use This Framework
 
 Each principle includes:
+
 - **Principle Name**
 - **Research Supporting It** — with scope (sample, sector, date) stated explicitly
 - **Why It Matters**
@@ -32,16 +33,18 @@ Each principle includes:
 ## 1. Trust Principles
 
 ### 1.1 Ground Trust in Verifiable Facts, Not Institutional Decoration
-**Research Supporting It:** A YouGov survey of ~1,023 urban respondents found 35% trusted government departments most with data security, versus 14% e-commerce and 7% social media[cite:1]. Dvara Research found users cannot distinguish legitimate from illegitimate digital lenders by interface alone[cite:2]. A UPI/RuPay evaluation found 90% of *scheme users* reported increased confidence after using regulated payment rails[cite:3].
+
+**Research Supporting It:** A YouGov survey of ~1,023 urban respondents found 35% trusted government departments most with data security, versus 14% e-commerce and 7% social media[cite:1]. Dvara Research found users cannot distinguish legitimate from illegitimate digital lenders by interface alone[cite:2]. A UPI/RuPay evaluation found 90% of _scheme users_ reported increased confidence after using regulated payment rails[cite:3].
 **Why It Matters:** In sectors with high fraud exposure (documented specifically for digital lending), interface polish alone does not establish legitimacy. External, checkable validation matters more than visual trust cues.
 **UX Implication:** Where a product genuinely has regulatory status, banking partnership, or verifiable affiliation, surface it accurately, with a way for the user to check it independently.
 **UI Implication:** Show real, dated, verifiable operator identity and affiliation in plain text with a verification link — never a decorative badge implying a relationship that does not exist. **Do not display "Regulated by RBI," "Government of India initiative," "PCI DSS certified," or any specific regulator/certification mark unless legal counsel has confirmed the claim is accurate and the display is permitted.**
 **Example:** A product that is genuinely a registered NBFC partner states "Loans facilitated by [Named NBFC], RBI-registered NBFC no. [actual number], verify at rbi.org.in" — not a generic shield icon.
-**Failure Mode:** A false or implied affiliation is legally risky and, per the underlying research, is exactly what fraudulent apps already copy — it can *increase* resemblance to scam products rather than differentiate from them.
+**Failure Mode:** A false or implied affiliation is legally risky and, per the underlying research, is exactly what fraudulent apps already copy — it can _increase_ resemblance to scam products rather than differentiate from them.
 **Confidence Level:** Strong for "verifiable facts beat interface polish" in the lending sector studied; Moderate-to-weak for generalizing badge-display tactics to arbitrary products.
 **Classification:** **Required** — trust claims must be factual, current, and legally verified. **Conditional** — specific regulator/institutional badges only for genuinely regulated/affiliated products, after legal sign-off. **Remove** — generic, unverifiable "secure" badges or implied affiliations.
 
 ### 1.2 Design Trust Across the Whole Journey, Not Only Onboarding
+
 **Research Supporting It:** Dvara Research modeled trust in digital lending as building across three stages: choosing a lender, the loan cycle, and post-loan[cite:2]. BCG's qualitative interviews found a bad first experience reduced willingness to repeat an online purchase for some interviewees[cite:4].
 **Why It Matters:** Trust is tested and reinforced (or depleted) at every interaction, not achieved once at signup.
 **UX Implication:** Map trust-relevant moments across the journey: first use, first transaction, first error, first support contact, repeat use.
@@ -52,6 +55,7 @@ Each principle includes:
 **Classification:** **Required** for the general principle (clear status, feedback, and recovery throughout). **Conditional** for WhatsApp-based confirmation.
 
 ### 1.3 Make Data Practices Transparent and Controllable
+
 **Research Supporting It:** Only 7% of one urban survey's respondents trusted social media platforms with data security[cite:1]. Digital India policy analyses emphasize transparency[cite:5].
 **Why It Matters:** Awareness of data-misuse risk is documented in at least one urban sample; opaque practices can trigger abandonment.
 **UX Implication:** Explain what data is collected, why, and how it's used, in plain language; give users granular control.
@@ -66,6 +70,7 @@ Each principle includes:
 ## 2. Navigation Principles
 
 ### 2.1 Prioritize Task Completion, Validated Per Product
+
 **Research Supporting It:** BCG's 2017 cohort (35 people) engaged in eight activity categories including finance and study, not just entertainment[cite:4]. Smartphone users spend ~3 hours daily online with social/messaging near 50% of that time in one study[cite:7].
 **Why It Matters:** Users opening a task-oriented app likely have a specific goal — but this must be confirmed for your actual product, not assumed from national averages.
 **UX Implication:** Design navigation around the product's actual most common tasks (validated via analytics/research), not around content categories.
@@ -76,8 +81,9 @@ Each principle includes:
 **Classification:** **Required** — organize around validated top tasks. **Validate** — specific navigation widget (bottom nav vs. other patterns) via task-frequency and usability testing.
 
 ### 2.2 Use Familiar Interaction Patterns Where They Reduce Learning Cost
+
 **Research Supporting It:** Household digital literacy was measured at 38% average (61% urban / 25% rural) in one study[cite:8]. Users may transfer expectations from high-frequency apps (WhatsApp, UPI apps, Google).
-**Why It Matters:** Novel interaction patterns increase learning cost and error rates for *any* user population, especially for infrequent or first-time users of a given task type.
+**Why It Matters:** Novel interaction patterns increase learning cost and error rates for _any_ user population, especially for infrequent or first-time users of a given task type.
 **UX Implication:** Prefer established mobile patterns over experimental ones when there is no strong product-specific reason to innovate.
 **UI Implication:** Use standard platform components; label ambiguous icons with text. This is good practice regardless of country.
 **Example:** A government-services app uses standard, labeled navigation rather than novel gestures.
@@ -86,6 +92,7 @@ Each principle includes:
 **Classification:** **Recommended** — universal usability practice, not India-specific. Do not use literacy statistics to justify a paternalistic default for a specific user without evidence.
 
 ### 2.3 Provide Clear Escape Hatches and Undo Paths
+
 **Research Supporting It:** A bad first experience can reduce willingness to repeat an action, per BCG's qualitative interviews[cite:4].
 **Why It Matters:** Fear of irreversible error is a barrier to action for any user, in any market, especially for financial or consequential actions.
 **UX Implication:** Make it easy to go back, cancel, or undo at every step.
@@ -100,6 +107,7 @@ Each principle includes:
 ## 3. Information Architecture Principles
 
 ### 3.1 Organize by Validated User Goals, Not Internal Structure
+
 **Research Supporting It:** Purchase pathway varies by product category more than by consumer type, per BCG's 2017 category analysis[cite:4].
 **Why It Matters:** Users think in terms of their goal, not an organization's internal departments — a universal IA principle reinforced by this evidence.
 **UX Implication:** Group content/features by user goal; use task-based labels users actually recognize (validated via card sorting/tree testing), not internal jargon.
@@ -110,6 +118,7 @@ Each principle includes:
 **Classification:** **Required**, with the specific labels/groupings **Validate**d via user research, not assumed from any single example.
 
 ### 3.2 Use Progressive Disclosure — But Never to Hide Material Information
+
 **Research Supporting It:** Household digital literacy statistics and fintech onboarding research show breaking tasks into micro-steps can reduce drop-off in the studied contexts[cite:8][cite:9].
 **Why It Matters:** Cognitive overload from presenting everything at once affects users broadly, not uniquely in India.
 **UX Implication:** Break complex tasks into manageable steps; show advanced/optional detail on demand.
@@ -120,6 +129,7 @@ Each principle includes:
 **Classification:** **Required** for material-information disclosure timing. **Recommended** for progressive disclosure of secondary/optional complexity.
 
 ### 3.3 Provide Contextual Help at the Point of Need
+
 **Research Supporting It:** Users may not understand unfamiliar concepts without support[cite:8]; a CX vendor survey found high stated willingness to pay for self-service options[cite:10].
 **Why It Matters:** Point-of-need help reduces abandonment and support load — a universal principle.
 **UX Implication:** Embed help within the flow, not only in a separate help section.
@@ -134,6 +144,7 @@ Each principle includes:
 ## 4. Search Principles
 
 ### 4.1 Accept Multiple Scripts and Code-Mixed Input — This Is an Input Accommodation, Not a UI Copy Mandate
+
 **Research Supporting It:** Indian-language internet users were reported to outnumber English users in 2017–18 data[cite:11]. One study found 34% of a specific social-media sample preferred Hinglish for engagement[cite:12]. Romanized Hindi prevalence is documented on some platforms in thin, non-representative samples[cite:13].
 **Why It Matters:** Users may search in the language they think in, which could be a regional language, Hinglish, or a mix — for products with a relevant multilingual audience.
 **UX Implication:** Support search input in multiple languages/scripts including Romanized text, with fuzzy matching for spelling variation, **where query logs or audience research show demand**.
@@ -144,6 +155,7 @@ Each principle includes:
 **Classification:** **Validate** — confirm actual input patterns via query logs before investing in code-mixed search support. **This is an input-acceptance feature, not a justification for Hinglish output copy** (see 7.3 below).
 
 ### 4.2 Offer Voice as an Optional Input, Never the Primary or Only Path
+
 **Research Supporting It:** Voice search adoption is described as growing, particularly among some low-literacy users, in general industry commentary[cite:14]. No rigorous, product-specific study is cited.
 **Why It Matters:** Typing in a regional language or Hinglish can be harder on a small keyboard for some users — but speech recognition has its own failure modes: noise, accent/dialect coverage, privacy of speaking sensitive information aloud, and shared/public spaces.
 **UX Implication:** Offer voice as an optional alternative, never a replacement for typed input, and never framed as "the" solution for a "low-literacy user."
@@ -154,6 +166,7 @@ Each principle includes:
 **Classification:** **Validate / Conditional.** Voice is an optional accommodation, tested per audience, never a mandatory or primary input method.
 
 ### 4.3 Show Results in the User's Explicitly Selected Display Language
+
 **Research Supporting It:** 68% of a 2017–18 surveyed group of Indian-language internet users considered local-language content more reliable than English[cite:11].
 **Why It Matters:** Comprehension and perceived reliability may depend on language access for users who have expressed a language preference.
 **UX Implication:** Detect and honor the user's **explicitly selected** language preference; never silently infer or override it from query language or region.
@@ -168,6 +181,7 @@ Each principle includes:
 ## 5. Form Design Principles
 
 ### 5.1 Minimize Fields; Use Smart Defaults Where They Don't Sacrifice Clarity
+
 **Research Supporting It:** Household digital literacy statistics and fintech friction-reduction research suggest shorter forms improve completion in studied contexts[cite:8][cite:9].
 **Why It Matters:** Every additional field increases abandonment risk for any user.
 **UX Implication:** Ask only for essential information; use defaults/auto-fill where safe and accurate.
@@ -178,6 +192,7 @@ Each principle includes:
 **Classification:** **Required.**
 
 ### 5.2 Provide Clear Input Constraints and Real-Time Validation
+
 **Research Supporting It:** Format/terminology confusion is plausible for any user; inline validation is documented to reduce errors in general UX research[cite:8][cite:9].
 **Why It Matters:** Clear expectations prevent frustration and repeated failed submissions.
 **UX Implication:** Show format requirements upfront; validate in real time with specific, actionable error messages.
@@ -188,6 +203,7 @@ Each principle includes:
 **Classification:** **Required.**
 
 ### 5.3 Offer Alternative Input Methods as Options, Not Replacements
+
 **Research Supporting It:** Literacy and device-capability variation is documented at a household level[cite:8]; voice input growth is described generally[cite:14].
 **Why It Matters:** Typing is not always the easiest input method for every user or every field, but camera and voice both carry accuracy, privacy, and accessibility trade-offs.
 **UX Implication:** Offer typing, voice, camera capture, and list-selection **as options**, always alongside a manual fallback.
@@ -202,6 +218,7 @@ Each principle includes:
 ## 6. Accessibility Principles
 
 ### 6.1 Design for Screen Readers and Assistive Technology — WCAG 2.2 AA Baseline
+
 **Research Supporting It:** RPwD Act 2016 and GIGW guidelines reference WCAG accessibility requirements for government sites; independent reviews report frequent accessibility issues on many reviewed government sites[cite:15][cite:16].
 **Why It Matters:** Assistive-technology users are excluded by inaccessible design, regardless of any specific compliance statistic.
 **UX Implication:** All content and functionality must be operable via screen reader and keyboard.
@@ -212,6 +229,7 @@ Each principle includes:
 **Classification:** **Required.** Adopt **WCAG 2.2 AA** as the engineering baseline for this project regardless of which specific Indian statute applies to a given deployment; confirm the exact applicable legal standard (RPwD/GIGW or otherwise) with legal counsel separately. Do not cite a specific compliance-failure percentage as a precise, current fact without checking its source methodology.
 
 ### 6.2 Use Sufficient Contrast and Resizable, Readable Text
+
 **Research Supporting It:** WCAG defines minimum contrast ratios; visual-impairment prevalence and outdoor/bright-light reading conditions are general usability concerns.
 **Why It Matters:** Low contrast and fixed-size text fail users with low vision, older users, and anyone in bright outdoor light — a genuinely common condition for outdoor mobile use.
 **UX Implication:** Ensure text is readable across lighting conditions and at user-adjusted zoom/text-size levels.
@@ -222,6 +240,7 @@ Each principle includes:
 **Classification:** **Required** — WCAG 2.2 AA contrast, resize, and reflow support. **Remove** — 16px as a stated legal minimum (retain as a design baseline only).
 
 ### 6.3 Never Rely on Color Alone to Convey Information
+
 **Research Supporting It:** WCAG requires non-color-alone information encoding; color-vision deficiency affects a meaningful share of any population.
 **Why It Matters:** Color-blind and low-vision users cannot rely on color alone to distinguish state or meaning.
 **UX Implication:** Use icons, text, and/or patterns alongside color for all status and chart information.
@@ -232,6 +251,7 @@ Each principle includes:
 **Classification:** **Required.**
 
 ### 6.4 Touch Target Size — Design Baseline, Not a Simplified Legal Rule (new, correcting an omission)
+
 **Research Supporting It:** WCAG 2.2's Target Size (Minimum) criterion (2.5.8, Level AA) requires interactive targets to be at least 24×24 CSS pixels, with documented exceptions (inline text links, targets with an equivalent alternative, essential/user-agent-controlled targets, etc.).
 **Why It Matters:** Small or crowded touch targets cause mis-taps, especially on mobile, for users with motor impairments, tremor, or simply larger fingers.
 **UX Implication:** Design comfortable, well-spaced targets for primary actions.
@@ -245,6 +265,7 @@ Each principle includes:
 ## 7. Language Principles
 
 ### 7.1 Offer Explicit, User-Controlled Language Selection
+
 **Research Supporting It:** Indian-language internet users were reported to outnumber English users in 2017–18 data[cite:11].
 **Why It Matters:** Users are generally more comfortable and may trust content more in their preferred language — for users who have a documented language preference relevant to your product.
 **UX Implication:** Offer the languages relevant to your **actual, researched** audience; allow switching at any point.
@@ -255,6 +276,7 @@ Each principle includes:
 **Classification:** **Required** — explicit, persistent, user-controlled language selection with no flag iconography. **Validate** — specific language catalogue and priority order.
 
 ### 7.2 Use Simple, Direct Language — A Universal Principle
+
 **Research Supporting It:** Literacy levels vary by household in cited statistics[cite:8]; plain language is generally easier to process for any reader under cognitive load.
 **Why It Matters:** Complex language and jargon increase cognitive load and error risk for any user, in any market.
 **UX Implication:** Use everyday language; avoid unexplained jargon.
@@ -264,21 +286,23 @@ Each principle includes:
 **Confidence Level:** Strong — **universal UX/plain-language principle, not India-specific.**
 **Classification:** **Required.**
 
-### 7.3 Support Code-Mixed *Input*; Treat Code-Mixed *Output* as a Tested, Audience-Specific Choice
+### 7.3 Support Code-Mixed _Input_; Treat Code-Mixed _Output_ as a Tested, Audience-Specific Choice
+
 **Research Supporting It:** Hinglish usage is documented on some social-media platforms, driven by a desire for broader engagement in that context[cite:12]. Romanized Hindi prevalence is documented in a thin, platform-specific sample[cite:13].
-**Why It Matters:** Users may think and type in a mix of languages; forcing pure English or pure formal Hindi input can be unnatural for **some specific audiences in specific informal contexts**. This does not establish that Hinglish is expected or welcome as *interface output* for any given product, especially outside Hindi-speaking regions or outside informal/social contexts.
+**Why It Matters:** Users may think and type in a mix of languages; forcing pure English or pure formal Hindi input can be unnatural for **some specific audiences in specific informal contexts**. This does not establish that Hinglish is expected or welcome as _interface output_ for any given product, especially outside Hindi-speaking regions or outside informal/social contexts.
 **UX Implication:** Accept code-mixed input where query logs or research show it occurs.
 **UI Implication:** **Correction to the original:** do not default UI microcopy or notifications to Hinglish (e.g., do not assume "Aapka order confirm ho gaya" is an appropriate default). Use professional, locale-appropriate copy by default. Only use Hinglish in outbound copy after testing with a specifically identified, consenting Hindi-English bilingual audience for an appropriately informal task — and never in legal, financial, safety, or formal government-style content, and never as a substitute for supporting other Indian languages.
 **Example:** A food-delivery app may test Hinglish notification copy with an opted-in, validated Hindi-English bilingual user segment; it does not ship this as the interface default for all users, and it still supports Tamil, Telugu, Bengali, and other languages as first-class options, not as afterthoughts.
 **Failure Mode:** Users outside the Hindi-belt or in formal contexts feel the product is not designed for them, or perceive an unprofessional tone in high-stakes tasks.
 **Confidence Level:** Moderate for the social-media phenomenon; weak for its application as an interface-copy default — corrected down from the original's "Moderate" (which still implied readiness to ship).
-**Classification:** **Validate** — code-mixed input acceptance. **Conditional** — Hinglish or code-mixed *output* copy, restricted to a validated audience/task and never a default.
+**Classification:** **Validate** — code-mixed input acceptance. **Conditional** — Hinglish or code-mixed _output_ copy, restricted to a validated audience/task and never a default.
 
 ---
 
 ## 8. Mobile-First Principles
 
 ### 8.1 Mobile-First Is a Delivery and Performance Priority, Not an Interaction Mandate
+
 **Research Supporting It:** Mobile is the primary access mode for most users in cited studies[cite:4].
 **Why It Matters:** Users need the core product to work well on mobile, on real-world networks and devices.
 **UX Implication:** Design and test the core journey mobile-first, including on constrained networks and modest hardware.
@@ -289,6 +313,7 @@ Each principle includes:
 **Classification:** **Required** — mobile-first delivery and performance. **Validate** — specific layout/placement decisions via usability testing.
 
 ### 8.2 Optimize for Low-End Devices and Slow Networks
+
 **Research Supporting It:** Device and network constraints are documented broadly across the cited research[cite:8][cite:17].
 **Why It Matters:** Users on low-end devices and slow networks will abandon a product that is slow, heavy, or crash-prone — a universal performance principle with particular relevance given documented device/network variance.
 **UX Implication:** Set explicit performance budgets; minimize data usage.
@@ -299,6 +324,7 @@ Each principle includes:
 **Classification:** **Required** — performance budgets, low-bandwidth resilience. **Conditional** — offline capability, gated by a data-sensitivity review.
 
 ### 8.3 Use Push Notifications Judiciously
+
 **Research Supporting It:** General over-notification fatigue is a documented usability concern; no India-specific study is cited beyond general time-online statistics[cite:7].
 **Why It Matters:** Excessive notifications lead to opt-out or uninstall for any user population.
 **UX Implication:** Send only meaningful, user-relevant notifications; allow granular preference control.
@@ -313,6 +339,7 @@ Each principle includes:
 ## 9. Help and Support Principles
 
 ### 9.1 Offer Only the Support Channels You Can Reliably Staff — Not a Fixed Omnichannel Mandate
+
 **Research Supporting It:** A CX vendor survey reported high stated demand for channel choice and self-service[cite:10].
 **Why It Matters:** A single vendor survey does not establish that every product must simultaneously operate self-service, chat, phone, and email. Advertising channels you cannot reliably staff in the languages you support is worse than offering one channel well.
 **UX Implication:** Determine support channels from actual support-volume data, staffing capacity, and language coverage — not from a general aspiration to "offer everything."
@@ -323,6 +350,7 @@ Each principle includes:
 **Classification:** **Validate / Conditional.** Do not default to full omnichannel support; scope channels to actual operational capacity.
 
 ### 9.2 Provide Contextual Help at the Point of Need
+
 **Research Supporting It:** Point-of-need help is a universal UX principle, reinforced by general willingness-to-self-serve survey data[cite:8][cite:10].
 **Why It Matters:** Users prefer resolving confusion in-context over navigating away.
 **UX Implication:** Embed help within the flow.
@@ -333,13 +361,14 @@ Each principle includes:
 **Classification:** **Required.**
 
 ### 9.3 Use Automation for Bounded, Well-Defined Tasks, With Guaranteed Human Escalation
+
 **Research Supporting It:** A CX vendor survey reported high stated expectations for AI to save time and avoid repetition[cite:10]. No independent evidence in this research base evaluates AI-support quality, accuracy, or failure modes specifically.
 **Why It Matters:** Automation can speed up simple, well-defined interactions, but unconstrained AI support risks fabricated answers, especially for consequential (financial, legal, medical, eligibility) questions, and can fail silently for users who need human judgment.
 **UX Implication:** Use automation only for bounded, verifiable answers (e.g., "how do I reset my password") with clear, always-available human escalation — never as the only path to a human.
 **UI Implication:** A chatbot or automated flow limited to a defined, tested set of tasks; a visible, working "talk to a person" option at every step; no fabricated or unsourced claims about policy, eligibility, fees, or legal status.
 **Example:** An automated flow answers password-reset questions instantly and hands off to a human immediately for anything outside its tested scope.
 **Failure Mode:** Users are trapped in an automated loop, given an incorrect answer to a consequential question, or unable to reach a human when needed.
-**Confidence Level:** Weak-to-moderate (corrected down from "Strong") — the original conflated survey-reported *expectations* with evidence that AI support actually performs well.
+**Confidence Level:** Weak-to-moderate (corrected down from "Strong") — the original conflated survey-reported _expectations_ with evidence that AI support actually performs well.
 **Classification:** **Conditional.** Automation only for bounded, tested tasks, with mandatory, always-reachable human escalation and a governance/quality-review process. **Remove** any unreviewed, open-ended AI support without escalation.
 
 ---
@@ -347,6 +376,7 @@ Each principle includes:
 ## 10. Community and Social Proof Principles
 
 ### 10.1 Use Social Proof Only When Authentic, Consented, and Non-Coercive
+
 **Research Supporting It:** Family/peer recommendation and WhatsApp usage are documented as significant information channels in some studies[cite:18]. No evidence establishes that fabricated or generic social proof ("Your friend X bought this") is desired or appropriate for a given product's users.
 **Why It Matters:** Users may trust people they know more than brand messaging — **where genuine social context exists for that specific product category**. Fabricated, assumed, or non-consensual social-graph features (e.g., inferring and displaying a friend's purchase without explicit consent) are a privacy violation, not a trust feature.
 **UX Implication:** Offer reviews/ratings from real users; only surface any friend/social-network activity with the friend's explicit, informed consent, and only where the product category makes this genuinely useful (not by default).
@@ -357,6 +387,7 @@ Each principle includes:
 **Classification:** **Conditional.** Real, verified reviews are broadly useful; social-graph-based proof requires explicit consent and a genuine product/category fit — never assumed.
 
 ### 10.2 Enable Sharing as an Optional, User-Initiated Action — Never a Growth Default
+
 **Research Supporting It:** WhatsApp is documented as a dominant sharing channel in some studies[cite:18].
 **Why It Matters:** Some users want to share good experiences — this is not evidence that every product should build referral incentives or default sharing prompts.
 **UX Implication:** Make sharing easy and optional if a user wants to do it; do not incentivize or default to it.
@@ -367,6 +398,7 @@ Each principle includes:
 **Classification:** **Conditional.** Optional sharing only; **Remove** any requirement to default to WhatsApp or to incentivize sharing without clear, honest disclosure.
 
 ### 10.3 Build Community Features Only Where the Product Category Genuinely Needs Them
+
 **Research Supporting It:** Reliance on community for information/support is documented in some contexts (e.g., a farming forum use case); this is highly category-specific.
 **Why It Matters:** Community features (forums, groups, Q&A) require significant moderation investment and are not universally desired or appropriate.
 **UX Implication:** Build community features only where the product category has a demonstrated need (e.g., peer-to-peer knowledge sharing in a specific domain) and the team can moderate it.
@@ -380,43 +412,44 @@ Each principle includes:
 
 ## Summary of Classifications
 
-| Category | Principle | Original Confidence | Corrected Confidence | Classification |
-|---|---|---|---|---|
-| Trust | Verifiable facts over institutional decoration | Strong | Strong (scope-limited) | Required / Conditional badges |
-| Trust | Trust across the journey | Strong | Strong (general) / sector-specific (staged model) | Required / Conditional (WhatsApp) |
-| Trust | Transparent, controllable data practices | Strong | Strong | Required |
-| Navigation | Task completion priority | Strong | Strong (IA) / Moderate (bottom nav) | Required / Validate |
-| Navigation | Familiar patterns | Strong | Strong (universal) | Recommended |
-| Navigation | Escape hatches / undo | Strong | Strong (universal) | Required |
-| IA | Goal-based organization | Strong | Strong (universal) | Required / Validate labels |
-| IA | Progressive disclosure | Strong | Strong, with disclosure-timing carve-out | Required (material info) / Recommended |
-| IA | Contextual help | Strong | Strong (universal) | Required |
-| Search | Multilingual/code-mixed input | Strong | Moderate | Validate |
-| Search | Voice search priority | Moderate | Moderate-to-weak | Validate / Conditional |
-| Search | Results in selected language | Strong | Strong | Required |
-| Forms | Minimize fields | Strong | Strong (universal) | Required |
-| Forms | Input constraints/validation | Strong | Strong (universal) | Required |
-| Forms | Multiple input methods | Strong | Moderate | Conditional |
-| Accessibility | Screen readers/AT | Strong | Strong | Required (WCAG 2.2 AA) |
-| Accessibility | Contrast/readable text | Strong | Strong, 16px claim corrected | Required |
-| Accessibility | Non-color-alone status | Strong | Strong | Required |
-| Accessibility | Touch target size | *(new)* | Strong, 44px claim corrected | Required / Recommended |
-| Language | Multiple languages, easy switching | Strong | Strong (general) / Validate (which languages) | Required / Validate |
-| Language | Simple, direct language | Strong | Strong (universal) | Required |
-| Language | Code-mixing/Hinglish | Moderate | Weak for UI copy | Validate (input) / Conditional (output) |
-| Mobile | One-handed use | Strong | Moderate-to-weak | Validate |
-| Mobile | Low-end device/network optimization | Strong | Strong (performance) / Moderate (offline) | Required / Conditional |
-| Mobile | Notification judiciousness | Strong | Strong (universal) | Required |
-| Support | Multiple support channels | Strong | Weak-to-moderate | Validate / Conditional |
-| Support | Contextual help | Strong | Strong (universal) | Required |
-| Support | AI/automation | Strong | Weak-to-moderate | Conditional |
-| Community | Social proof | Strong | Moderate-to-weak | Conditional |
-| Community | Sharing/referrals | Strong | Weak-to-moderate | Conditional |
-| Community | Community features | Moderate | Moderate (unchanged) | Conditional |
+| Category      | Principle                                      | Original Confidence | Corrected Confidence                              | Classification                          |
+| ------------- | ---------------------------------------------- | ------------------- | ------------------------------------------------- | --------------------------------------- |
+| Trust         | Verifiable facts over institutional decoration | Strong              | Strong (scope-limited)                            | Required / Conditional badges           |
+| Trust         | Trust across the journey                       | Strong              | Strong (general) / sector-specific (staged model) | Required / Conditional (WhatsApp)       |
+| Trust         | Transparent, controllable data practices       | Strong              | Strong                                            | Required                                |
+| Navigation    | Task completion priority                       | Strong              | Strong (IA) / Moderate (bottom nav)               | Required / Validate                     |
+| Navigation    | Familiar patterns                              | Strong              | Strong (universal)                                | Recommended                             |
+| Navigation    | Escape hatches / undo                          | Strong              | Strong (universal)                                | Required                                |
+| IA            | Goal-based organization                        | Strong              | Strong (universal)                                | Required / Validate labels              |
+| IA            | Progressive disclosure                         | Strong              | Strong, with disclosure-timing carve-out          | Required (material info) / Recommended  |
+| IA            | Contextual help                                | Strong              | Strong (universal)                                | Required                                |
+| Search        | Multilingual/code-mixed input                  | Strong              | Moderate                                          | Validate                                |
+| Search        | Voice search priority                          | Moderate            | Moderate-to-weak                                  | Validate / Conditional                  |
+| Search        | Results in selected language                   | Strong              | Strong                                            | Required                                |
+| Forms         | Minimize fields                                | Strong              | Strong (universal)                                | Required                                |
+| Forms         | Input constraints/validation                   | Strong              | Strong (universal)                                | Required                                |
+| Forms         | Multiple input methods                         | Strong              | Moderate                                          | Conditional                             |
+| Accessibility | Screen readers/AT                              | Strong              | Strong                                            | Required (WCAG 2.2 AA)                  |
+| Accessibility | Contrast/readable text                         | Strong              | Strong, 16px claim corrected                      | Required                                |
+| Accessibility | Non-color-alone status                         | Strong              | Strong                                            | Required                                |
+| Accessibility | Touch target size                              | _(new)_             | Strong, 44px claim corrected                      | Required / Recommended                  |
+| Language      | Multiple languages, easy switching             | Strong              | Strong (general) / Validate (which languages)     | Required / Validate                     |
+| Language      | Simple, direct language                        | Strong              | Strong (universal)                                | Required                                |
+| Language      | Code-mixing/Hinglish                           | Moderate            | Weak for UI copy                                  | Validate (input) / Conditional (output) |
+| Mobile        | One-handed use                                 | Strong              | Moderate-to-weak                                  | Validate                                |
+| Mobile        | Low-end device/network optimization            | Strong              | Strong (performance) / Moderate (offline)         | Required / Conditional                  |
+| Mobile        | Notification judiciousness                     | Strong              | Strong (universal)                                | Required                                |
+| Support       | Multiple support channels                      | Strong              | Weak-to-moderate                                  | Validate / Conditional                  |
+| Support       | Contextual help                                | Strong              | Strong (universal)                                | Required                                |
+| Support       | AI/automation                                  | Strong              | Weak-to-moderate                                  | Conditional                             |
+| Community     | Social proof                                   | Strong              | Moderate-to-weak                                  | Conditional                             |
+| Community     | Sharing/referrals                              | Strong              | Weak-to-moderate                                  | Conditional                             |
+| Community     | Community features                             | Moderate            | Moderate (unchanged)                              | Conditional                             |
 
 ## Handoff Notes
 
 **Key decisions carried forward:**
+
 - Every principle in this framework now carries an explicit build classification; nothing marked Validate or Conditional should be implemented as a default without product-specific testing or legal review.
 - Confidence-level inflation from the prior version has been corrected; several principles that were "Strong" are honestly "Moderate" or weaker.
 - Visual, color, typography, and branding guidance remains explicitly out of scope for this document.

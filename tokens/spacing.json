@@ -25,9 +25,21 @@
     "size.icon.sm": { "value": "16px", "type": "sizing", "description": "Inline icon" },
     "size.icon.md": { "value": "20px", "type": "sizing", "description": "Default UI icon" },
     "size.icon.lg": { "value": "24px", "type": "sizing", "description": "Nav/standalone icon" },
-    "size.control.height.sm": { "value": "36px", "type": "sizing", "description": "Compact desktop control" },
-    "size.control.height.md": { "value": "44px", "type": "sizing", "description": "Default control height" },
-    "size.control.height.lg": { "value": "52px", "type": "sizing", "description": "Primary mobile CTA height" },
+    "size.control.height.sm": {
+      "value": "36px",
+      "type": "sizing",
+      "description": "Compact desktop control"
+    },
+    "size.control.height.md": {
+      "value": "44px",
+      "type": "sizing",
+      "description": "Default control height"
+    },
+    "size.control.height.lg": {
+      "value": "52px",
+      "type": "sizing",
+      "description": "Primary mobile CTA height"
+    },
     "size.avatar.sm": { "value": "32px", "type": "sizing", "description": "Compact avatar" },
     "size.avatar.md": { "value": "40px", "type": "sizing", "description": "Default avatar" }
   }

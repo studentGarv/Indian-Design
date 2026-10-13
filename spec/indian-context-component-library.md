@@ -18,13 +18,13 @@ The library supports task-first navigation, visible language choice, accessible 
 
 ### Breakpoints and responsive contract
 
-| Breakpoint | Range | Component expectation |
-|---|---:|---|
-| `xs` | 320–479 px | 4-column layout, 16 px outer inset, single task column |
-| `sm` | 480–767 px | 4-column layout, 20 px inset; no desktop-only behavior |
-| `md` | 768–1023 px | 8-column layout; optional secondary context panel |
-| `lg` | 1024–1279 px | 12-column layout, desktop navigation and table enhancements |
-| `xl` | ≥1280 px | 12 columns, 1200 px max content; preserve readable task column |
+| Breakpoint |        Range | Component expectation                                          |
+| ---------- | -----------: | -------------------------------------------------------------- |
+| `xs`       |   320–479 px | 4-column layout, 16 px outer inset, single task column         |
+| `sm`       |   480–767 px | 4-column layout, 20 px inset; no desktop-only behavior         |
+| `md`       |  768–1023 px | 8-column layout; optional secondary context panel              |
+| `lg`       | 1024–1279 px | 12-column layout, desktop navigation and table enhancements    |
+| `xl`       |     ≥1280 px | 12 columns, 1200 px max content; preserve readable task column |
 
 ### Universal state model
 
@@ -57,6 +57,7 @@ Never communicate a state through color, animation, shadow, or icon alone. Pair 
 Provide persistent orientation and access to the service identity, language, Help, verified trust/accountability information when relevant, and account access. It is a utility/orientation layer, not a promotional billboard.
 
 **Anatomy**
+
 1. Service identity link (logo + text alternative)
 2. Optional concise service descriptor
 3. Global utility actions: Language, Help, account access
@@ -64,6 +65,7 @@ Provide persistent orientation and access to the service identity, language, Hel
 5. Desktop navigation slot or mobile menu trigger
 
 **Variants**
+
 - `default`: public service header
 - `authenticated`: adds account summary/entry point
 - `task-focused`: simplified header with back/cancel and Help
@@ -107,6 +109,7 @@ React layout component; Tailwind `sticky top-0 z-40`; shadcn `NavigationMenu` on
 Expose 3–5 validated primary user goals plus clear entry points to Tasks, Search, Help, and account-related routes as product research requires.
 
 **Anatomy**
+
 1. Navigation landmark/label
 2. 3–5 primary task links
 3. Optional `Tasks` directory link
@@ -114,12 +117,13 @@ Expose 3–5 validated primary user goals plus clear entry points to Tasks, Sear
 5. Current-route indicator
 
 **Variants**
+
 - `task-primary`: direct, high-frequency tasks
 - `section-primary`: for information sites with validated top sections
 - `authenticated`: task links plus account route
 
 **States**
-Default, hover, focus-visible, active/current, disabled only if temporarily unavailable (include reason). 
+Default, hover, focus-visible, active/current, disabled only if temporarily unavailable (include reason).
 
 **Desktop behavior**
 Inline horizontal navigation. Avoid hover-only mega menus; use disclosure menus only when a task family genuinely requires them. Show text labels; icons are supplemental.
@@ -156,6 +160,7 @@ shadcn `NavigationMenu` or semantic `<nav><ul>`. Use responsive hide/show, not s
 Give one-handed access to 3–5 high-frequency validated destinations while preserving language, Help, account recovery, and trust routes.
 
 **Anatomy**
+
 1. 3–5 bottom navigation items
 2. Icon + text label per item
 3. Selected indicator (color + text/shape position)
@@ -163,6 +168,7 @@ Give one-handed access to 3–5 high-frequency validated destinations while pres
 5. Global top/header access to language, Help, and account recovery
 
 **Variants**
+
 - `bottom-task-nav`: default for recurring task destinations
 - `task-flow-nav`: back/cancel/help, no persistent bottom bar
 - `compact-menu-nav`: for information sites without repeat task switching
@@ -205,6 +211,7 @@ Custom React component over semantic links; Tailwind `fixed bottom-0 inset-x-0`;
 Help users express a goal in their own language/script and reach direct tasks, Help answers, verified policy/trust information, or public content.
 
 **Anatomy**
+
 1. Persistent visible label or accessible name
 2. Text input
 3. Optional clear action
@@ -215,6 +222,7 @@ Help users express a goal in their own language/script and reach direct tasks, H
 8. Zero-result recovery actions
 
 **Variants**
+
 - `global-search`: public site/search page
 - `task-search`: searches a task directory or service catalogue
 - `help-search`: searches Help content
@@ -258,6 +266,7 @@ shadcn `Command` / `Popover` for suggestions; `Input` for query; React debounce 
 Set and persist display language across tasks, navigation, Help, errors, recovery, privacy, and account routes.
 
 **Anatomy**
+
 1. Current language name in its own script and/or user-understandable form
 2. Language icon optional, not a substitute for label
 3. Menu/dialog list of supported languages
@@ -265,6 +274,7 @@ Set and persist display language across tasks, navigation, Help, errors, recover
 5. Confirmation/status after switching
 
 **Variants**
+
 - `header-utility`: compact global trigger
 - `full-screen-mobile`: searchable/selectable language list
 - `onboarding`: first-visit choice; always skippable/changeable later
@@ -308,12 +318,14 @@ shadcn `DropdownMenu` desktop and `Dialog`/`Sheet` mobile. Store preference serv
 Initiate an immediate action inside the current context.
 
 **Anatomy**
+
 1. Action label (verb-led)
 2. Optional leading/trailing icon
 3. Optional loading indicator
 4. Optional supporting consequence text outside the button
 
 **Variants**
+
 - `primary`: one principal action per task stage; `primary.900` fill
 - `secondary`: alternate/less-prominent action; outlined or neutral surface
 - `tertiary`: low-emphasis inline/context action
@@ -358,11 +370,13 @@ shadcn `Button` wrapper with `variant` mapping to approved tokens; add `isLoadin
 Navigate to another route, section, document, external verification source, or downloadable record.
 
 **Anatomy**
+
 1. Descriptive destination text
 2. Optional leading/trailing icon (external/download only where helpful)
 3. Optional context label for external/new-window/file type
 
 **Variants**
+
 - `inline`: within content
 - `standalone`: task/help/trust destination
 - `quiet`: secondary metadata navigation
@@ -407,6 +421,7 @@ React router link wrapper for internal routes; native anchor for external. Tailw
 Group related information, one task shortcut, one record, or one bounded decision—not decorate every page.
 
 **Anatomy**
+
 1. Optional semantic heading
 2. Optional context/status label
 3. Main information
@@ -415,6 +430,7 @@ Group related information, one task shortcut, one record, or one bounded decisio
 6. Optional supporting action
 
 **Variants**
+
 - `content`: article/service summary
 - `task`: direct goal entry
 - `record`: user activity/receipt/account item
@@ -459,6 +475,7 @@ Custom Tailwind component; `surface-default border border-neutral-200 rounded-lg
 Create a predictable reading and task hierarchy across page purpose, task shortcuts, explanatory content, evidence, Help, and next actions.
 
 **Anatomy**
+
 1. Section landmark/heading
 2. Optional introductory paragraph
 3. Primary content or task module
@@ -466,6 +483,7 @@ Create a predictable reading and task hierarchy across page purpose, task shortc
 5. Optional next action
 
 **Variants**
+
 - `page-intro`
 - `task-group`
 - `how-it-works`
@@ -511,6 +529,7 @@ Semantic React `Section` primitive with `eyebrow?`, `title`, `description?`, `ch
 Collect only essential information, progressively, with clear requirements, validation, review, save/resume, and recovery.
 
 **Anatomy**
+
 1. Form title/purpose
 2. Requirements and data-use explanation where relevant
 3. Grouped fields (`fieldset` + `legend`)
@@ -521,6 +540,7 @@ Collect only essential information, progressively, with clear requirements, vali
 8. Save/resume/cancel/recovery controls
 
 **Variants**
+
 - `single-step`: low-risk short task
 - `multi-step`: high-cognitive-load or identity-heavy flow
 - `account-access`: sign-in/recovery
@@ -565,6 +585,7 @@ React Hook Form + Zod; shadcn `Form` wrappers; server-side validation echoes fie
 Capture one predictable text, number, phone, email, identifier, date, or search value.
 
 **Anatomy**
+
 1. Visible label
 2. Required/optional marker
 3. Input control
@@ -613,6 +634,7 @@ shadcn `Input` wrapper with error states and input-specific attributes; never re
 Choose one option from a stable, bounded list.
 
 **Anatomy**
+
 1. Visible label
 2. Current selection/placeholder
 3. Trigger
@@ -621,6 +643,7 @@ Choose one option from a stable, bounded list.
 6. Help/error
 
 **Variants**
+
 - `native-select`: preferred for simple lists and maximum accessibility
 - `searchable-select`: only for longer lists where typing genuinely helps
 - `grouped-select`: categories with clear labels
@@ -663,12 +686,14 @@ shadcn `Select` or native select wrapper; use shadcn `Command` only for validate
 Let users select multiple independent options or explicitly acknowledge an optional/required statement.
 
 **Anatomy**
+
 1. Checkbox control
 2. Visible label
 3. Optional description/link
 4. Error text at group or item level
 
 **Variants**
+
 - `single-consent/acknowledgment`
 - `multi-select-group`
 - `preference-toggle` (only if binary choice is not immediate save)
@@ -711,6 +736,7 @@ shadcn `Checkbox` with label and description component; connect to React Hook Fo
 Choose exactly one mutually exclusive option where comparing choices matters.
 
 **Anatomy**
+
 1. Fieldset/legend
 2. Radio item control
 3. Option label
@@ -718,6 +744,7 @@ Choose exactly one mutually exclusive option where comparing choices matters.
 5. Group error
 
 **Variants**
+
 - `standard`
 - `choice-card` (radio semantics retained; use only for richer comparisons)
 - `inline` (only short two-option choices)
@@ -760,6 +787,7 @@ shadcn `RadioGroup` with fieldset semantics supplied by wrapper.
 Capture user-authored multi-line content such as a support description, feedback, message, or explanation.
 
 **Anatomy**
+
 1. Visible label
 2. Purpose/example prompt
 3. Textarea
@@ -768,6 +796,7 @@ Capture user-authored multi-line content such as a support description, feedback
 6. Optional attachment route (separate, not embedded as fake text)
 
 **Variants**
+
 - `support-description`
 - `feedback`
 - `message`
@@ -811,6 +840,7 @@ shadcn `Textarea`; throttle autosave carefully and make saved/pending/error stat
 Narrow a browse/search result set without hiding the ability to recover or understand active conditions.
 
 **Anatomy**
+
 1. Filter trigger/heading
 2. Active-filter count
 3. Filter groups with inputs
@@ -819,6 +849,7 @@ Narrow a browse/search result set without hiding the ability to recover or under
 6. Result count and zero-result recovery
 
 **Variants**
+
 - `inline filters`: 1–3 high-frequency filters
 - `drawer filters`: longer mobile filter set
 - `sidebar filters`: desktop, only with browse-heavy content
@@ -862,6 +893,7 @@ shadcn `Sheet`, `Checkbox`, `RadioGroup`, `Select`; URL-synchronize filters for 
 Present dense, structured, row-column data when comparison across multiple dimensions is necessary.
 
 **Anatomy**
+
 1. Table title/caption
 2. Optional description/source/date
 3. Header row with scope
@@ -871,6 +903,7 @@ Present dense, structured, row-column data when comparison across multiple dimen
 7. Mobile alternate view
 
 **Variants**
+
 - `data table`
 - `comparison table`
 - `activity/transaction table`
@@ -914,6 +947,7 @@ shadcn `Table` wrapper; TanStack Table for sorting/filtering only where needed; 
 Progressively disclose secondary explanation, FAQs, optional details, and content that users need selectively.
 
 **Anatomy**
+
 1. Group heading (optional)
 2. Accordion item heading/button
 3. Expand/collapse icon
@@ -921,6 +955,7 @@ Progressively disclose secondary explanation, FAQs, optional details, and conten
 5. Optional linked action
 
 **Variants**
+
 - `faq`
 - `details/terms`
 - `support-troubleshooting`
@@ -964,6 +999,7 @@ shadcn `Accordion`; use `type="single"` for sequential FAQs and `multiple` when 
 Switch among peer views of the same content context without changing the user’s task or hiding essential sequential steps.
 
 **Anatomy**
+
 1. Tab list
 2. Tab button/label
 3. Active indicator
@@ -971,6 +1007,7 @@ Switch among peer views of the same content context without changing the user’
 5. Optional count/status
 
 **Variants**
+
 - `content tabs`
 - `account tabs` (only short peer settings areas)
 - `data view tabs`
@@ -1013,12 +1050,14 @@ shadcn `Tabs`; preserve active tab in URL/query state where deep linking matters
 Show hierarchy and offer upward navigation on deeper information routes.
 
 **Anatomy**
+
 1. Breadcrumb nav label
 2. Ancestor links
 3. Separator (decorative/hidden from screen reader)
 4. Current page text
 
 **Variants**
+
 - `standard`
 - `truncated-mobile` (parent + current only)
 - `task-context` (use only if hierarchy adds real orientation)
@@ -1061,6 +1100,7 @@ shadcn `Breadcrumb` wrapper; use responsive parent/current render.
 Present persistent, contextual information requiring awareness or action within the current page/task.
 
 **Anatomy**
+
 1. Semantic icon
 2. Short heading/label
 3. Explanation
@@ -1108,6 +1148,7 @@ Custom wrapper or shadcn Alert styled with semantic surface/border tokens.
 Provide brief, nonblocking feedback after a low-risk, reversible action.
 
 **Anatomy**
+
 1. Status icon
 2. Short message
 3. Optional Undo or View action
@@ -1154,6 +1195,7 @@ shadcn Sonner/Toast; wrap with semantic status and reduced-motion behavior.
 Obtain a focused decision or show a compact, consequential interruption that cannot be safely handled inline.
 
 **Anatomy**
+
 1. Dialog title
 2. Context/consequence explanation
 3. Main content
@@ -1161,6 +1203,7 @@ Obtain a focused decision or show a compact, consequential interruption that can
 5. Close route when safe
 
 **Variants**
+
 - `confirmation`
 - `language selection` (short list only)
 - `critical notice`
@@ -1204,6 +1247,7 @@ shadcn `Dialog`; maintain `onOpenChange` and prevent close only with explicit re
 Reveal secondary navigation, filters, language lists, contextual details, or mobile actions while preserving context.
 
 **Anatomy**
+
 1. Drawer title
 2. Close/back control
 3. Scrollable content region
@@ -1211,6 +1255,7 @@ Reveal secondary navigation, filters, language lists, contextual details, or mob
 5. Optional safe-area spacing
 
 **Variants**
+
 - `mobile-menu`
 - `filters`
 - `language selector`
@@ -1255,12 +1300,14 @@ shadcn `Sheet`; ensure `side="bottom"` mobile / `side="right"` desktop variants.
 Explain that the system is working, retain orientation, and provide a retry/recovery path when loading is prolonged or fails.
 
 **Anatomy**
+
 1. Short status text
 2. Optional progress/step name
 3. Skeleton matching real content structure or compact progress indicator
 4. Optional retry/cancel/save-for-later route
 
 **Variants**
+
 - `inline`
 - `section skeleton`
 - `page loading`
@@ -1305,6 +1352,7 @@ Custom `LoadingState`; `Skeleton` from shadcn for visual placeholder; `prefers-r
 Explain why a content area has no items and give a concrete next step without implying user failure.
 
 **Anatomy**
+
 1. Brief heading
 2. Plain-language reason
 3. Optional explanatory illustration (nonessential)
@@ -1312,6 +1360,7 @@ Explain why a content area has no items and give a concrete next step without im
 5. Optional Help path
 
 **Variants**
+
 - `first-use`
 - `no-search-results`
 - `no-records-yet`
@@ -1356,6 +1405,7 @@ Do not use for failed loading, unauthorized access without explanation, or hidde
 Explain an interruption or failure, protect user effort, and offer correction/retry/support paths.
 
 **Anatomy**
+
 1. Error heading/status
 2. Specific plain-language explanation
 3. What is preserved/lost, if relevant
@@ -1364,6 +1414,7 @@ Explain an interruption or failure, protect user effort, and offer correction/re
 6. Optional technical reference ID
 
 **Variants**
+
 - `field error`
 - `inline task error`
 - `page error`
@@ -1409,6 +1460,7 @@ Do not use a toast alone for form/transaction failures.
 Answer recurring, low-to-medium complexity questions and route unresolved users to contextual Help/support.
 
 **Anatomy**
+
 1. Section heading
 2. Optional search link/field
 3. Accordion question items
@@ -1417,6 +1469,7 @@ Answer recurring, low-to-medium complexity questions and route unresolved users 
 6. “Still need help?” escalation module
 
 **Variants**
+
 - `page FAQ`
 - `task-specific FAQ`
 - `support FAQ`
@@ -1460,6 +1513,7 @@ Compose `Section` + shadcn `Accordion` + Help module.
 Provide supplementary, authentic peer experience only when it adds meaningful context to a decision.
 
 **Anatomy**
+
 1. Quote or outcome statement
 2. Attributed person/organization (consented)
 3. Context (use case/date where relevant)
@@ -1467,6 +1521,7 @@ Provide supplementary, authentic peer experience only when it adds meaningful co
 5. Optional link to fuller case study
 
 **Variants**
+
 - `single quote`
 - `case-study summary`
 - `verified review summary`
@@ -1509,6 +1564,7 @@ Custom semantic `figure/blockquote`; no new visual style beyond Card/Section tok
 Expose genuine operator accountability, relevant affiliation/regulation, data practices, terms, service status, and recourse at the point of decision.
 
 **Anatomy**
+
 1. Factual trust statement (e.g., operator identity)
 2. Verifiable affiliation/regulator/partner only if true
 3. Verification destination
@@ -1518,6 +1574,7 @@ Expose genuine operator accountability, relevant affiliation/regulation, data pr
 7. Optional status/uptime or recent update timestamp
 
 **Variants**
+
 - `inline choice-point`: short factual statement and link
 - `trust detail block`: on task landing or dedicated trust page
 - `transaction assurance`: status, reference, support/recourse
@@ -1561,6 +1618,7 @@ Custom composed component; schema-driven content with mandatory evidence URL/own
 Help users compare real price, included value, eligibility, billing conditions, and next steps without manipulative anchoring or hidden conditions.
 
 **Anatomy**
+
 1. Plan/service name
 2. Price and billing period/unit
 3. Tax/fee inclusion statement
@@ -1571,6 +1629,7 @@ Help users compare real price, included value, eligibility, billing conditions, 
 8. Optional recommended label only when criteria is explainable
 
 **Variants**
+
 - `simple price`
 - `tier comparison`
 - `usage-based price`
@@ -1615,6 +1674,7 @@ Compose Card + list + Button + TrustIndicator; data model requires `price`, `per
 Offer durable secondary routes to verification/accountability, privacy/data, Help/contact/recourse, accessibility, language, and operational information.
 
 **Anatomy**
+
 1. Operator/service identity
 2. Verification/accountability group
 3. Privacy/data group
@@ -1624,6 +1684,7 @@ Offer durable secondary routes to verification/accountability, privacy/data, Hel
 7. Optional service status/copyright/legal operational details
 
 **Variants**
+
 - `standard public footer`
 - `task-focused minimal footer` (keeps required support/privacy/accessibility)
 - `authenticated footer`
@@ -1666,6 +1727,7 @@ Semantic React `<footer>`; data-driven route groups; Tailwind surface-inverse on
 Resolve confusion in context, offer self-service first without trapping users, and enable genuinely available supported escalation channels.
 
 **Anatomy**
+
 1. Contextual question/title
 2. Short relevant explanation or Help article link
 3. Available channels: self-service, chat, phone, email (only if real)
@@ -1675,6 +1737,7 @@ Resolve confusion in context, offer self-service first without trapping users, a
 7. Human escalation route when automation cannot resolve issue
 
 **Variants**
+
 - `inline-help`: field/task explanation
 - `task-help`: contextual module in flow
 - `contact-options`: channel chooser
