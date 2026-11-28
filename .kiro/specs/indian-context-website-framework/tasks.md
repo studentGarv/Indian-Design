@@ -11,48 +11,61 @@ This implementation plan covers the full build of an Indian-context digital serv
 ## Stage 1: Project Scaffold and Build Tooling
 
 - [x] 1. Initialize Next.js project with TypeScript strict mode
-  - Next.js 14+ App Router project created with `create-next-app` or equivalent
-  - `tsconfig.json` includes `"strict": true`, `"target": "ES2022"`, `"moduleResolution": "bundler"`, and path aliases `@/components`, `@/lib`, `@/styles`, `@/tokens`
-  - `package.json` specifies `"engines": { "node": ">=18" }` and exact/tightly-pinned dependency versions (no open `^` ranges on direct dependencies)
-  - `package.json` includes all required scripts: `dev`, `build`, `start`, `test`, `test:watch`, `test:coverage`, `lint`, `lint:fix`, `format`, `type-check`, `storybook`, `build-storybook`, `build-tokens`, `analyze`
-  - `.gitignore` includes all `.env.*` files except `.env.example`; `.env.example` committed with every required variable documented
-  - Project runs `npm run dev` without errors on a clean install
+  - **Deliverable:** A working Next.js 14+ App Router project scaffold with TypeScript strict mode, path aliases, and complete npm scripts
+  - **Verification:**
+    - `npm run dev` starts development server without errors
+    - `npm run build` completes successfully
+    - `tsc --noEmit` exits with zero type errors
+    - All 15 required scripts present in package.json: `dev`, `build`, `start`, `test`, `test:watch`, `test:coverage`, `lint`, `lint:fix`, `format`, `type-check`, `storybook`, `build-storybook`, `build-tokens`, `analyze`
+  - **Acceptance Criteria:**
+    - Next.js 14+ App Router project created with `create-next-app` or equivalent
+    - `tsconfig.json` includes `"strict": true`, `"target": "ES2022"`, `"moduleResolution": "bundler"`, and path aliases `@/components`, `@/lib`, `@/styles`, `@/tokens`
+    - `package.json` specifies `"engines": { "node": ">=18" }` and exact/tightly-pinned dependency versions (no open `^` ranges on direct dependencies)
+    - `.gitignore` includes all `.env.*` files except `.env.example`
+    - `.env.example` committed with every required environment variable documented (empty at this stage; populated in later stages)
+    - Project runs `npm run dev` without errors on a clean install from fresh `node_modules`
   - **Requirements:** 18.1, 18.13, 20.1, 20.2, 20.4, 20.5, 20.13, 20.14, 20.15
   - **Priority:** required
 
   - [x] 1.1 Scaffold Next.js 14+ App Router project
-    - Run `create-next-app` with App Router, TypeScript, Tailwind CSS options
-    - Verify `app/` directory structure and `layout.tsx` root entry point exist
+    - **Action:** Run `npx create-next-app@latest` with options: TypeScript=yes, App Router=yes, Tailwind CSS=yes, ESLint=yes
+    - **Verification:** `app/` directory exists; `app/layout.tsx` and `app/page.tsx` present; `npm run dev` starts without errors
     - **Requirements:** 18.1, 2.1
 
   - [x] 1.2 Configure tsconfig.json with strict mode and path aliases
-    - Set `"strict": true`, `"target": "ES2022"`, `"moduleResolution": "bundler"`
-    - Add `paths` entries for `@/components`, `@/lib`, `@/styles`, `@/tokens`
-    - Run `tsc --noEmit` with zero errors on the empty scaffold
+    - **Action:** Edit `tsconfig.json` to set strict mode, ES2022 target, bundler resolution, and add four path alias mappings
+    - **Verification:** Run `tsc --noEmit` with zero errors; import statement `import Button from '@/components/ui/button'` resolves correctly (even though file doesn't exist yet)
     - **Requirements:** 18.1, 20.9
 
   - [x] 1.3 Configure package.json scripts and engines field
-    - Add `engines.node >= 18` and all 15 required `scripts` entries
-    - Pin all direct dependency versions to exact values (no `^` or `~`)
+    - **Action:** Add `"engines": { "node": ">=18" }` field; add all 15 script entries with placeholder commands where tools aren't installed yet
+    - **Verification:** `npm run dev`, `npm run build` work; other scripts may exit with "command not found" until their tools are installed in subsequent tasks
     - **Requirements:** 20.13, 20.14, 20.15
 
 - [x] 2. Configure Tailwind CSS with custom breakpoints and dark mode selector
-  - `tailwind.config.ts` overrides default breakpoints: `sm: 480px`, `md: 768px`, `lg: 1024px`, `xl: 1280px`
-  - `darkMode` set to `["selector", '[data-theme="dark"]']`
-  - `content` array covers all source file paths under `app/`, `components/`, `lib/`
-  - `tailwind.config.ts` extends theme with placeholder semantic color token references (CSS variables) that will be fully populated in Stage 2
-  - `globals.css` includes Tailwind base, components, utilities directives
+  - **Deliverable:** A properly configured Tailwind CSS setup with custom breakpoints, dark mode support, and all source paths included
+  - **Verification:**
+    - `npx tailwindcss --help` runs without errors
+    - `globals.css` imported in root layout compiles without errors
+    - Applying `sm:`, `md:`, `lg:`, `xl:` breakpoint utilities in a test component works at the documented pixel widths
+  - **Acceptance Criteria:**
+    - `tailwind.config.ts` overrides default breakpoints: `xs: '0px'` (implied default), `sm: '480px'`, `md: '768px'`, `lg: '1024px'`, `xl: '1280px'`
+    - `darkMode` set to `["selector", '[data-theme="dark"]']` for manual theme toggling
+    - `content` array includes glob patterns: `'./app/**/*.{ts,tsx}'`, `'./components/**/*.{ts,tsx}'`, `'./lib/**/*.{ts,tsx}'`
+    - `theme.extend` includes placeholder color object with comment: `// Semantic color tokens will be added in Stage 2 (Task 13)`
+    - `styles/globals.css` includes three Tailwind directives: `@tailwind base;`, `@tailwind components;`, `@tailwind utilities;`
+    - `styles/globals.css` includes a comment placeholder: `/* @import './tokens.css'; - Will be uncommented in Task 12 */`
   - **Requirements:** 1.7, 5.2, 18.8, 20.8
   - **Priority:** required
 
   - [x] 2.1 Override Tailwind breakpoints and set dark mode strategy
-    - Configure `theme.screens` with five custom breakpoints matching token documentation
-    - Set `darkMode: ["selector", '[data-theme="dark"]']`
+    - **Action:** Edit `tailwind.config.ts` to override `theme.screens` with five custom breakpoint values from token documentation; set `darkMode` array
+    - **Verification:** Build succeeds; `sm:text-lg` class works in a test component at 480px viewport
     - **Requirements:** 1.7, 20.8
 
   - [x] 2.2 Create initial globals.css with Tailwind directives
-    - Add `@tailwind base; @tailwind components; @tailwind utilities;`
-    - Leave a placeholder comment for `tokens.css` import (populated in Stage 2)
+    - **Action:** Create `styles/globals.css`; add three `@tailwind` directives in order (base, components, utilities); add placeholder comment for tokens.css import
+    - **Verification:** Import `globals.css` in `app/layout.tsx`; dev server starts; no CSS compilation errors
     - **Requirements:** 1.11
 
 - [x] 3. Set up shadcn/ui CLI and base configuration
@@ -189,30 +202,39 @@ This implementation plan covers the full build of an Indian-context digital serv
 
 ## Stage 3: Core Infrastructure
 
-- [ ] 16. Implement middleware.ts for locale detection
-  - `middleware.ts` at project root intercepts all requests without a locale prefix
-  - Detection priority strictly enforced: locale cookie (`NEXT_LOCALE`) → `Accept-Language` header negotiation → explicit configured default locale
-  - Default locale is never inferred from geography; it is a hard-coded fallback constant
-  - Resolved locale is always a member of the `supportedLocales` array (`en`, `hi`, `ta`, `te`, `bn`, `gu`, `kn`, `ml`, `pa`, `or`)
-  - Middleware redirects to `/{locale}{originalPath}` preserving safe query parameters (filters, pagination, sort)
-  - Auth tokens and sensitive query params are NOT forwarded
-  - `NEXT_LOCALE` cookie persisted with 1-year expiration as HTTP-only
+- [x] 16. Implement middleware.ts for locale detection
+  - **Deliverable:** A Next.js middleware file that intercepts all requests and enforces locale routing with correct priority hierarchy
+  - **Verification:**
+    - Request to `/about` redirects to `/en/about` (default locale) when no cookie or Accept-Language header is present
+    - Request to `/about` with `NEXT_LOCALE=hi` cookie redirects to `/hi/about`
+    - Request to `/about` with `Accept-Language: ta-IN` header redirects to `/ta/about`
+    - Request to `/en/about` (already localized) passes through without redirect
+    - Request to `/search?q=test&page=2` preserves query params in redirect: `/en/search?q=test&page=2`
+  - **Acceptance Criteria:**
+    - `middleware.ts` at project root intercepts all requests without a locale prefix via `config.matcher`
+    - Detection priority strictly enforced: locale cookie (`NEXT_LOCALE`) → `Accept-Language` header negotiation → explicit configured default locale constant
+    - Default locale is `'en'` as a hard-coded fallback constant (never inferred from IP geolocation or other runtime data)
+    - Resolved locale is always a member of the `supportedLocales` array: `['en', 'hi', 'ta', 'te', 'bn', 'gu', 'kn', 'ml', 'pa', 'or']`
+    - Middleware redirects to `/{locale}{originalPath}` preserving safe query parameters: `q` (search query), `page`, `pageSize`, `sort`, `filters`, `category`
+    - Auth tokens (`token`, `session`, `auth`) and sensitive query params (`password`, `otp`) are NOT forwarded in redirects
+    - `NEXT_LOCALE` cookie persisted with: `HttpOnly=true`, `SameSite=Strict`, `maxAge=31536000` (1 year), `path=/`
+    - Unit tests cover all three priority tiers and edge cases (unsupported locale in cookie falls back to Accept-Language, then default)
   - **Requirements:** 2.7, 4.2, 15.4
   - **Priority:** required
 
-  - [ ] 16.1 Implement locale extraction from URL pathname
-    - Helper `extractLocaleFromPathname(pathname)` returns locale code or null
-    - Passes through requests already containing a supported locale prefix without redirect
+  - [x] 16.1 Implement locale extraction from URL pathname
+    - **Action:** Create helper function `extractLocaleFromPathname(pathname: string): string | null` that returns matched locale code or null
+    - **Verification:** Unit test: `extractLocaleFromPathname('/hi/about')` returns `'hi'`; `extractLocaleFromPathname('/about')` returns `null`; `extractLocaleFromPathname('/fr/about')` (unsupported) returns `null`
     - **Requirements:** 2.7
 
-  - [ ] 16.2 Implement Accept-Language header negotiation
-    - Helper `negotiateLocale(header, supportedLocales)` parses quality values and returns best match or null
-    - Falls back to default locale when no supported locale is found in the header
+  - [x] 16.2 Implement Accept-Language header negotiation
+    - **Action:** Create helper function `negotiateLocale(headerValue: string | null, supportedLocales: string[]): string | null` that parses quality values and returns best match
+    - **Verification:** Unit test: `negotiateLocale('hi-IN,en;q=0.9', supportedLocales)` returns `'hi'`; `negotiateLocale('fr-FR', supportedLocales)` returns `null` (no match)
     - **Requirements:** 2.7, 4.2
 
-  - [ ] 16.3 Wire locale cookie persistence in middleware
-    - On redirect, set `NEXT_LOCALE` cookie with `HttpOnly`, 1-year max-age
-    - On locale change via API route, middleware reads the updated cookie on subsequent requests
+  - [x] 16.3 Wire locale cookie persistence in middleware
+    - **Action:** In middleware redirect response, set `NEXT_LOCALE` cookie using `NextResponse.cookies.set()` with all required security flags
+    - **Verification:** After redirect, subsequent request includes `NEXT_LOCALE` cookie in headers; middleware reads it correctly and prioritizes it over Accept-Language
     - **Requirements:** 2.7, 4.2
 
 - [ ] 17. Create i18n locale message files for all 10 supported locales
@@ -225,7 +247,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 4.1, 4.2, 4.3, 4.4
   - **Priority:** required
 
-- [ ] 18. Implement ThemeProvider Client Component with FOUC prevention
+- [~] 18. Implement ThemeProvider Client Component with FOUC prevention
   - `ThemeProvider` marked `"use client"` toggles `data-theme` attribute on `<html>` element
   - Theme preference persisted via cookie (read and applied on server before hydration)
   - Inline `<script>` injected into `<head>` synchronously reads cookie and applies `data-theme` before first paint, eliminating Flash of Unstyled Content (FOUC)
@@ -234,7 +256,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 2.14, 1.3
   - **Priority:** required
 
-- [ ] 19. Implement app/[locale]/layout.tsx root layout
+- [~] 19. Implement app/[locale]/layout.tsx root layout
   - Root layout sets `<html lang={locale} dir={dir} data-theme={resolvedTheme}>`
   - Wraps with `ThemeProvider`, `LocaleProvider` (next-intl), `ToastProvider` (Sonner), and `PageShell`
   - `next-intl` messages loaded per-locale at the server layout level via `getMessages()`
@@ -244,7 +266,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 2.1, 4.1, 4.9, 4.14, 6.4
   - **Priority:** required
 
-- [ ] 20. Implement lib/utils/format.ts for locale-aware Intl formatting
+- [~] 20. Implement lib/utils/format.ts for locale-aware Intl formatting
   - `formatDate(date, locale, options?)` wraps `Intl.DateTimeFormat`; returns non-empty string for any valid Date and any supported locale
   - `formatCurrency(amount, currency, locale, options?)` wraps `Intl.NumberFormat`; returns non-empty string for any finite number
   - `formatNumber(value, locale, options?)` wraps `Intl.NumberFormat`
@@ -254,7 +276,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 4.11, 17.14
   - **Priority:** required
 
-- [ ] 21. Implement lib/utils/getHeaderVariant.ts route resolver
+- [~] 21. Implement lib/utils/getHeaderVariant.ts route resolver
   - `getHeaderVariant(pathname: string)` returns `'default' | 'task-focused' | 'authenticated' | 'minimal-safe'`
   - Public routes (homepage, tasks, search, help, trust, content) → `default`
   - Form flows, sign-in, recover-access → `task-focused`
@@ -264,7 +286,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 2.11, 15.14
   - **Priority:** required
 
-- [ ] 22. Implement lib/accessibility/ utilities
+- [~] 22. Implement lib/accessibility/ utilities
   - `useFocusTrap(containerRef, enabled)`: traps Tab/Shift+Tab within the container when enabled; releases on disable; implemented once, shared by Dialog, Sheet, and mobile menu
   - `useReturnFocus(triggerRef, isOpen)`: when `isOpen` transitions from `true` to `false`, returns focus to the element referenced by `triggerRef`
   - `LiveRegion` component: renders `role="status"` (polite) or `role="alert"` (assertive) based on `politeness` prop; `atomic` prop supported
@@ -273,7 +295,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 3.2, 3.8, 3.15, 3.17
   - **Priority:** required
 
-- [ ] 23. Write property-based tests: locale detection priority and locale switch path preservation
+- [~] 23. Write property-based tests: locale detection priority and locale switch path preservation
   - **P3 — Locale Detection Priority**: fast-check generates arbitrary combinations of (cookie value, Accept-Language header, default locale); asserts resolved locale is always in `supportedLocales` AND priority order is strictly respected (cookie > Accept-Language > default)
   - **P4 — Locale Switch Path Preservation**: fast-check generates random valid path segment arrays; constructs localized paths; applies locale-switch transformation for all locale pairs; asserts new path starts with new locale prefix, retains original path segments, preserves safe query params, and is a valid route
   - Minimum 100 iterations per property
@@ -284,7 +306,7 @@ This implementation plan covers the full build of an Indian-context digital serv
 
 ## Stage 4: Primitive Components
 
-- [ ] 24. Implement Button component
+- [~] 24. Implement Button component
   - Variants: `primary`, `secondary`, `tertiary`, `destructive`, `icon` — each with distinct token-based styles using semantic token class names only
   - Sizes: `sm` (36px height), `md` (44px height, default), `lg` (52px height)
   - States: default, hover, `focus-visible` (2px ring with `ring-focus` token and 2px offset), pressed, `disabled` (cursor-not-allowed, reduced opacity, adjacent reason text supported), `loading` (retains accessible name, `aria-busy="true"`, announces via `loadingText` prop)
@@ -297,7 +319,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 7.2, 3.4, 3.5
   - **Priority:** required
 
-- [ ] 25. Implement Input component
+- [~] 25. Implement Input component
   - Types: `text`, `email`, `password`, `tel`, `number`, `date`, `search`
   - Password type includes show/hide toggle button (eye icon with accessible label)
   - `inputMode` prop correctly set per type (e.g., `tel` → `inputmode="tel"`, number fields → `inputmode="numeric"`)
@@ -308,7 +330,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 7.3
   - **Priority:** required
 
-- [ ] 26. Implement Select component
+- [~] 26. Implement Select component
   - Default: native `<select>` element for ≤15 simple options (maximum mobile accessibility, no custom JS)
   - `searchable` prop enables `Command`/`Popover` variant for validated longer lists where typing genuinely helps
   - Native select is the default; `searchable` must be explicitly opted into
@@ -318,7 +340,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 7.4
   - **Priority:** required
 
-- [ ] 27. Implement Checkbox and RadioGroup components
+- [~] 27. Implement Checkbox and RadioGroup components
   - `Checkbox`: states `unchecked`, `checked`, `indeterminate` (programmatically settable); includes visible label, optional `description`/link, error text; consent checkboxes are NEVER pre-checked by default
   - `RadioGroup`: wraps options in `<fieldset>`/`<legend>`; Arrow keys move between options; error state rendered at group level; used for 2–5 mutually exclusive choices
   - `RadioGroupItem` includes `label` and optional `description` props
@@ -327,7 +349,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 7.5, 7.6, 10.16, 11.10, 11.11
   - **Priority:** required
 
-- [ ] 28. Implement Textarea component
+- [~] 28. Implement Textarea component
   - `showCharCount` prop displays remaining character count (e.g., "123 / 500") updated on every keystroke
   - `autoResize` prop grows the textarea with content up to `maxRows`
   - `aria-describedby` correctly wired to help text and error message when used inside `FormField`
@@ -336,7 +358,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 7.7
   - **Priority:** required
 
-- [ ] 29. Implement Accordion component
+- [~] 29. Implement Accordion component
   - `type: 'single' | 'multiple'` controls whether one or many panels can be open
   - Trigger uses heading-button pattern: a `<hN>` element wrapping the `<button>` trigger (not a `<div>`)
   - `headingLevel` prop (`h2`–`h6`) defaults to `h3`; configurable per usage context to maintain document hierarchy
@@ -346,7 +368,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 7.8, 3.3, 3.9
   - **Priority:** required
 
-- [ ] 30. Implement Tabs component
+- [~] 30. Implement Tabs component
   - Horizontal tab list with Arrow Left/Right navigation between tabs; Tab key moves focus out of tab list
   - `mobileSelectLabel` prop enables `Select` component fallback when `items.length > 6` below the `md:` breakpoint
   - `aria-selected`, `role="tab"`, `role="tabpanel"`, `role="tablist"` correctly applied
@@ -355,7 +377,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 7.9, 3.14
   - **Priority:** required
 
-- [ ] 31. Implement Dialog component
+- [~] 31. Implement Dialog component
   - Focus trap active when open (uses `useFocusTrap` from `lib/accessibility/`)
   - Escape key closes dialog; focus returns to trigger element on close (uses `useReturnFocus`)
   - Default `max-width: 560px`; renders as full-screen sheet on mobile below `sm:` breakpoint
@@ -366,7 +388,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 7.10, 3.15
   - **Priority:** required
 
-- [ ] 32. Implement Sheet component
+- [~] 32. Implement Sheet component
   - Side variants: `left`, `right`, `bottom` — default `right`
   - Bottom sheet applies `pb-[env(safe-area-inset-bottom)]` for iOS/Android home indicator clearance
   - Focus trap using `useFocusTrap`; Escape to close; focus returns to trigger via `useReturnFocus`
@@ -376,7 +398,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 7.11, 3.15, 5.7
   - **Priority:** required
 
-- [ ] 33. Implement Table component
+- [~] 33. Implement Table component
   - `data`, `columns`, `mobileRenderer`, `caption`, `emptyState` props
   - Renders standard `<table>` with `<caption>` at `md:` and above
   - Below `md:`: renders stacked-card view using `mobileRenderer` prop; same data model, no data duplication
@@ -386,7 +408,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 7.13, 5.6
   - **Priority:** required
 
-- [ ] 34. Implement Tooltip component
+- [~] 34. Implement Tooltip component
   - Renders supplementary information only; never the sole source of an accessible label for any interactive element
   - `side` prop: `top`, `right`, `bottom`, `left`
   - `delayDuration` prop for hover delay
@@ -395,7 +417,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 7.14
   - **Priority:** required
 
-- [ ] 35. Add axe-core accessibility tests for all primitives
+- [~] 35. Add axe-core accessibility tests for all primitives
   - Every primitive component in `components/ui/` has a corresponding `*.test.tsx` file running `jest-axe` (or equivalent) on every variant and state combination
   - Zero critical or serious violations permitted; test suite fails the CI build if any are found
   - Tests also verify: min-h-target (44px) on Button md/lg, visible focus ring on focus-visible, correct ARIA roles and attributes per component
@@ -406,7 +428,7 @@ This implementation plan covers the full build of an Indian-context digital serv
 
 ## Stage 5: Layout Primitives and Shell Patterns
 
-- [ ] 36. Implement Stack, Cluster, Grid, Container layout primitives
+- [~] 36. Implement Stack, Cluster, Grid, Container layout primitives
   - `Stack`: vertical flex container with configurable `gap` (token-based), `align`, `justify`; uses `flex-col` with logical spacing utilities (`gap-*`, `ps-*`, `pe-*`)
   - `Cluster`: horizontal flex container with wrapping, configurable `gap`, `align`, `justify`
   - `Grid`: CSS grid container with responsive column counts matching the 4/8/12-column breakpoint grid; column span props
@@ -417,7 +439,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 5.12, 4.10, 5.11
   - **Priority:** required
 
-- [ ] 37. Implement PageShell component
+- [~] 37. Implement PageShell component
   - Renders in order: `SkipToContentLink` → `Header` (variant from `getHeaderVariant`) → `<main id="main-content">` → `Footer` → conditional `MobileNav`
   - `<header>`, `<nav>`, `<main>`, `<footer>` are actual semantic HTML elements (not ARIA roles on `<div>`)
   - `MobileNav` rendered conditionally only when current route is in a validated task-destination config map (not unconditionally on every route)
@@ -438,17 +460,17 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.1, 15.4, 15.12
   - **Priority:** required
 
-  - [ ] 38.1 Implement default and authenticated variants
+  - [~] 38.1 Implement default and authenticated variants
     - Service identity, LanguageSelector, help link, DesktopNav slot
     - `authenticated` variant adds account entry point
     - **Requirements:** 8.1
 
-  - [ ] 38.2 Implement task-focused and minimal-safe variants
+  - [~] 38.2 Implement task-focused and minimal-safe variants
     - task-focused: back/cancel + help only; no DesktopNav, no LanguageSelector in overflow
     - minimal-safe: identity + help only
     - **Requirements:** 8.1, 2.11
 
-- [ ] 39. Implement DesktopNav component
+- [~] 39. Implement DesktopNav component
   - Renders 3–5 validated primary task links as text labels with optional supplemental icons
   - `aria-current="page"` applied to the active route item
   - Disclosure sub-menus activated on click/tap (not hover-only); Escape closes open menus; focus management returns to trigger on close
@@ -459,7 +481,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.2, 3.9, 15.15
   - **Priority:** required
 
-- [ ] 40. Implement MobileNav component
+- [~] 40. Implement MobileNav component
   - Fixed bottom bar using `fixed bottom-0 inset-x-0`; `z-sticky` token applied
   - 3–5 icon + text label items (minimum; icon-only is not permitted)
   - `pb-[env(safe-area-inset-bottom)]` applied to account for iOS/Android home indicator
@@ -470,7 +492,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.3, 5.5, 5.13, 3.7
   - **Priority:** required
 
-- [ ] 41. Implement ResponsiveNav (single orchestrating component)
+- [~] 41. Implement ResponsiveNav (single orchestrating component)
   - Single `<ResponsiveNav>` component renders `MobileNav` below `lg:` and `DesktopNav` at `lg:` and above
   - Implementation uses CSS responsive visibility (Tailwind breakpoint classes) — NOT duplicated markup with `hidden`/`block` sprinkled across templates
   - Accepts a single `items` prop array; both nav surfaces share the same config
@@ -478,7 +500,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 5.4
   - **Priority:** required
 
-- [ ] 42. Implement LanguageSelector component
+- [~] 42. Implement LanguageSelector component
   - Displays current language name in its own native script (e.g., "हिन्दी" for Hindi, "தமிழ்" for Tamil)
   - For lists of >5 languages: searchable dropdown menu; for ≤5: simple list
   - Language preference persisted server-side for authenticated users; cookie-based for visitors
@@ -489,7 +511,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.4, 4.6, 4.8, 15.4
   - **Priority:** required
 
-- [ ] 43. Implement Footer component
+- [~] 43. Implement Footer component
   - Secondary links organized in logical groups: verification/legal, help/contact, accessibility statement, language selector
   - All required secondary routes accessible without authentication
   - Semantic `<footer>` element with `<nav>` inside for link groups
@@ -498,7 +520,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.5
   - **Priority:** required
 
-- [ ] 44. Add axe-core tests and sticky budget invariant property test
+- [~] 44. Add axe-core tests and sticky budget invariant property test
   - axe-core tests run for PageShell and all Header variants, verifying correct landmark structure (header, nav, main, footer) and zero violations
   - **P11 (Sticky Budget)**: Test asserts at any given time, at most two sticky elements are present simultaneously (Header top + optional MobileNav bottom); a `StickyRegion` registry component (or hook) prevents additional sticky layers
   - `StickyRegion` registry implemented in `lib/layout/StickyRegion.ts` and consumed by `PageShell`
@@ -509,7 +531,7 @@ This implementation plan covers the full build of an Indian-context digital serv
 
 ## Stage 6: Product Pattern Components
 
-- [ ] 45. Implement TrustIndicator component
+- [~] 45. Implement TrustIndicator component
   - TypeScript interface `TrustIndicatorData` with `verification.url` (required) and `verification.lastReviewed` (required) enforced at compile time
   - Zod schema validates at runtime; component returns `null` when `verification.url` or `verification.lastReviewed` is absent, null, or undefined — zero DOM output
   - Displays: operator name, optional logo (with required `alt` text), optional affiliation, verification link (opens in new tab with accessible warning text), `lastReviewed` date, optional regulatory info, optional contact channels with availability
@@ -519,7 +541,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.7, 11.1, 11.2, 11.9
   - **Priority:** required
 
-- [ ] 46. Implement PricingBlock component
+- [~] 46. Implement PricingBlock component
   - TypeScript interface `PricingData` with `taxNote` (required) and `termsUrl` (required)
   - Zod schema validates at runtime; component returns `null` when `taxNote` or `termsUrl` is absent, empty, null, or undefined
   - Displays: formatted amount using `formatCurrency()` (locale-aware), currency, tax note text, link to terms (`termsUrl`), optional eligibility criteria, optional fee breakdown
@@ -528,7 +550,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.8, 11.6
   - **Priority:** required
 
-- [ ] 47. Implement HelpContactModule component
+- [~] 47. Implement HelpContactModule component
   - Layered channels rendered in order: self-service help articles link → chat (with visible human escalation option always present) → phone (with availability hours) → email (with expected response time)
   - Chatbot/AI is never the sole channel; human escalation path always visible when chat is enabled
   - Channel availability displayed: hours of operation, expected response time, current wait time where available
@@ -538,7 +560,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.9, 12.1, 12.5, 12.6, 12.7
   - **Priority:** required
 
-- [ ] 48. Implement EmptyState, ErrorState, and LoadingState components
+- [~] 48. Implement EmptyState, ErrorState, and LoadingState components
   - `EmptyState`: title, optional description, optional recovery action button/link, optional illustration slot; used for zero-result lists and uninitialized content sections
   - `ErrorState`: specific title (never "Something went wrong"), non-blaming description, recovery action, optional reference number, optional `HelpContactModule` integration; generic messages without recovery action prohibited
   - `LoadingState`: `variant: 'skeleton' | 'spinner'`; `LiveRegion` announces loading start and completion; `timeoutMs` (default 3000ms) triggers `fallback` render after timeout; infinite spinner states prohibited
@@ -547,7 +569,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.10, 8.11, 8.12, 6.7, 6.12, 17.19
   - **Priority:** required
 
-- [ ] 49. Implement Breadcrumbs component
+- [~] 49. Implement Breadcrumbs component
   - Semantic `<nav aria-label="Breadcrumb">` with `<ol>` containing `<li>` items
   - Last item has `aria-current="page"` and is not a link
   - Mobile truncation: shows maximum `maxItemsMobile` items (default 2); intermediate items hidden on mobile with accessible indication
@@ -567,21 +589,21 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.6, 13.1, 13.2, 13.5, 13.10, 13.11, 13.14
   - **Priority:** required
 
-  - [ ] 50.1 Implement text input, debouncing, and suggestions
+  - [~] 50.1 Implement text input, debouncing, and suggestions
     - 300ms debounce; Command/Combobox for suggestions; Arrow key + Enter navigation
     - **Requirements:** 13.9, 13.12
 
-  - [ ] 50.2 Implement voice input option
+  - [~] 50.2 Implement voice input option
     - Microphone trigger button with `aria-label`; listening state indicator; editable transcript Input; retry on failure
     - Typed input always works independently of voice
     - **Requirements:** 13.5, 10.7
 
-  - [ ] 50.3 Implement zero-result recovery and LiveRegion announcement
+  - [~] 50.3 Implement zero-result recovery and LiveRegion announcement
     - EmptyState with alternative query suggestions and task shortcuts
     - LiveRegion result count announcement on load
     - **Requirements:** 13.10, 13.11
 
-- [ ] 51. Implement Pagination component
+- [~] 51. Implement Pagination component
   - Page number buttons with `aria-label="Page N"` for each
   - Previous/Next controls with accessible labels
   - Current page indicated via `aria-current="page"` and distinct visual treatment (color + shape/underline, never color alone)
@@ -590,7 +612,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.18, 3.7
   - **Priority:** required
 
-- [ ] 52. Implement Card component (all five variants)
+- [~] 52. Implement Card component (all five variants)
   - `content`: article/service summary with heading; heading level configurable via `headingLevel` prop
   - `task`: direct goal entry with a primary action button; clearly communicates the task outcome
   - `record`: user activity or receipt card; displays status badge
@@ -602,7 +624,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.14, 3.7
   - **Priority:** required
 
-- [ ] 53. Implement ContentSection, FAQAccordion, StatusBadge, Alert, ContentAvailability
+- [~] 53. Implement ContentSection, FAQAccordion, StatusBadge, Alert, ContentAvailability
   - `ContentSection`: `<section aria-labelledby={headingId}>` with optional eyebrow, required title, optional description, children slot, optional action; heading level maintained by consuming template
   - `FAQAccordion`: wraps `Accordion` with question/answer structure; heading level configurable via prop; heading-button pattern enforced
   - `StatusBadge`: always pairs color with an icon AND text label; never color alone; variants: success/warning/error/info/pending
@@ -612,7 +634,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.15, 8.16, 3.7, 4.8, 12.11
   - **Priority:** required
 
-- [ ] 54. Implement Filters component
+- [~] 54. Implement Filters component
   - Below `lg:`: renders in a `Sheet` bottom/side drawer (uses `Sheet` component); toggle button in page header area
   - At `lg:+`: renders inline or as a sidebar
   - Shared filter state managed by a single reducer (same state regardless of rendering surface; never duplicated)
@@ -623,7 +645,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.17, 5.7, 15.9, 16.5
   - **Priority:** required
 
-- [ ] 55. Add schema enforcement tests for TrustIndicator and PricingBlock
+- [~] 55. Add schema enforcement tests for TrustIndicator and PricingBlock
   - `TrustIndicator.test.tsx`: Vitest tests confirm component renders `null` for every combination of missing required fields (no `url`, no `lastReviewed`, neither); renders non-null when both are present
   - `PricingBlock.test.tsx`: same pattern for `taxNote` and `termsUrl`
   - Both test files also verify that when rendered with valid data, zero axe-core violations occur
@@ -634,20 +656,28 @@ This implementation plan covers the full build of an Indian-context digital serv
 
 ## Stage 7: Form System
 
-- [ ] 56. Implement FormField wrapper component
-  - Automatically generates: `<label for={id}>{label}{required && ' (required)'}{!required && ' (optional)'}</label>`
-  - `aria-describedby` references both `${id}-help` and `${id}-error` IDs simultaneously when both are present
-  - `aria-invalid={!!error}` toggled on the wrapped input
-  - `aria-required={required}` set on the wrapped input
-  - No raw `<input>`, `<select>`, or `<textarea>` element appears in feature code outside this wrapper
-  - `FormField` is the only approved way to render form inputs in feature code (enforced by ESLint rule or code review checklist)
-  - Placeholder text is supplementary only; `FormField` enforces that `label` prop is required
-  - `required` fields show "(required)" in label; optional fields show "(optional)"; never ambiguous
-  - axe-core test: zero violations; unit test confirms all ARIA wiring is correct for every state
+- [~] 56. Implement FormField wrapper component
+  - **Deliverable:** A reusable FormField wrapper component that automatically wires all accessibility attributes for form inputs
+  - **Verification:**
+    - Render `<FormField control={control} name="email" label="Email Address" required><Input type="email" /></FormField>` and inspect DOM
+    - Verify `<label for="email">Email Address (required)</label>` is present
+    - Verify input has `id="email"`, `aria-describedby="email-help email-error"`, `aria-invalid="false"`, `aria-required="true"`
+    - Trigger validation error; verify `aria-invalid` toggles to `"true"` and error message appears with `id="email-error"`
+  - **Acceptance Criteria:**
+    - Component automatically generates: `<label for={id}>{label}{required && ' (required)'}{!required && ' (optional)'}</label>`
+    - `aria-describedby` attribute references both `${id}-help` (help text) and `${id}-error` (error message) IDs simultaneously when both are present; references only present IDs when one is absent
+    - `aria-invalid={!!error}` dynamically toggled on the wrapped input based on validation state from React Hook Form
+    - `aria-required={required}` set on the wrapped input when `required` prop is true
+    - Component accepts `control` prop (React Hook Form Control), `name` prop (field path), `label` (required), `helpText` (optional), `children` (the input element), `rules` (React Hook Form validation rules)
+    - Placeholder text in the child input is supplementary only; the `FormField` enforces that `label` prop is always required via TypeScript
+    - Required fields show "(required)" suffix in label; optional fields show "(optional)" suffix; never ambiguous which fields are required
+    - ESLint rule or code review checklist enforces: no raw `<input>`, `<select>`, or `<textarea>` elements appear in feature code outside this wrapper
+    - Component works with all primitive input types: Input, Select, Textarea, Checkbox, RadioGroup
+    - Unit test confirms all ARIA wiring is correct in: valid state, invalid state, disabled state, with helpText, without helpText
   - **Requirements:** 8.20, 3.11, 3.12, 3.13, 10.12, 10.13, 17.3
   - **Priority:** required
 
-- [ ] 57. Implement FormStepper component
+- [~] 57. Implement FormStepper component
   - Step indicator displays: current step number, total steps, optional step labels
   - Visual progress bar using token-mapped colors
   - Back navigation preserves all previous step data
@@ -658,7 +688,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 8.19, 10.8, 15.7, 15.8
   - **Priority:** required
 
-- [ ] 58. Implement ErrorSummary component
+- [~] 58. Implement ErrorSummary component
   - Renders at the top of the form on failed submit attempt
   - Lists all invalid fields with in-page anchor links (`href="#${fieldId}"`) to each field
   - Focus moves to the ErrorSummary container on submit attempt (via `ref.focus()` in the form submit handler)
@@ -676,44 +706,55 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 10.1, 10.2, 10.3, 16.7, 16.8
   - **Priority:** required
 
-  - [ ] 59.1 Implement React Hook Form + Zod integration
+  - [~] 59.1 Implement React Hook Form + Zod integration
     - Zod schemas for all field types: text, email, phone (Indian formats), date, file, multi-step
     - Client-side validation on blur; server-side re-validation on submit
     - **Requirements:** 10.1, 10.3
 
-  - [ ] 59.2 Implement multi-step form state machine
+  - [~] 59.2 Implement multi-step form state machine
     - XState or custom reducer; tracks currentStep, per-step validity, draft ID
     - Per-step validation gate on Next; back preserves data
     - Review/confirmation step before irreversible final submission
     - **Requirements:** 10.8, 10.14
 
 - [ ] 60. Implement draft persistence
-  - `sessionStorage` persistence for guest users: writes non-sensitive fields only; sensitive fields (matching `SENSITIVE_FIELD_PATTERNS`) never written; clears on tab close
-  - Server-side draft API for authenticated users: `POST/GET /api/drafts/{formId}`; sensitive fields excluded entirely (not encrypted — excluded)
-  - Draft expiry: 30 days for authenticated users, session end for guests
-  - On return to form: "Resume your progress?" prompt displayed; user confirms or starts fresh
-  - On successful form submission: all draft data cleared
-  - Offline detection: `navigator.onLine` + `window` `offline`/`online` events; offline banner displayed; local draft preserved; form auto-resumes on reconnection without re-entry
-  - `FormDraft` TypeScript interface matches the data model from the design document
+  - **Deliverable:** A complete form draft persistence system with separate implementations for guest (sessionStorage) and authenticated users (server-side API)
+  - **Verification:**
+    - Guest user: Enter data in form fields, refresh page, verify data restored from sessionStorage
+    - Authenticated user: Enter data, navigate away, return to form, verify "Resume your progress?" prompt appears, confirm resume, verify all non-sensitive fields restored from server
+    - Both users: Sensitive field (password, payment card number) entered but NOT persisted; refresh page; verify sensitive fields are empty
+    - Offline: Disconnect network, enter form data, reconnect, verify data preserved and form allows submission
+  - **Acceptance Criteria:**
+    - `sessionStorage` persistence for guest users: writes non-sensitive fields only using `sessionStorage.setItem('draft-{formId}', JSON.stringify(filteredData))`; sensitive fields (matching `SENSITIVE_FIELD_PATTERNS` constant) never written; storage clears on tab close automatically
+    - Server-side draft API for authenticated users: `POST /api/drafts` creates draft with `{ formId, userId, data, step, expiresAt }` payload; `GET /api/drafts/{formId}` retrieves; `DELETE /api/drafts/{formId}` clears on successful submission
+    - Sensitive field patterns constant defined: `['password', 'passwordConfirm', 'paymentCard', 'cardNumber', 'cvv', 'cvc', 'identityNumber', 'aadhaar', 'pan', 'ssn', 'accountNumber', 'ifsc', 'otp', 'pin', 'secretQuestion']` — fields matching any of these substrings excluded from all persistence
+    - Function `filterForClientPersistence(formData: Record<string, unknown>): Record<string, unknown>` implemented; filters out sensitive fields before any write to sessionStorage or API call
+    - Draft expiry: authenticated user drafts expire after 30 days (`expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)`); guest sessionStorage clears on tab/browser close automatically
+    - On return to form: if draft exists, modal displays "Resume your progress?" with two buttons: "Resume" (loads draft) and "Start Fresh" (clears draft and starts empty form)
+    - On successful form submission: all draft data cleared via `sessionStorage.removeItem('draft-{formId}')` or `DELETE /api/drafts/{formId}`
+    - Offline detection: `navigator.onLine` checked; `window` `offline` and `online` event listeners added; offline banner component shown/hidden based on connection state
+    - Offline behavior: form data auto-saved to local draft on every field blur when offline; form submission queued and retried automatically on `online` event; user never loses entered data
+    - `FormDraft` TypeScript interface: `{ formId: string; userId?: string; data: Record<string, unknown>; step: number; createdAt: Date; updatedAt: Date; expiresAt: Date; }`
+    - Unit tests: `filterForClientPersistence()` tested with arbitrary mixes of sensitive/non-sensitive field names; asserts zero sensitive fields in output, all non-sensitive preserved
   - **Requirements:** 6.8, 10.9, 10.10, 16.9, 16.10, 14.11, 14.14
   - **Priority:** required
 
-  - [ ] 60.1 Implement sessionStorage draft for guest users
-    - Sensitive field filter applied before every write
-    - Clears on tab close; `beforeunload` event does not re-persist sensitive data
+  - [~] 60.1 Implement sessionStorage draft for guest users
+    - **Action:** Create `lib/forms/draft-persistence-client.ts` with functions: `saveDraftLocal(formId, data)`, `loadDraftLocal(formId)`, `clearDraftLocal(formId)` using sessionStorage; apply sensitive field filter before every write
+    - **Verification:** Unit test: call `saveDraftLocal('test-form', { name: 'Test', password: 'secret123' })`; read raw sessionStorage; verify `password` key is absent, `name` present
     - **Requirements:** 10.9, 16.10
 
-  - [ ] 60.2 Implement server-side draft API for authenticated users
-    - `POST /api/drafts` creates draft; `GET /api/drafts/{formId}` retrieves; `DELETE /api/drafts/{formId}` clears on submission
-    - Sensitive fields excluded from payload before API call
+  - [~] 60.2 Implement server-side draft API for authenticated users
+    - **Action:** Create `app/api/drafts/route.ts` (POST/GET) and `app/api/drafts/[formId]/route.ts` (DELETE); verify session on every request; store drafts in database with sensitive fields excluded from payload before insert
+    - **Verification:** Integration test: POST draft with authenticated session → 201 Created; GET returns draft; POST with unauthenticated request → 401 Unauthorized
     - **Requirements:** 10.9, 16.9
 
-  - [ ] 60.3 Implement offline detection and reconnection resume
-    - Offline banner shown immediately on connection loss
-    - Draft auto-saved locally; form submission queued and retried on reconnect
+  - [~] 60.3 Implement offline detection and reconnection resume
+    - **Action:** Create `lib/forms/offline-manager.ts` with `useOfflineDetection()` hook; listen to `window` offline/online events; expose `isOffline` state; create `OfflineBanner` component shown when `isOffline === true`
+    - **Verification:** Manual test: disconnect network, verify banner appears; enter form data, verify auto-saved locally; reconnect, verify banner disappears and form data intact
     - **Requirements:** 10.10, 6.8
 
-- [ ] 61. Write property-based test: sensitive field exclusion from draft persistence
+- [~] 61. Write property-based test: sensitive field exclusion from draft persistence
   - **P6 — Sensitive Field Exclusion**: fast-check generates arbitrary form data dictionaries with random mixes of sensitive and non-sensitive field names; applies `filterForClientPersistence()`; asserts: (a) zero sensitive fields in output, (b) all non-sensitive fields preserved with original values
   - **P7 — Zod Schema Idempotence**: fast-check generates random field values for each Zod schema; validates twice with the same schema; asserts both results are identical (same errors or same success)
   - Minimum 100 iterations per property
@@ -724,7 +765,7 @@ This implementation plan covers the full build of an Indian-context digital serv
 
 ## Stage 8: Page Templates and Routes
 
-- [ ] 62. Implement error boundaries: error.tsx, not-found.tsx, global-error.tsx
+- [~] 62. Implement error boundaries: error.tsx, not-found.tsx, global-error.tsx
   - `app/[locale]/error.tsx`: route-level recoverable error boundary; renders `ErrorState` with preserved context; `Header` and `Footer` landmarks remain visible
   - `app/[locale]/not-found.tsx`: 404 state; renders `ErrorState` with alternative navigation suggestions and `HelpContactModule`; uses `minimal-safe` header variant
   - `app/global-error.tsx`: root-level unrecoverable error; full-page replacement; includes essential navigation back to home
@@ -733,7 +774,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 2.10, 9.9, 9.12, 17.6
   - **Priority:** required
 
-- [ ] 63. Implement HomepageTemplate (app/[locale]/page.tsx)
+- [~] 63. Implement HomepageTemplate (app/[locale]/page.tsx)
   - Server Component with ISR (`revalidate: 3600`)
   - H1: plain-language service purpose statement (from `common.purpose` i18n key)
   - Primary validated task entry (most frequent task shortcut, above the fold)
@@ -747,7 +788,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 9.1, 9.10, 9.11, 9.12, 9.13
   - **Priority:** required
 
-- [ ] 64. Implement ContentPageTemplate (app/[locale]/(marketing)/[slug]/page.tsx)
+- [~] 64. Implement ContentPageTemplate (app/[locale]/(marketing)/[slug]/page.tsx)
   - Server Component with ISR (`revalidate: 3600`); content from CMS/MDX
   - `Breadcrumbs` at top of page
   - `ContentSection` blocks for structured content
@@ -759,7 +800,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 9.2, 4.8, 4.9
   - **Priority:** required
 
-- [ ] 65. Implement ListingTemplate (app/[locale]/tasks/page.tsx)
+- [~] 65. Implement ListingTemplate (app/[locale]/tasks/page.tsx)
   - Server Component shell; `Filters` as URL-param-driven Client island
   - `Filters` component: responsive (Sheet below `lg:`, inline at `lg:+`); URL-synchronized state
   - Result list using `Card` or `Table` (responsive)
@@ -770,7 +811,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 9.3, 15.9, 16.5
   - **Priority:** required
 
-- [ ] 66. Implement DetailTemplate (app/[locale]/tasks/[taskSlug]/page.tsx)
+- [~] 66. Implement DetailTemplate (app/[locale]/tasks/[taskSlug]/page.tsx)
   - ISR static shell with dynamic Client island for task form initiation
   - `Breadcrumbs`, `ContentSection` blocks, `PricingBlock` (when applicable), `TrustIndicator`
   - `Tabs` or `FAQAccordion` for organized information sections
@@ -780,7 +821,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 9.4, 11.6
   - **Priority:** required
 
-- [ ] 67. Implement SearchTemplate (app/[locale]/search/page.tsx)
+- [~] 67. Implement SearchTemplate (app/[locale]/search/page.tsx)
   - `Search` Client island with text input + optional voice
   - Grouped result list by type: tasks/actions ranked first (when query indicates goal intent), then help articles, trust/policy, general content
   - Result type stated in text on each result card (not indicated by position or icon alone)
@@ -791,7 +832,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 9.5, 13.6, 13.7, 13.8, 13.13
   - **Priority:** required
 
-- [ ] 68. Implement HelpTemplate (app/[locale]/help/ routes)
+- [~] 68. Implement HelpTemplate (app/[locale]/help/ routes)
   - `app/[locale]/help/page.tsx`: static + ISR; help-scoped `Search`, category `Card` grid, `FAQAccordion` sections, `HelpContactModule`
   - `app/[locale]/help/[articleSlug]/page.tsx`: static + ISR; article content, `Breadcrumbs`, article feedback ("Was this helpful?" + optional comment), downloadable/printable option
   - Help center accessible without authentication at `/[locale]/help`
@@ -801,7 +842,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 9.7, 12.3, 12.11, 12.12, 12.13, 12.14
   - **Priority:** required
 
-- [ ] 69. Implement TrustTemplate (app/[locale]/trust/page.tsx)
+- [~] 69. Implement TrustTemplate (app/[locale]/trust/page.tsx)
   - Static + ISR (`revalidate: 86400`)
   - Structured sections: operator/affiliation verification (with `TrustIndicator`), privacy and data-use plain-language explanation, fees/eligibility/terms, security posture and service status, complaint/recourse path
   - All trust claims backed by verifiable information in `TrustIndicator` schema
@@ -821,19 +862,19 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 9.8, 14.9, 14.10, 14.12, 14.13, 11.4
   - **Priority:** required
 
-  - [ ] 70.1 Implement account layout, overview, and activity pages
+  - [~] 70.1 Implement account layout, overview, and activity pages
     - Auth gate with purpose explanation; AccountNav; overview and activity pages
     - **Requirements:** 9.8, 14.2, 14.3, 14.4
 
-  - [ ] 70.2 Implement security and privacy pages
+  - [~] 70.2 Implement security and privacy pages
     - Security: session management, auth event log; Privacy: data controls, export, deletion
     - **Requirements:** 14.9, 14.10, 14.13, 11.4
 
-  - [ ] 70.3 Implement preferences and support case pages
+  - [~] 70.3 Implement preferences and support case pages
     - Preferences: language, notifications, accessibility; Support: case list, history
     - **Requirements:** 14.10, 12.4, 12.8
   
-- [ ] 71. Implement auth routes (app/[locale]/(auth)/ pages)
+- [~] 71. Implement auth routes (app/[locale]/(auth)/ pages)
   - `app/[locale]/(auth)/sign-in/page.tsx`: task-focused header variant; explains purpose of authentication gate before form; `returnUrl` preserved as safe query param; NextAuth sign-in form
   - `app/[locale]/(auth)/recover-access/page.tsx`: identity verification via email or phone; secure reset mechanism; confirmation on successful reset; returns to `returnUrl` after recovery
   - Both routes: dynamic rendering (`cache: 'no-store'`); static HTML shell with no user-specific data in UI
@@ -845,7 +886,7 @@ This implementation plan covers the full build of an Indian-context digital serv
 
 ## Stage 9: API Routes
 
-- [ ] 72. Implement app/api/search/route.ts
+- [~] 72. Implement app/api/search/route.ts
   - Accepts: `query` (string), `locale` (display language), `filters` (type, language, dateRange), `pagination` (page, pageSize)
   - Normalizes input query: script detection, Romanized Hindi transliteration support, fuzzy matching implementation
   - Returns `SearchResponse` typed interface: `results`, `total`, `page`, `pageSize`, `query`, `suggestions`
@@ -856,7 +897,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 13.4, 13.14, 16.1
   - **Priority:** required
 
-- [ ] 73. Implement app/api/support-cases/route.ts
+- [~] 73. Implement app/api/support-cases/route.ts
   - `GET`: lists authenticated user's support cases with status, reference numbers, channel, timestamps
   - `POST`: creates a new case; generates `referenceNumber` at first contact (not on escalation)
   - `PATCH /api/support-cases/:id`: updates case (adds message, changes status)
@@ -866,14 +907,14 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 12.7, 12.8, 16.1
   - **Priority:** required
 
-- [ ] 74. Implement app/api/locale/route.ts
+- [~] 74. Implement app/api/locale/route.ts
   - `POST /api/locale`: accepts `{ locale: string }`; validates against `supportedLocales`; sets `NEXT_LOCALE` HTTP-only cookie; returns 200
   - Used by `LanguageSelector` to persist server-side preference for authenticated users
   - Rate limiting applied; rejects unsupported locale codes with 400
   - **Requirements:** 4.2, 16.12
   - **Priority:** required
 
-- [ ] 75. Implement app/api/health/route.ts
+- [~] 75. Implement app/api/health/route.ts
   - `GET /api/health`: returns JSON `{ status: 'ok' | 'degraded', version: string, timestamp: string }`
   - No authentication required
   - Response always includes `Cache-Control: no-store`
@@ -881,14 +922,14 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 18.15
   - **Priority:** required
 
-- [ ] 76. Implement app/sitemap.ts and app/robots.ts
+- [~] 76. Implement app/sitemap.ts and app/robots.ts
   - `app/sitemap.ts`: generates sitemap entries for all public localized routes; excludes authenticated routes (`/account/*`, `/sign-in`, `/recover-access`)
   - `app/robots.ts`: disallows crawling of authenticated routes and API routes; allows all public routes
   - Sitemap and robots.txt verified accessible at `/sitemap.xml` and `/robots.txt`
   - **Requirements:** 2.3, 18
   - **Priority:** required
 
-- [ ] 77. Configure security headers in next.config.ts
+- [~] 77. Configure security headers in next.config.ts
   - `X-Frame-Options: SAMEORIGIN`
   - `X-Content-Type-Options: nosniff`
   - `Referrer-Policy: strict-origin-when-cross-origin`
@@ -903,7 +944,7 @@ This implementation plan covers the full build of an Indian-context digital serv
 
 ## Stage 10: Testing, CI, and Performance
 
-- [ ] 78. Configure Vitest coverage thresholds and full unit/component test suite
+- [~] 78. Configure Vitest coverage thresholds and full unit/component test suite
   - Coverage thresholds enforced: statements ≥80%, branches ≥75%, functions ≥80%
   - Unit tests for all `lib/utils/` functions: `formatDate`, `formatCurrency`, `formatNumber`, `getHeaderVariant`, sensitive field filter, URL state serializer/deserializer
   - Component tests for all 12 primitives: every variant, every size, disabled state, loading state, error state
@@ -930,16 +971,16 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 17.20, 17.21, 17.22
   - **Priority:** required
 
-  - [ ] 79.1 Implement form submission and authentication E2E flows (flows 1–2)
+  - [~] 79.1 Implement form submission and authentication E2E flows (flows 1–2)
     - **Requirements:** 17.20
 
-  - [ ] 79.2 Implement language switching and search E2E flows (flows 3–4)
+  - [~] 79.2 Implement language switching and search E2E flows (flows 3–4)
     - **Requirements:** 17.13, 17.20
 
-  - [ ] 79.3 Implement help, account, draft, and error recovery E2E flows (flows 5–8)
+  - [~] 79.3 Implement help, account, draft, and error recovery E2E flows (flows 5–8)
     - **Requirements:** 17.20
 
-- [ ] 80. Configure Lighthouse CI with score gates
+- [~] 80. Configure Lighthouse CI with score gates
   - `lighthouserc.json` (or `lighthouserc.js`) configured to run on built app against: Homepage, Listing, Detail, Form page URLs
   - Score thresholds enforced: Performance ≥80, Accessibility ≥95, Best Practices ≥90, SEO ≥90
   - CI build fails if any page falls below any threshold; no override without explicit approval
@@ -947,7 +988,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 6.11, 18.7, 18.8
   - **Priority:** required
 
-- [ ] 81. Configure @next/bundle-analyzer CI gate (≤150KB per route)
+- [~] 81. Configure @next/bundle-analyzer CI gate (≤150KB per route)
   - `@next/bundle-analyzer` runs on every PR via `npm run analyze`
   - Hard budget: ≤150KB gzipped initial JavaScript per route; merge blocked if exceeded
   - CI step posts bundle size report as PR comment comparing to main branch baseline
@@ -956,7 +997,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 6.2, 6.5, 6.13, 18.9
   - **Priority:** required
 
-- [ ] 82. Configure slow-3G simulation tests (400kbps)
+- [~] 82. Configure slow-3G simulation tests (400kbps)
   - Playwright network throttling set to 400kbps down for a dedicated slow-network test suite
   - Tests verify: loading state appears within 200ms of navigation initiation; skeleton screens displayed; 3-second timeout triggers fallback message with retry action; no infinite spinner
   - Form submission flow: offline state detected; draft preserved; online recovery auto-resumes submission
@@ -964,7 +1005,7 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 6.14, 6.7, 17.23
   - **Priority:** required
 
-- [ ] 83. Configure pseudo-locale tests for text overflow at ~40% string expansion
+- [~] 83. Configure pseudo-locale tests for text overflow at ~40% string expansion
   - Test utility `expandString(s, ratio = 1.4)` generates a string ~40% longer than input
   - Rendered tests at 375px, 768px, 1280px viewports confirm: `scrollWidth <= offsetWidth` on Button, Card, NavItem, FormField label containers (no clipping or overflow)
   - Tests run in both JSDOM (unit) and Playwright (visual) to catch both computed style and rendered pixel overflow
@@ -989,31 +1030,31 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** Design.md PBT section (Properties 1–12)
   - **Priority:** required
 
-  - [ ] 84.1 Implement P1 and P2: token system properties
+  - [~] 84.1 Implement P1 and P2: token system properties
     - P1: token propagation through pipeline; P2: contrast compliance enumeration
     - **Requirements:** 1.4, 1.8
 
-  - [ ] 84.2 Implement P3 and P4: locale detection and path preservation properties
+  - [~] 84.2 Implement P3 and P4: locale detection and path preservation properties
     - P3: locale priority invariant; P4: locale switch path invariant
     - **Requirements:** 2.7, 2.8, 4.2, 4.6
 
-  - [ ] 84.3 Implement P5 and P6: URL state and sensitive field properties
+  - [~] 84.3 Implement P5 and P6: URL state and sensitive field properties
     - P5: URL state round-trip; P6: sensitive field exclusion
     - **Requirements:** 15.9, 16.5, 10.9
 
-  - [ ] 84.4 Implement P7 and P8: Zod idempotence and formatting properties
+  - [~] 84.4 Implement P7 and P8: Zod idempotence and formatting properties
     - P7: Zod validation idempotence; P8: locale formatting non-empty output
     - **Requirements:** 10.1, 4.11
 
-  - [ ] 84.5 Implement P9 and P10: schema enforcement properties
+  - [~] 84.5 Implement P9 and P10: schema enforcement properties
     - P9: TrustIndicator null-render enforcement; P10: PricingBlock null-render enforcement
     - **Requirements:** 8.7, 8.8, 11.1
 
-  - [ ] 84.6 Implement P11 and P12: text overflow and Indian script letter-spacing properties
+  - [~] 84.6 Implement P11 and P12: text overflow and Indian script letter-spacing properties
     - P11: text overflow under string expansion; P12: letter-spacing invariant for Indian scripts
     - **Requirements:** 4.12, 4.16, 1.9, 17.12
 
-- [ ] 85. Configure keyboard navigation and accessibility test suite
+- [~] 85. Configure keyboard navigation and accessibility test suite
   - Keyboard navigation tests for: `Header` mobile menu (open/close/focus trap/Escape), `MobileNav` (keyboard activation), `Dialog` (focus trap/Escape/return focus), `Sheet` (focus trap/Escape/return focus), `Accordion` (Arrow keys/Enter/Escape), `Tabs` (Arrow keys), multi-step forms (Tab through fields/Enter submit/Escape cancel)
   - Responsive tests: each page template verified at 375px, 768px, 1280px — no horizontal scrolling at any breakpoint
   - Zoom and reflow tests: 200% and 400% equivalent on Listing, Detail, and Form templates — no horizontal scroll
@@ -1034,12 +1075,12 @@ This implementation plan covers the full build of an Indian-context digital serv
   - **Requirements:** 18.7, 18.8, 18.10, 18.11, 18.12, 19.1, 19.2, 19.11, 19.14
   - **Priority:** required
 
-  - [ ] 86.1 Configure CI YAML pipeline
+  - [~] 86.1 Configure CI YAML pipeline
     - Full step order with failure gates at each step
     - Bundle size PR comment; Lighthouse score PR comment; Storybook preview deploy
     - **Requirements:** 18.7, 18.9, 18.10, 18.11
 
-  - [ ] 86.2 Write project documentation
+  - [~] 86.2 Write project documentation
     - README.md, tokens/README.md, ADRs, CHANGELOG.md, accessibility testing procedure, contribution guide
     - **Requirements:** 19.1, 19.2, 19.8, 19.11, 19.12, 19.14
 
