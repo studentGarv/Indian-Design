@@ -1,38 +1,30 @@
 /**
  * Locale utility functions for the Indian Context Website Framework
- * 
- * Supported locales: English, Hindi, Tamil, Telugu, Bengali, Gujarati, 
+ *
+ * Supported locales: English, Hindi, Tamil, Telugu, Bengali, Gujarati,
  * Kannada, Malayalam, Punjabi, and Odia
  */
 
+import { supportedLocales } from '../i18n/config';
+
 /**
  * All supported locale codes in the framework
+ * Re-exported from i18n config for backward compatibility
  */
-export const SUPPORTED_LOCALES = [
-  'en', // English
-  'hi', // Hindi (Devanagari)
-  'ta', // Tamil
-  'te', // Telugu
-  'bn', // Bengali
-  'gu', // Gujarati
-  'kn', // Kannada
-  'ml', // Malayalam
-  'pa', // Punjabi (Gurmukhi)
-  'or', // Odia
-] as const;
+export const SUPPORTED_LOCALES = supportedLocales;
 
-export type SupportedLocale = typeof SUPPORTED_LOCALES[number];
+export type SupportedLocale = (typeof supportedLocales)[number];
 
 /**
  * Extracts and validates a locale code from a URL pathname.
- * 
+ *
  * This function checks if the first path segment of a pathname matches
  * one of the supported locale codes. It is used by middleware for locale
  * detection and routing.
- * 
+ *
  * @param pathname - The URL pathname to extract locale from (e.g., '/hi/about' or '/about')
  * @returns The matched locale code if found and supported, otherwise null
- * 
+ *
  * @example
  * extractLocaleFromPathname('/hi/about') // returns 'hi'
  * extractLocaleFromPathname('/about') // returns null
@@ -48,15 +40,15 @@ export function extractLocaleFromPathname(pathname: string): string | null {
 
   // Remove leading slash and split into segments
   const segments = pathname.replace(/^\//, '').split('/');
-  
+
   // Get the first segment (potential locale)
   const firstSegment = segments[0];
-  
+
   // Check if it matches a supported locale
   if (SUPPORTED_LOCALES.includes(firstSegment as SupportedLocale)) {
     return firstSegment;
   }
-  
+
   return null;
 }
 
@@ -70,19 +62,19 @@ interface LanguagePreference {
 
 /**
  * Negotiates the best matching locale from an Accept-Language header value.
- * 
+ *
  * This function parses the Accept-Language header, which includes language
  * preferences with optional quality values (q), and returns the highest-priority
  * locale that matches one of the supported locales. Region codes are ignored
  * during matching (e.g., 'hi-IN' matches 'hi').
- * 
+ *
  * Quality values range from 0.0 to 1.0, with 1.0 being the default if not specified.
  * Higher quality values indicate higher preference.
- * 
+ *
  * @param headerValue - The Accept-Language header value (e.g., 'en-US,en;q=0.9,hi;q=0.8')
  * @param supportedLocales - Array of supported locale codes to match against
  * @returns The best matching locale code, or null if no match is found
- * 
+ *
  * @example
  * negotiateLocale('hi-IN,en;q=0.9', ['en', 'hi', 'ta']) // returns 'hi'
  * negotiateLocale('en-US,en;q=0.9,hi;q=0.8', ['en', 'hi']) // returns 'en'
@@ -103,7 +95,7 @@ export function negotiateLocale(
   // Parse the Accept-Language header into language preferences
   const preferences: LanguagePreference[] = headerValue
     .split(',')
-    .map(item => {
+    .map((item) => {
       const trimmed = item.trim();
       if (!trimmed) return null;
 

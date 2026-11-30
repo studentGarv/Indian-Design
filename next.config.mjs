@@ -1,4 +1,7 @@
 import withBundleAnalyzer from '@next/bundle-analyzer';
+import createNextIntlPlugin from 'next-intl/plugin';
+
+const withNextIntl = createNextIntlPlugin();
 
 const bundleAnalyzer = withBundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
@@ -56,4 +59,4 @@ const nextConfig = {
   },
 };
 
-export default bundleAnalyzer(nextConfig);
+export default withNextIntl(bundleAnalyzer(nextConfig));
