@@ -17,7 +17,7 @@ export default defineConfig({
     ],
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'json', 'html'],
+      reporter: ['text', 'json', 'html', 'lcov'],
       include: ['lib/**/*.{ts,tsx}', 'components/**/*.{ts,tsx}'],
       exclude: [
         '**/*.d.ts',

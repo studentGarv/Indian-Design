@@ -4,7 +4,7 @@ import { middleware } from '../../middleware';
 
 /**
  * Test suite for middleware locale detection and cookie persistence
- * 
+ *
  * Validates:
  * - Locale detection priority: cookie → Accept-Language → default
  * - Cookie persistence with correct security flags
