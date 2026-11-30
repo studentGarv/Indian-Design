@@ -10,8 +10,10 @@ const bundleAnalyzer = withBundleAnalyzer({
 /**
  * Builds the Content-Security-Policy header value.
  * Supports optional nonce for inline scripts in dynamic SSR contexts.
+ * @param {string} [nonce]
+ * @returns {string}
  */
-export function buildCSP(nonce?: string): string {
+export function buildCSP(nonce) {
   const scriptSrc = nonce
     ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
     : "script-src 'self' 'unsafe-inline'";
