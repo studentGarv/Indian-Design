@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SERVICE_TASKS, getTaskBySlug } from '@/lib/data/tasks';
 import { supportedLocales } from '@/lib/i18n/config';
 import { TaskActionClient } from './TaskActionClient';
@@ -35,6 +35,7 @@ export default async function TaskDetailPage({
   params: { locale: string; taskSlug: string };
 }) {
   const { locale, taskSlug } = params;
+  setRequestLocale(locale);
   const task = getTaskBySlug(taskSlug);
   if (!task) {
     notFound();

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { HELP_ARTICLES, getHelpArticleBySlug } from '@/lib/data/help';
 import { supportedLocales } from '@/lib/i18n/config';
 import { ArticleFeedbackClient } from './ArticleFeedbackClient';
@@ -35,6 +35,7 @@ export default async function HelpArticlePage({
   params: { locale: string; articleSlug: string };
 }) {
   const { locale, articleSlug } = params;
+  setRequestLocale(locale);
   const article = getHelpArticleBySlug(articleSlug);
   if (!article) {
     notFound();

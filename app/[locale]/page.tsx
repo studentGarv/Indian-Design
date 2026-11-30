@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getVerifiedSession } from '@/lib/auth/session';
 import { getTasksSortedByFrequency } from '@/lib/data/tasks';
 
@@ -25,6 +25,7 @@ export default async function HomePage({
   params: { locale: string };
 }) {
   const { locale } = params;
+  setRequestLocale(locale);
   const tCommon = await getTranslations('common');
   const tTrust = await getTranslations('trust');
   const tHelp = await getTranslations('help');

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 export const revalidate = 86400;
 
@@ -18,6 +18,7 @@ export default async function TrustPage({
   params: { locale: string };
 }) {
   const { locale } = params;
+  setRequestLocale(locale);
   const tTrust = await getTranslations('trust');
 
   return (

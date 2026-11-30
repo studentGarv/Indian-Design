@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { HELP_ARTICLES, HELP_CATEGORIES, HELP_FAQS } from '@/lib/data/help';
 import { HelpSupportCasesClient } from './HelpSupportCasesClient';
 
@@ -22,6 +22,7 @@ export default async function HelpPage({
   searchParams: { q?: string };
 }) {
   const { locale } = params;
+  setRequestLocale(locale);
   const tHelp = await getTranslations('help');
   const tTrust = await getTranslations('trust');
   const query = searchParams.q?.trim() || '';

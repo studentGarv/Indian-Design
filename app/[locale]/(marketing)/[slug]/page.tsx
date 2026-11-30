@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CONTENT_PAGES, getContentPageBySlug } from '@/lib/data/content';
 import { supportedLocales } from '@/lib/i18n/config';
 
@@ -34,6 +34,7 @@ export default async function ContentPage({
   params: { locale: string; slug: string };
 }) {
   const { locale, slug } = params;
+  setRequestLocale(locale);
   const page = getContentPageBySlug(slug);
   if (!page) {
     notFound();
