@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { setRequestLocale } from 'next-intl/server';
 import { executeSearch } from '@/lib/search/engine';
 import type { SearchResultType } from '@/lib/search/types';
 import { SearchClient } from './SearchClient';
@@ -29,6 +30,7 @@ export default function SearchPage({
   params: { locale: string };
   searchParams: SearchPageParams;
 }) {
+  setRequestLocale(params.locale);
   const query = searchParams.q ?? '';
   const activeType = searchParams.type ?? 'all';
   const activeLanguage = searchParams.language ?? 'all';

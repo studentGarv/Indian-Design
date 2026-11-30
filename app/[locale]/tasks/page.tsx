@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { setRequestLocale } from 'next-intl/server';
 import { SERVICE_TASKS } from '@/lib/data/tasks';
 import { TasksFiltersClient } from './TasksFiltersClient';
 
@@ -36,6 +37,7 @@ export default function TasksListingPage({
   searchParams: TasksSearchParams;
 }) {
   const { locale } = params;
+  setRequestLocale(locale);
   const activeCategory = searchParams.category || 'all';
   const activeFee = searchParams.fee || 'all';
   const activeSort = searchParams.sort || 'popular';
