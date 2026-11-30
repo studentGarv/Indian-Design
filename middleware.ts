@@ -1,10 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import {
-  extractLocaleFromPathname,
-  negotiateLocale,
-  SUPPORTED_LOCALES,
-} from './lib/utils/locale';
+import { extractLocaleFromPathname, negotiateLocale, SUPPORTED_LOCALES } from './lib/utils/locale';
 
 /**
  * Default locale used when no preference is detected
@@ -24,12 +20,12 @@ const SENSITIVE_QUERY_PARAMS = ['token', 'session', 'auth', 'password', 'otp'];
 
 /**
  * Middleware for locale detection and routing
- * 
+ *
  * Detection priority hierarchy:
  * 1. Locale cookie (NEXT_LOCALE)
  * 2. Accept-Language header
  * 3. Configured default locale (en)
- * 
+ *
  * Sets NEXT_LOCALE cookie with:
  * - HttpOnly=true (prevents client-side JavaScript access)
  * - SameSite=Strict (CSRF protection)
@@ -47,15 +43,13 @@ export function middleware(request: NextRequest) {
 
   // 2. Priority: locale cookie → Accept-Language header → explicit default
   const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value;
-  const headerLocale = negotiateLocale(
-    request.headers.get('accept-language'),
-    [...SUPPORTED_LOCALES]
-  );
-  
+  const headerLocale = negotiateLocale(request.headers.get('accept-language'), [
+    ...SUPPORTED_LOCALES,
+  ]);
+
   // Validate cookie locale is actually supported (defensive check)
-  const validCookieLocale = cookieLocale && SUPPORTED_LOCALES.includes(cookieLocale as any)
-    ? cookieLocale
-    : null;
+  const validCookieLocale =
+    cookieLocale && SUPPORTED_LOCALES.includes(cookieLocale as any) ? cookieLocale : null;
 
   const locale = validCookieLocale || headerLocale || DEFAULT_LOCALE;
 
@@ -70,10 +64,7 @@ export function middleware(request: NextRequest) {
 
     for (const [key, value] of params.entries()) {
       // Only preserve safe query parameters, exclude sensitive ones
-      if (
-        SAFE_QUERY_PARAMS.includes(key) &&
-        !SENSITIVE_QUERY_PARAMS.includes(key)
-      ) {
+      if (SAFE_QUERY_PARAMS.includes(key) && !SENSITIVE_QUERY_PARAMS.includes(key)) {
         filteredParams.set(key, value);
       }
     }
@@ -85,10 +76,10 @@ export function middleware(request: NextRequest) {
 
   // 4. Set NEXT_LOCALE cookie with all required security flags
   response.cookies.set('NEXT_LOCALE', locale, {
-    httpOnly: true,           // Prevent client-side JavaScript access
-    sameSite: 'strict',       // CSRF protection - only sent with same-site requests
-    maxAge: 31536000,         // 1 year (in seconds)
-    path: '/',                // Available across entire site
+    httpOnly: true, // Prevent client-side JavaScript access
+    sameSite: 'strict', // CSRF protection - only sent with same-site requests
+    maxAge: 31536000, // 1 year (in seconds)
+    path: '/', // Available across entire site
     secure: process.env.NODE_ENV === 'production', // HTTPS only in production
   });
 

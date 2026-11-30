@@ -4,7 +4,7 @@ import { middleware } from '../../middleware';
 
 /**
  * Integration tests for middleware locale cookie persistence
- * 
+ *
  * These tests verify the complete flow described in task 16.3:
  * - After redirect, subsequent request includes NEXT_LOCALE cookie in headers
  * - Middleware reads it correctly and prioritizes it over Accept-Language

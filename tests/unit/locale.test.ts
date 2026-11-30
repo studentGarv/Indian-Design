@@ -126,7 +126,7 @@ describe('extractLocaleFromPathname', () => {
 
     it('should contain all required locales', () => {
       const requiredLocales = ['en', 'hi', 'ta', 'te', 'bn', 'gu', 'kn', 'ml', 'pa', 'or'];
-      requiredLocales.forEach(locale => {
+      requiredLocales.forEach((locale) => {
         expect(SUPPORTED_LOCALES).toContain(locale);
       });
     });
@@ -222,7 +222,9 @@ describe('negotiateLocale', () => {
 
   describe('complex Accept-Language headers', () => {
     it('should handle multiple locales with mixed quality values', () => {
-      expect(negotiateLocale('fr-FR,hi-IN;q=0.9,en-US;q=0.8,ta;q=0.7', supportedLocales)).toBe('hi');
+      expect(negotiateLocale('fr-FR,hi-IN;q=0.9,en-US;q=0.8,ta;q=0.7', supportedLocales)).toBe(
+        'hi'
+      );
     });
 
     it('should skip unsupported locales and return first supported match', () => {
@@ -274,7 +276,9 @@ describe('negotiateLocale', () => {
 
   describe('integration with SUPPORTED_LOCALES', () => {
     it('should work with actual SUPPORTED_LOCALES constant', () => {
-      expect(negotiateLocale('hi-IN,en;q=0.9', SUPPORTED_LOCALES as unknown as string[])).toBe('hi');
+      expect(negotiateLocale('hi-IN,en;q=0.9', SUPPORTED_LOCALES as unknown as string[])).toBe(
+        'hi'
+      );
     });
 
     it('should return null when no supported locale matches', () => {
@@ -282,7 +286,8 @@ describe('negotiateLocale', () => {
     });
 
     it('should prioritize correctly across all 10 supported locales', () => {
-      const header = 'or;q=0.1,pa;q=0.2,ml;q=0.3,kn;q=0.4,gu;q=0.5,bn;q=0.6,te;q=0.7,ta;q=0.8,hi;q=0.9,en;q=1.0';
+      const header =
+        'or;q=0.1,pa;q=0.2,ml;q=0.3,kn;q=0.4,gu;q=0.5,bn;q=0.6,te;q=0.7,ta;q=0.8,hi;q=0.9,en;q=1.0';
       expect(negotiateLocale(header, SUPPORTED_LOCALES as unknown as string[])).toBe('en');
     });
   });
