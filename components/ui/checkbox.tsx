@@ -50,16 +50,10 @@ export const Checkbox = React.forwardRef<
     const descriptionId = `${checkboxId}-description`;
     const errorId = `${checkboxId}-error`;
 
-    const resolvedChecked: CheckedState | undefined = indeterminate
-      ? 'indeterminate'
-      : checked;
+    const resolvedChecked: CheckedState | undefined = indeterminate ? 'indeterminate' : checked;
 
     const describedBy =
-      [
-        ariaDescribedBy,
-        description ? descriptionId : undefined,
-        error ? errorId : undefined,
-      ]
+      [ariaDescribedBy, description ? descriptionId : undefined, error ? errorId : undefined]
         .filter(Boolean)
         .join(' ') || undefined;
 
@@ -111,10 +105,7 @@ export const Checkbox = React.forwardRef<
                 </label>
               )}
               {description && (
-                <p
-                  id={descriptionId}
-                  className="text-xs text-content-secondary mt-1"
-                >
+                <p id={descriptionId} className="text-xs text-content-secondary mt-1">
                   {description}
                 </p>
               )}
@@ -122,11 +113,7 @@ export const Checkbox = React.forwardRef<
           )}
         </div>
         {error && (
-          <p
-            id={errorId}
-            role="alert"
-            className="text-xs font-medium text-error-fg"
-          >
+          <p id={errorId} role="alert" className="text-xs font-medium text-error-fg">
             {error}
           </p>
         )}

@@ -20,7 +20,8 @@ export const HELP_CATEGORIES: HelpCategory[] = [
   {
     id: 'getting-started',
     title: 'Getting Started',
-    description: 'Document checklists, eligibility rules, and how to submit your first application.',
+    description:
+      'Document checklists, eligibility rules, and how to submit your first application.',
     articleCount: 4,
   },
   {
@@ -79,8 +80,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     slug: 'recover-account-access',
     title: 'Recovering account access via email or mobile number',
     category: 'Account & Security',
-    summary:
-      'Steps to verify your identity and regain access safely if you forget your password.',
+    summary: 'Steps to verify your identity and regain access safely if you forget your password.',
     content: [
       'Go to the Sign In page and select "Recover access". You can verify your identity using either your registered email address or mobile number.',
       'After completing verification, set a new password of at least 8 characters including a number and a special character.',

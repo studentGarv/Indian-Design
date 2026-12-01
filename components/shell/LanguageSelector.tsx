@@ -4,11 +4,7 @@ import React, { useState, useRef, useEffect, useId, useCallback } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { Languages, ChevronDown, Check, Search as SearchIcon, AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
-import {
-  supportedLocales,
-  localeMetadata,
-  isSupportedLocale,
-} from '@/lib/i18n/config';
+import { supportedLocales, localeMetadata, isSupportedLocale } from '@/lib/i18n/config';
 import type { LanguageOption } from './types';
 
 export interface LanguageSelectorProps {
@@ -84,8 +80,7 @@ export function LanguageSelector({
   const searchId = useId();
 
   const useSearchableDropdown = locales.length > 5;
-  const activeOption =
-    locales.find((l) => l.code === currentLocale) ??
+  const activeOption = locales.find((l) => l.code === currentLocale) ??
     locales[0] ?? { code: currentLocale, name: currentLocale, nativeName: currentLocale };
 
   const fallbackOption = locales.find((l) => l.code === fallbackLocale);
@@ -190,7 +185,10 @@ export function LanguageSelector({
               'hover:bg-bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2'
             )}
           >
-            <Languages className="h-icon-sm w-icon-sm shrink-0 text-content-secondary" aria-hidden={true} />
+            <Languages
+              className="h-icon-sm w-icon-sm shrink-0 text-content-secondary"
+              aria-hidden={true}
+            />
             <span lang={activeOption.code}>{activeOption.nativeName}</span>
             <ChevronDown
               className={cn(
@@ -253,7 +251,10 @@ export function LanguageSelector({
                           )}
                         </span>
                         {isSelected && (
-                          <Check className="h-icon-sm w-icon-sm shrink-0 text-action-primary" aria-hidden={true} />
+                          <Check
+                            className="h-icon-sm w-icon-sm shrink-0 text-action-primary"
+                            aria-hidden={true}
+                          />
                         )}
                       </button>
                     </li>

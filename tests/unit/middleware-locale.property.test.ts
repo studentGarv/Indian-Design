@@ -80,9 +80,7 @@ describe('Property-Based Tests: Middleware Locale Invariants', () => {
           .tuple(anyLocaleArb, anyLocaleArb, anyLocaleArb)
           .map(([l1, l2, l3]) => `${l1};q=0.9,${l2};q=0.7,${l3};q=0.5`),
         // Multiple locales with regions and quality
-        fc
-          .tuple(anyLocaleArb, anyLocaleArb)
-          .map(([l1, l2]) => `${l1}-IN,${l2};q=0.8`),
+        fc.tuple(anyLocaleArb, anyLocaleArb).map(([l1, l2]) => `${l1}-IN,${l2};q=0.8`),
         // Empty/null represented as empty string
         fc.constant('')
       );

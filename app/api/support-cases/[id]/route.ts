@@ -12,10 +12,7 @@ const patchCaseSchema = z
     message: 'Either status or message must be provided',
   });
 
-export async function PATCH(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+export async function PATCH(request: Request, { params }: { params: { id: string } }) {
   const session = await getVerifiedSession();
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });

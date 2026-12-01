@@ -110,9 +110,7 @@ export function TrustIndicator({
       >
         <CheckCircle2 className="h-icon-sm w-icon-sm shrink-0 text-success-fg" aria-hidden="true" />
         <span className="font-medium">{valid.operatorName}</span>
-        {valid.affiliation && (
-          <span className="text-content-secondary">({valid.affiliation})</span>
-        )}
+        {valid.affiliation && <span className="text-content-secondary">({valid.affiliation})</span>}
         <a
           href={valid.verification.url}
           target="_blank"
@@ -123,9 +121,7 @@ export function TrustIndicator({
           <ExternalLink className="h-icon-sm w-icon-sm" aria-hidden="true" />
           <span className="sr-only"> (opens in new tab)</span>
         </a>
-        <span className="text-xs text-content-secondary">
-          Last reviewed: {formattedDate}
-        </span>
+        <span className="text-xs text-content-secondary">Last reviewed: {formattedDate}</span>
       </div>
     );
   }
@@ -154,14 +150,10 @@ export function TrustIndicator({
                 className="h-icon-md w-icon-md shrink-0 text-success-fg"
                 aria-hidden="true"
               />
-              <p className="text-md font-semibold text-content-primary">
-                {valid.operatorName}
-              </p>
+              <p className="text-md font-semibold text-content-primary">{valid.operatorName}</p>
             </div>
             {valid.affiliation && (
-              <p className="mt-0.5 text-sm text-content-secondary">
-                {valid.affiliation}
-              </p>
+              <p className="mt-0.5 text-sm text-content-secondary">{valid.affiliation}</p>
             )}
           </div>
         </div>
@@ -215,11 +207,7 @@ export function TrustIndicator({
                 <Mail className="h-icon-sm w-icon-sm text-content-secondary" aria-hidden="true" />
               )}
               <a
-                href={
-                  channel.type === 'phone'
-                    ? `tel:${channel.value}`
-                    : `mailto:${channel.value}`
-                }
+                href={channel.type === 'phone' ? `tel:${channel.value}` : `mailto:${channel.value}`}
                 className="text-link underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
               >
                 {channel.value}

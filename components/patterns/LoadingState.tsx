@@ -71,12 +71,7 @@ export function LoadingState({
   }
 
   return (
-    <div
-      role="status"
-      aria-busy="true"
-      aria-label={label}
-      className={cn('w-full', className)}
-    >
+    <div role="status" aria-busy="true" aria-label={label} className={cn('w-full', className)}>
       <LiveRegion politeness="polite">{label}</LiveRegion>
 
       {variant === 'spinner' ? (

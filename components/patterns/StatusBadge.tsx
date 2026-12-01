@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  CheckCircle2,
-  AlertTriangle,
-  XCircle,
-  Info,
-  Clock,
-  type LucideIcon,
-} from 'lucide-react';
+import { CheckCircle2, AlertTriangle, XCircle, Info, Clock, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 
 export type StatusBadgeVariant = 'success' | 'warning' | 'error' | 'info' | 'pending';
@@ -50,11 +43,7 @@ const VARIANT_CONFIG: Record<
  * StatusBadge always pairs color with an icon AND a text label.
  * Never relies on color alone to convey status.
  */
-export function StatusBadge({
-  variant,
-  label,
-  className,
-}: StatusBadgeProps): React.ReactElement {
+export function StatusBadge({ variant, label, className }: StatusBadgeProps): React.ReactElement {
   const { containerClass, Icon } = VARIANT_CONFIG[variant];
 
   return (

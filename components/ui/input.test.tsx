@@ -33,22 +33,13 @@ describe('Input', () => {
     expect(screen.getByLabelText('Phone')).toHaveAttribute('inputmode', 'tel');
 
     rerender(<Input aria-label="Amount" type="number" />);
-    expect(screen.getByLabelText('Amount')).toHaveAttribute(
-      'inputmode',
-      'numeric'
-    );
+    expect(screen.getByLabelText('Amount')).toHaveAttribute('inputmode', 'numeric');
 
     rerender(<Input aria-label="Email" type="email" />);
-    expect(screen.getByLabelText('Email')).toHaveAttribute(
-      'inputmode',
-      'email'
-    );
+    expect(screen.getByLabelText('Email')).toHaveAttribute('inputmode', 'email');
 
     rerender(<Input aria-label="Search" type="search" />);
-    expect(screen.getByLabelText('Search')).toHaveAttribute(
-      'inputmode',
-      'search'
-    );
+    expect(screen.getByLabelText('Search')).toHaveAttribute('inputmode', 'search');
   });
 
   it('toggles password visibility with accessible button', async () => {
@@ -62,9 +53,10 @@ describe('Input', () => {
 
     await user.click(toggle);
     expect(input).toHaveAttribute('type', 'text');
-    expect(
-      screen.getByRole('button', { name: 'Hide password' })
-    ).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Hide password' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
   });
 
   it('renders prefix and suffix slots and allows paste + autoComplete', async () => {
@@ -89,9 +81,7 @@ describe('Input', () => {
   });
 
   it('contains zero raw hex values in rendered innerHTML', () => {
-    const { container } = render(
-      <Input aria-label="Name" type="text" aria-invalid="true" />
-    );
+    const { container } = render(<Input aria-label="Name" type="text" aria-invalid="true" />);
     expect(container.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
   });
 });

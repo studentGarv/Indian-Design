@@ -19,7 +19,8 @@ export async function generateMetadata({
   const q = searchParams.q?.trim();
   return {
     title: q ? `Search: ${q}` : 'Search Services & Help',
-    description: 'Search public services, help articles, and trust policies in 10 Indian languages.',
+    description:
+      'Search public services, help articles, and trust policies in 10 Indian languages.',
   };
 }
 

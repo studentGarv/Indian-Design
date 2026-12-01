@@ -3,12 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
-import {
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-} from './accordion';
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './accordion';
 
 describe('Accordion', () => {
   it('renders triggers inside heading elements (default h3) and has no axe violations', async () => {
@@ -16,15 +11,11 @@ describe('Accordion', () => {
       <Accordion type="single" collapsible>
         <AccordionItem value="item-1">
           <AccordionTrigger>What documents are required?</AccordionTrigger>
-          <AccordionContent>
-            You need Aadhaar card and address proof.
-          </AccordionContent>
+          <AccordionContent>You need Aadhaar card and address proof.</AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-2">
           <AccordionTrigger>How long does verification take?</AccordionTrigger>
-          <AccordionContent>
-            Verification completes within 3 working days.
-          </AccordionContent>
+          <AccordionContent>Verification completes within 3 working days.</AccordionContent>
         </AccordionItem>
       </Accordion>
     );

@@ -39,8 +39,7 @@ export const CONTENT_PAGES: ContentPageData[] = [
   {
     slug: 'fee-schedule',
     title: 'Service Fee Schedule and Eligibility Guide',
-    description:
-      'Complete breakdown of public service fees, exemptions, and processing timelines.',
+    description: 'Complete breakdown of public service fees, exemptions, and processing timelines.',
     availableLocales: ['en', 'hi'],
     lastUpdated: '2026-11-08',
     sections: [

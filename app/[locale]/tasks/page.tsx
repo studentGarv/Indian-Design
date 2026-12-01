@@ -17,9 +17,7 @@ export async function generateMetadata({
   searchParams: TasksSearchParams;
 }): Promise<Metadata> {
   const categoryPart =
-    searchParams.category && searchParams.category !== 'all'
-      ? ` — ${searchParams.category}`
-      : '';
+    searchParams.category && searchParams.category !== 'all' ? ` — ${searchParams.category}` : '';
   return {
     title: `Public Services${categoryPart}`,
     description:
@@ -159,7 +157,10 @@ export default function TasksListingPage({
 
           {/* Pagination */}
           {totalPages > 1 ? (
-            <nav aria-label="Pagination" className="mt-8 flex items-center justify-between border-t border-border-default pt-4">
+            <nav
+              aria-label="Pagination"
+              className="mt-8 flex items-center justify-between border-t border-border-default pt-4"
+            >
               <div className="flex flex-wrap gap-2">
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => {
                   const isCurrent = pageNum === safePage;

@@ -23,9 +23,7 @@ describe('RadioGroup', () => {
     );
 
     expect(container.querySelector('fieldset')).toBeInTheDocument();
-    expect(container.querySelector('legend')).toHaveTextContent(
-      'Preferred verification method'
-    );
+    expect(container.querySelector('legend')).toHaveTextContent('Preferred verification method');
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -33,22 +31,14 @@ describe('RadioGroup', () => {
 
   it('renders group-level error state and has no axe violations', async () => {
     const { container } = render(
-      <RadioGroup
-        legend="Select delivery speed"
-        error="Please choose a delivery option."
-      >
+      <RadioGroup legend="Select delivery speed" error="Please choose a delivery option.">
         <RadioGroupItem value="standard" label="Standard Post" />
         <RadioGroupItem value="express" label="Speed Post" />
       </RadioGroup>
     );
 
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'Please choose a delivery option.'
-    );
-    expect(screen.getByRole('radiogroup')).toHaveAttribute(
-      'aria-invalid',
-      'true'
-    );
+    expect(screen.getByRole('alert')).toHaveTextContent('Please choose a delivery option.');
+    expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-invalid', 'true');
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -58,11 +48,7 @@ describe('RadioGroup', () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
     render(
-      <RadioGroup
-        legend="Select payment mode"
-        defaultValue="upi"
-        onValueChange={onValueChange}
-      >
+      <RadioGroup legend="Select payment mode" defaultValue="upi" onValueChange={onValueChange}>
         <RadioGroupItem value="upi" label="UPI" />
         <RadioGroupItem value="netbanking" label="NetBanking" />
         <RadioGroupItem value="card" label="Debit Card" />

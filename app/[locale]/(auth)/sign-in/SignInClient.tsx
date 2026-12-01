@@ -5,13 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
 
-export function SignInClient({
-  locale,
-  returnUrl,
-}: {
-  locale: string;
-  returnUrl: string;
-}) {
+export function SignInClient({ locale, returnUrl }: { locale: string; returnUrl: string }) {
   const router = useRouter();
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -47,7 +41,10 @@ export function SignInClient({
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label htmlFor="signin-identifier" className="block text-sm font-medium text-content-primary">
+        <label
+          htmlFor="signin-identifier"
+          className="block text-sm font-medium text-content-primary"
+        >
           Email address or mobile number
         </label>
         <input

@@ -33,7 +33,10 @@ export function PreferencesClient({ activeLocale }: { activeLocale: string }) {
 
   return (
     <form onSubmit={handleSave} className="space-y-6">
-      <section aria-labelledby="pref-lang-heading" className="rounded-lg border border-border-default bg-bg-surface p-6">
+      <section
+        aria-labelledby="pref-lang-heading"
+        className="rounded-lg border border-border-default bg-bg-surface p-6"
+      >
         <h2 id="pref-lang-heading" className="text-lg font-semibold text-content-primary">
           Preferred language
         </h2>
@@ -54,7 +57,10 @@ export function PreferencesClient({ activeLocale }: { activeLocale: string }) {
         </select>
       </section>
 
-      <section aria-labelledby="pref-notif-heading" className="rounded-lg border border-border-default bg-bg-surface p-6">
+      <section
+        aria-labelledby="pref-notif-heading"
+        className="rounded-lg border border-border-default bg-bg-surface p-6"
+      >
         <h2 id="pref-notif-heading" className="text-lg font-semibold text-content-primary">
           Notification preferences
         </h2>
@@ -100,7 +106,10 @@ export function PreferencesClient({ activeLocale }: { activeLocale: string }) {
         </div>
       </section>
 
-      <section aria-labelledby="pref-a11y-heading" className="rounded-lg border border-border-default bg-bg-surface p-6">
+      <section
+        aria-labelledby="pref-a11y-heading"
+        className="rounded-lg border border-border-default bg-bg-surface p-6"
+      >
         <h2 id="pref-a11y-heading" className="text-lg font-semibold text-content-primary">
           Accessibility preferences
         </h2>

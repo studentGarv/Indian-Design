@@ -35,7 +35,8 @@ export default function SignInPage({
       <section className="rounded-lg border border-border-default bg-bg-surface p-6 shadow-sm">
         <h1 className="text-2xl font-bold text-content-primary">Sign in to your account</h1>
         <p className="mt-2 rounded-md bg-bg-surface-subtle p-3 text-sm text-content-secondary">
-          <strong>Why sign in is required:</strong> Accessing personal application records, security settings, and support cases requires verifying your identity.
+          <strong>Why sign in is required:</strong> Accessing personal application records, security
+          settings, and support cases requires verifying your identity.
         </p>
 
         <div className="mt-6">

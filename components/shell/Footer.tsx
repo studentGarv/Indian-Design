@@ -39,9 +39,7 @@ function getDefaultFooterLinks(locale: string): FooterLinkGroup[] {
     },
     {
       group: 'Accessibility',
-      items: [
-        { label: 'Accessibility statement', href: `/${locale}/content/accessibility` },
-      ],
+      items: [{ label: 'Accessibility statement', href: `/${locale}/content/accessibility` }],
     },
   ];
 }
@@ -73,9 +71,7 @@ export function Footer({
             <Grid cols={1} colsMd={3} gap="6">
               {groups.map((group) => (
                 <Stack key={group.group} gap="3">
-                  <h2 className="text-sm font-semibold text-content-primary">
-                    {group.group}
-                  </h2>
+                  <h2 className="text-sm font-semibold text-content-primary">{group.group}</h2>
                   <ul className="flex flex-col gap-1 list-none m-0 p-0">
                     {group.items.map((item) => (
                       <li key={item.href}>

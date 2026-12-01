@@ -53,8 +53,7 @@ export function FormStepper({
   const isFirstStep = currentStep <= 0;
   const isLastStep = currentStep >= totalSteps - 1;
   const activeStep = steps[currentStep];
-  const progressPercent =
-    totalSteps > 0 ? Math.round(((currentStep + 1) / totalSteps) * 100) : 0;
+  const progressPercent = totalSteps > 0 ? Math.round(((currentStep + 1) / totalSteps) * 100) : 0;
 
   const announcement = activeStep
     ? `Step ${currentStep + 1} of ${totalSteps}: ${activeStep.label}`
@@ -173,7 +172,8 @@ export function FormStepper({
               Leave this form?
             </DialogPrimitive.Title>
             <DialogPrimitive.Description className="mt-2 text-sm text-content-secondary">
-              You have unsaved information. Are you sure you want to cancel and discard your current progress?
+              You have unsaved information. Are you sure you want to cancel and discard your current
+              progress?
             </DialogPrimitive.Description>
             <div className="mt-5 flex justify-end gap-3">
               <DialogPrimitive.Close asChild>

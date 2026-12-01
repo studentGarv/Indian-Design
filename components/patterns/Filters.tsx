@@ -150,9 +150,7 @@ export function Filters({
         const selected = state[group.id] ?? [];
         return (
           <fieldset key={group.id} className="space-y-2 border-t border-border-default pt-4">
-            <legend className="text-sm font-semibold text-content-primary">
-              {group.label}
-            </legend>
+            <legend className="text-sm font-semibold text-content-primary">{group.label}</legend>
             <div className="space-y-1.5">
               {group.options.map((opt) => {
                 const checked = selected.includes(opt.value);

@@ -54,13 +54,19 @@ export function SupportClient({ initialCases }: { initialCases: SupportCase[] })
 
   return (
     <div className="space-y-8">
-      <section aria-labelledby="new-case-heading" className="rounded-lg border border-border-default bg-bg-surface p-6">
+      <section
+        aria-labelledby="new-case-heading"
+        className="rounded-lg border border-border-default bg-bg-surface p-6"
+      >
         <h2 id="new-case-heading" className="text-lg font-semibold text-content-primary">
           Open a new support case
         </h2>
         <form onSubmit={handleCreate} className="mt-4 space-y-4">
           <div>
-            <label htmlFor="case-subject" className="block text-sm font-medium text-content-primary">
+            <label
+              htmlFor="case-subject"
+              className="block text-sm font-medium text-content-primary"
+            >
               Subject
             </label>
             <input
@@ -75,7 +81,10 @@ export function SupportClient({ initialCases }: { initialCases: SupportCase[] })
           </div>
 
           <div>
-            <label htmlFor="case-channel" className="block text-sm font-medium text-content-primary">
+            <label
+              htmlFor="case-channel"
+              className="block text-sm font-medium text-content-primary"
+            >
               Preferred channel
             </label>
             <select
@@ -91,7 +100,10 @@ export function SupportClient({ initialCases }: { initialCases: SupportCase[] })
           </div>
 
           <div>
-            <label htmlFor="case-description" className="block text-sm font-medium text-content-primary">
+            <label
+              htmlFor="case-description"
+              className="block text-sm font-medium text-content-primary"
+            >
               Describe your issue
             </label>
             <textarea
@@ -113,7 +125,8 @@ export function SupportClient({ initialCases }: { initialCases: SupportCase[] })
               className="mt-0.5 h-5 w-5 rounded border-border-default"
             />
             <span>
-              Share current page path and browser info to help support diagnose faster (optional, shown before sending)
+              Share current page path and browser info to help support diagnose faster (optional,
+              shown before sending)
             </span>
           </label>
 
@@ -157,7 +170,10 @@ export function SupportClient({ initialCases }: { initialCases: SupportCase[] })
                 Case history &amp; next steps
               </p>
               {item.messages.map((msg) => (
-                <div key={msg.id} className="rounded bg-bg-surface-subtle p-2.5 text-xs text-content-primary">
+                <div
+                  key={msg.id}
+                  className="rounded bg-bg-surface-subtle p-2.5 text-xs text-content-primary"
+                >
                   <span className="font-semibold uppercase">{msg.sender}: </span>
                   <span>{msg.content}</span>
                 </div>

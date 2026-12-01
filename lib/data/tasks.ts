@@ -51,7 +51,8 @@ export const SERVICE_TASKS: ServiceTask[] = [
       },
       {
         question: 'How long does approval take?',
-        answer: 'Most registrations are verified within 24 hours; manual reviews take 3–5 working days.',
+        answer:
+          'Most registrations are verified within 24 hours; manual reviews take 3–5 working days.',
       },
     ],
     relatedSlugs: ['verify-certificate', 'renew-permit'],
@@ -69,12 +70,8 @@ export const SERVICE_TASKS: ServiceTask[] = [
     eligibility: [
       'Any citizen, employer, or institution holding a 12-character certificate reference ID',
     ],
-    terms: [
-      'Verification queries are logged without storing personal search terms.',
-    ],
-    limitations: [
-      'Certificates issued prior to 2020 may require archival lookup via Help Desk.',
-    ],
+    terms: ['Verification queries are logged without storing personal search terms.'],
+    limitations: ['Certificates issued prior to 2020 may require archival lookup via Help Desk.'],
     requiredDocuments: ['Certificate Reference ID or QR code'],
     faqs: [
       {
@@ -102,9 +99,7 @@ export const SERVICE_TASKS: ServiceTask[] = [
       'Fee is displayed in full before final payment confirmation.',
       'Receipt is available immediately in Account Activity.',
     ],
-    limitations: [
-      'Permits expired for more than 90 days require a fresh registration.',
-    ],
+    limitations: ['Permits expired for more than 90 days require a fresh registration.'],
     requiredDocuments: ['Previous permit number', 'Updated address proof (if changed)'],
     faqs: [
       {
@@ -117,13 +112,13 @@ export const SERVICE_TASKS: ServiceTask[] = [
   {
     slug: 'download-duplicate-certificate',
     title: 'Download Duplicate Certificate',
-    shortDescription:
-      'Retrieve a digitally signed copy of your previously issued certificate.',
+    shortDescription: 'Retrieve a digitally signed copy of your previously issued certificate.',
     category: 'Certificates',
     frequencyRank: 4,
     estimatedTime: '3 minutes',
     feeInr: 50,
-    feeNotes: 'Nominal ₹50 digital archival fee; free for verified below-poverty-line (BPL) cardholders.',
+    feeNotes:
+      'Nominal ₹50 digital archival fee; free for verified below-poverty-line (BPL) cardholders.',
     eligibility: ['Original certificate holder with verified account'],
     terms: ['Digitally signed PDF carries equal legal validity to the original.'],
     limitations: ['Maximum 3 duplicate downloads per 24 hours.'],

@@ -76,7 +76,10 @@ export function Header({
   useEffect(() => {
     if (!accountOpen) return;
     const handleOutside = (event: MouseEvent) => {
-      if (accountContainerRef.current && !accountContainerRef.current.contains(event.target as Node)) {
+      if (
+        accountContainerRef.current &&
+        !accountContainerRef.current.contains(event.target as Node)
+      ) {
         setAccountOpen(false);
       }
     };
@@ -107,7 +110,10 @@ export function Header({
         className
       )}
     >
-      <Container size="xl" className="min-h-control-lg lg:min-h-16 flex items-center justify-between gap-3 py-2">
+      <Container
+        size="xl"
+        className="min-h-control-lg lg:min-h-16 flex items-center justify-between gap-3 py-2"
+      >
         {/* Start slot: Back/Cancel (task-focused) OR Service Identity */}
         <div className="flex items-center gap-4 min-w-0">
           {variant === 'task-focused' ? (
@@ -128,11 +134,7 @@ export function Header({
           )}
 
           {showDesktopNav && (
-            <DesktopNav
-              items={navItems}
-              currentPath={currentPath}
-              className="hidden lg:flex"
-            />
+            <DesktopNav items={navItems} currentPath={currentPath} className="hidden lg:flex" />
           )}
         </div>
 

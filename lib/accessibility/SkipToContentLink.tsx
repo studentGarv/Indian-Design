@@ -6,13 +6,13 @@ export interface SkipToContentLinkProps {
    * Default: "main-content"
    */
   targetId?: string;
-  
+
   /**
    * Custom label for the skip link
    * Default: "Skip to main content"
    */
   label?: string;
-  
+
   /**
    * Additional CSS classes
    */
@@ -21,17 +21,17 @@ export interface SkipToContentLinkProps {
 
 /**
  * SkipToContentLink
- * 
+ *
  * First focusable element on every page that allows keyboard users to skip
  * navigation and jump directly to main content. Visible only on keyboard focus.
- * 
+ *
  * Must be the first element in PageShell.
- * 
+ *
  * @example
  * ```tsx
  * <SkipToContentLink />
  * // Navigates to #main-content
- * 
+ *
  * <SkipToContentLink targetId="search-results" label="Skip to search results" />
  * // Navigates to #search-results
  * ```

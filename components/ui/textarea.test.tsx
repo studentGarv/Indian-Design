@@ -25,13 +25,7 @@ describe('Textarea', () => {
 
   it('updates character count on every keystroke', async () => {
     const user = userEvent.setup();
-    render(
-      <Textarea
-        label="Feedback"
-        showCharCount
-        maxLength={200}
-      />
-    );
+    render(<Textarea label="Feedback" showCharCount maxLength={200} />);
 
     expect(screen.getByText('0 / 200')).toBeInTheDocument();
     const textarea = screen.getByLabelText('Feedback');
@@ -41,16 +35,11 @@ describe('Textarea', () => {
 
   it('renders error state with alert role and has no axe violations', async () => {
     const { container } = render(
-      <Textarea
-        label="Remarks"
-        error="Remarks must be at least 10 characters."
-      />
+      <Textarea label="Remarks" error="Remarks must be at least 10 characters." />
     );
     const textarea = screen.getByLabelText('Remarks');
     expect(textarea).toHaveAttribute('aria-invalid', 'true');
-    expect(screen.getByRole('alert')).toHaveTextContent(
-      'Remarks must be at least 10 characters.'
-    );
+    expect(screen.getByRole('alert')).toHaveTextContent('Remarks must be at least 10 characters.');
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -58,13 +47,7 @@ describe('Textarea', () => {
 
   it('supports autoResize prop without errors', async () => {
     const user = userEvent.setup();
-    render(
-      <Textarea
-        aria-label="Auto resizing notes"
-        autoResize
-        maxRows={6}
-      />
-    );
+    render(<Textarea aria-label="Auto resizing notes" autoResize maxRows={6} />);
     const textarea = screen.getByLabelText('Auto resizing notes');
     await user.type(textarea, 'Line 1\nLine 2\nLine 3');
     expect(textarea).toHaveValue('Line 1\nLine 2\nLine 3');

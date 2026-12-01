@@ -84,14 +84,10 @@ export function PricingBlock({
         className
       )}
     >
-      {valid.label && (
-        <p className="text-sm font-medium text-content-secondary">{valid.label}</p>
-      )}
+      {valid.label && <p className="text-sm font-medium text-content-secondary">{valid.label}</p>}
 
       <div className="mt-1 flex flex-wrap items-baseline gap-2">
-        <span className="text-2xl font-bold text-content-primary">
-          {formattedTotal}
-        </span>
+        <span className="text-2xl font-bold text-content-primary">{formattedTotal}</span>
         <span className="text-xs font-medium uppercase text-content-secondary">
           {valid.currency.toUpperCase()}
         </span>

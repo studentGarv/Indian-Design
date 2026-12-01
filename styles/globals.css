@@ -1,4 +1,7 @@
 @import './tokens.css';
+@import './scaffold.css';
+@import './component-catalogue.css';
+@import './pattern-gallery.css';
 
 @tailwind base;
 @tailwind components;

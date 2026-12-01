@@ -13,14 +13,14 @@ test.describe('Critical User Flows E2E', () => {
     await page.goto('/en/tasks');
     await expect(page.locator('main#main-content')).toBeVisible();
 
-    const langSelector = page.getByRole('combobox', { name: /language/i }).or(
-      page.getByRole('button', { name: /language|english/i })
-    );
+    const langSelector = page
+      .getByRole('combobox', { name: /language/i })
+      .or(page.getByRole('button', { name: /language|english/i }));
     if ((await langSelector.count()) > 0) {
       await langSelector.first().click();
-      const hindiOption = page.getByRole('option', { name: /हिन्दी|hindi/i }).or(
-        page.getByRole('menuitem', { name: /हिन्दी|hindi/i })
-      );
+      const hindiOption = page
+        .getByRole('option', { name: /हिन्दी|hindi/i })
+        .or(page.getByRole('menuitem', { name: /हिन्दी|hindi/i }));
       if ((await hindiOption.count()) > 0) {
         await hindiOption.first().click();
         await expect(page).toHaveURL(/\/hi\/tasks/);

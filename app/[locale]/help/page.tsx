@@ -135,10 +135,7 @@ export default async function HelpPage({
         </h2>
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           {HELP_CATEGORIES.map((cat) => (
-            <div
-              key={cat.id}
-              className="rounded-lg border border-border-default bg-bg-surface p-5"
-            >
+            <div key={cat.id} className="rounded-lg border border-border-default bg-bg-surface p-5">
               <h3 className="text-lg font-semibold text-content-primary">{cat.title}</h3>
               <p className="mt-1 text-sm text-content-secondary">{cat.description}</p>
               <p className="mt-2 text-xs text-content-secondary">{cat.articleCount} guides</p>

@@ -100,9 +100,7 @@ export async function GET(request: Request) {
     locale: searchParams.get('locale') ?? 'en',
     scope: searchParams.get('scope') ?? 'public',
     filters: {
-      ...(typeParam
-        ? { type: typeParam.split(',').filter(Boolean) as SearchResultType[] }
-        : {}),
+      ...(typeParam ? { type: typeParam.split(',').filter(Boolean) as SearchResultType[] } : {}),
       ...(langParam ? { language: langParam.split(',').filter(Boolean) } : {}),
     },
     pagination: {

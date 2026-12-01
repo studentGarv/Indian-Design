@@ -112,10 +112,7 @@ export function Sheet({
   }
 
   return (
-    <div
-      ref={backdropRef}
-      className="fixed inset-0 z-overlay bg-neutral-950/50"
-    >
+    <div ref={backdropRef} className="fixed inset-0 z-overlay bg-neutral-950/50">
       <div
         ref={contentRef}
         role="dialog"
@@ -131,17 +128,11 @@ export function Sheet({
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <h2
-              id={titleId}
-              className="text-lg font-semibold text-content-primary"
-            >
+            <h2 id={titleId} className="text-lg font-semibold text-content-primary">
               {title}
             </h2>
             {description && (
-              <p
-                id={descriptionId}
-                className="text-sm text-content-secondary"
-              >
+              <p id={descriptionId} className="text-sm text-content-secondary">
                 {description}
               </p>
             )}

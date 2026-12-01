@@ -7,12 +7,9 @@ import { cn } from '@/lib/utils/cn';
 
 export type AccordionHeadingLevel = 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 
-const AccordionHeadingContext =
-  React.createContext<AccordionHeadingLevel>('h3');
+const AccordionHeadingContext = React.createContext<AccordionHeadingLevel>('h3');
 
-export type AccordionProps = (
-  | React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Root>
-) & {
+export type AccordionProps = React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Root> & {
   /**
    * Heading level for all AccordionTrigger elements inside this Accordion.
    * Defaults to 'h3' to maintain document heading hierarchy.
@@ -27,9 +24,7 @@ export const Accordion = React.forwardRef<
   const isSingle = props.type === 'single';
   const isControlled = props.value !== undefined;
   const [internalSingleValue, setInternalSingleValue] = React.useState<string>(
-    isSingle && typeof props.defaultValue === 'string'
-      ? props.defaultValue
-      : ''
+    isSingle && typeof props.defaultValue === 'string' ? props.defaultValue : ''
   );
 
   const handleKeyDown: React.KeyboardEventHandler<HTMLDivElement> = (event) => {
@@ -38,9 +33,7 @@ export const Accordion = React.forwardRef<
 
     if (event.key === 'Escape' && isSingle) {
       if (isControlled) {
-        (props as { onValueChange?: (val: string) => void }).onValueChange?.(
-          ''
-        );
+        (props as { onValueChange?: (val: string) => void }).onValueChange?.('');
       } else {
         setInternalSingleValue('');
       }
@@ -48,9 +41,7 @@ export const Accordion = React.forwardRef<
   };
 
   if (isSingle) {
-    const singleProps = props as React.ComponentPropsWithoutRef<
-      typeof AccordionPrimitive.Root
-    > & {
+    const singleProps = props as React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Root> & {
       type: 'single';
       value?: string;
       defaultValue?: string;

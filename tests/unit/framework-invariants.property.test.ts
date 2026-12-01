@@ -18,10 +18,7 @@ import layoutTokens from '@/tokens/layout.json';
 /**
  * Flatten a nested JSON object into dot-separated key -> value pairs.
  */
-function flattenMessages(
-  obj: Record<string, unknown>,
-  prefix = ''
-): Record<string, string> {
+function flattenMessages(obj: Record<string, unknown>, prefix = ''): Record<string, string> {
   const result: Record<string, string> = {};
   for (const [key, value] of Object.entries(obj)) {
     const fullKey = prefix ? `${prefix}.${key}` : key;

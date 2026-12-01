@@ -45,12 +45,9 @@ export const fileFieldSchema = (maxBytes = 5 * 1024 * 1024, allowedTypes?: strin
     .refine((file) => !file || file.size <= maxBytes, {
       message: `File size must be ${Math.round(maxBytes / (1024 * 1024))} MB or smaller`,
     })
-    .refine(
-      (file) => !file || !allowedTypes || allowedTypes.includes(file.type),
-      {
-        message: 'This file format is not supported',
-      }
-    );
+    .refine((file) => !file || !allowedTypes || allowedTypes.includes(file.type), {
+      message: 'This file format is not supported',
+    });
 
 export interface FormStepDefinition<T extends z.ZodTypeAny = z.ZodTypeAny> {
   id: string;

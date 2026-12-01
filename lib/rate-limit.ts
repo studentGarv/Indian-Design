@@ -14,11 +14,7 @@ export interface RateLimitResult {
   resetAt: number;
 }
 
-export function checkRateLimit(
-  key: string,
-  limit = 60,
-  windowMs = 60_000
-): RateLimitResult {
+export function checkRateLimit(key: string, limit = 60, windowMs = 60_000): RateLimitResult {
   const now = Date.now();
   const windowStart = now - windowMs;
   const entry = store.get(key) ?? { timestamps: [] };

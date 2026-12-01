@@ -18,14 +18,7 @@ export {
   type AccordionTriggerProps,
   type AccordionHeadingLevel,
 } from './accordion';
-export {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
-  type TabsProps,
-  type TabItem,
-} from './tabs';
+export { Tabs, TabsList, TabsTrigger, TabsContent, type TabsProps, type TabItem } from './tabs';
 export { Dialog, type DialogProps } from './dialog';
 export { Sheet, type SheetProps, type SheetSide } from './sheet';
 export { Table, type TableProps, type TableColumn } from './table';

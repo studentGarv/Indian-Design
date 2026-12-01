@@ -101,10 +101,7 @@ export function FormField<
 
   return (
     <div className={cn('space-y-1.5', className)}>
-      <label
-        htmlFor={fieldId}
-        className="block text-sm font-medium text-content-primary"
-      >
+      <label htmlFor={fieldId} className="block text-sm font-medium text-content-primary">
         {label}
         <span className="font-normal text-content-secondary">
           {required ? ' (required)' : ' (optional)'}
@@ -120,11 +117,7 @@ export function FormField<
       {React.cloneElement(children, childProps)}
 
       {errorMessage && (
-        <p
-          id={errorId}
-          role="alert"
-          className="text-xs font-medium text-error-fg"
-        >
+        <p id={errorId} role="alert" className="text-xs font-medium text-error-fg">
           {errorMessage}
         </p>
       )}

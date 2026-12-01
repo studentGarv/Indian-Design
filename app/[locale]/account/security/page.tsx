@@ -6,7 +6,8 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: 'Account Security',
-    description: 'Manage active sessions, review login history, and configure two-factor authentication.',
+    description:
+      'Manage active sessions, review login history, and configure two-factor authentication.',
   };
 }
 
@@ -16,13 +17,17 @@ export default function AccountSecurityPage() {
       <header>
         <h1 className="text-2xl font-bold text-content-primary">Security &amp; Sessions</h1>
         <p className="mt-1 text-sm text-content-secondary">
-          Review recent sign-ins, revoke unrecognized devices, or enable optional two-factor authentication.
+          Review recent sign-ins, revoke unrecognized devices, or enable optional two-factor
+          authentication.
         </p>
       </header>
 
       <SecurityClient />
 
-      <section aria-labelledby="auth-events-heading" className="rounded-lg border border-border-default bg-bg-surface p-6">
+      <section
+        aria-labelledby="auth-events-heading"
+        className="rounded-lg border border-border-default bg-bg-surface p-6"
+      >
         <h2 id="auth-events-heading" className="text-lg font-semibold text-content-primary">
           Recent authentication events
         </h2>

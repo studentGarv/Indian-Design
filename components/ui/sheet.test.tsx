@@ -73,9 +73,7 @@ describe('Sheet', () => {
     expect(applyBtn).toHaveFocus();
 
     await user.keyboard('{Escape}');
-    expect(
-      screen.queryByRole('dialog', { name: 'Filter results' })
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: 'Filter results' })).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
   });
 });

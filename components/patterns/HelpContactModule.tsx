@@ -86,9 +86,7 @@ export function HelpContactModule({
       )}
     >
       <h2 className="text-lg font-semibold text-content-primary">{title}</h2>
-      {description && (
-        <p className="mt-1 text-sm text-content-secondary">{description}</p>
-      )}
+      {description && <p className="mt-1 text-sm text-content-secondary">{description}</p>}
 
       {contextConsent && (
         <div className="mt-4 rounded-md border border-border-default bg-bg-surface-subtle p-3 text-sm">
@@ -159,9 +157,7 @@ export function HelpContactModule({
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-sm font-semibold text-content-primary">
-                    Live chat support
-                  </p>
+                  <p className="text-sm font-semibold text-content-primary">Live chat support</p>
                   <div className="mt-1 flex flex-wrap gap-3 text-xs text-content-secondary">
                     {chat.hours && (
                       <span className="inline-flex items-center gap-1">
@@ -237,9 +233,7 @@ export function HelpContactModule({
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-sm font-semibold text-content-primary">
-                    Phone support
-                  </p>
+                  <p className="text-sm font-semibold text-content-primary">Phone support</p>
                   <p className="mt-0.5 text-xs text-content-secondary">
                     Hours: {phone.hours}
                     {phone.waitTime ? ` · Estimated wait: ${phone.waitTime}` : ''}
@@ -272,9 +266,7 @@ export function HelpContactModule({
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-sm font-semibold text-content-primary">
-                    Email support
-                  </p>
+                  <p className="text-sm font-semibold text-content-primary">Email support</p>
                   <p className="mt-0.5 text-xs text-content-secondary">
                     Expected response: {email.responseTime}
                   </p>

@@ -1,9 +1,4 @@
-import type {
-  SearchQuery,
-  SearchResponse,
-  SearchResult,
-  SearchResultType,
-} from './types';
+import type { SearchQuery, SearchResponse, SearchResult, SearchResultType } from './types';
 
 interface IndexedDocument {
   id: string;
@@ -137,8 +132,7 @@ const PUBLIC_CORPUS: IndexedDocument[] = [
     id: 'help-account-recovery',
     type: 'help',
     title: 'Recovering account access via email or mobile number',
-    excerpt:
-      'Step-by-step instructions to verify your identity and reset your password safely.',
+    excerpt: 'Step-by-step instructions to verify your identity and reset your password safely.',
     path: '/help/recover-account-access',
     language: 'en',
     keywords: ['recover', 'password', 'pasword', 'sign in', 'otp', 'phone'],
@@ -154,7 +148,16 @@ const PUBLIC_CORPUS: IndexedDocument[] = [
       'Verify official affiliation, review plain-language data usage policies, fee schedules, and complaint recourse.',
     path: '/trust',
     language: 'en',
-    keywords: ['trust', 'privacy', 'security', 'suraksha', 'complaint', 'shikayat', 'fees', 'shulk'],
+    keywords: [
+      'trust',
+      'privacy',
+      'security',
+      'suraksha',
+      'complaint',
+      'shikayat',
+      'fees',
+      'shulk',
+    ],
     category: 'Trust & Governance',
     lastUpdated: '2026-11-20',
     scope: 'public',
@@ -228,7 +231,10 @@ export function detectScript(input: string): string {
 }
 
 export function normalizeQueryTokens(rawQuery: string): string[] {
-  const cleaned = rawQuery.trim().toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, ' ');
+  const cleaned = rawQuery
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, ' ');
   const baseTokens = cleaned.split(/\s+/).filter(Boolean);
   const expanded = new Set<string>(baseTokens);
 
@@ -285,7 +291,9 @@ function scoreDocument(doc: IndexedDocument, tokens: string[], hasGoalIntent: bo
     else if (keywordsLower.some((kw) => kw.includes(token))) score += 5;
     else if (
       token.length >= 4 &&
-      keywordsLower.some((kw) => Math.abs(kw.length - token.length) <= 2 && levenshtein(kw, token) <= 2)
+      keywordsLower.some(
+        (kw) => Math.abs(kw.length - token.length) <= 2 && levenshtein(kw, token) <= 2
+      )
     ) {
       // Fuzzy match tolerance for typos
       score += 3;
@@ -313,12 +321,7 @@ export function executeSearch(params: SearchQuery, isAuthenticated: boolean): Se
   const pageSize = Math.min(50, Math.max(1, params.pagination?.pageSize || 10));
 
   // Public and authenticated personal-record scopes are strictly separate
-  const corpus =
-    scope === 'account'
-      ? isAuthenticated
-        ? ACCOUNT_CORPUS
-        : []
-      : PUBLIC_CORPUS;
+  const corpus = scope === 'account' ? (isAuthenticated ? ACCOUNT_CORPUS : []) : PUBLIC_CORPUS;
 
   const detectedScript = detectScript(params.query);
   const tokens = normalizeQueryTokens(params.query);

@@ -28,9 +28,7 @@ export default async function LocaleNotFound() {
         <h1 id="not-found-heading" className="text-2xl font-bold text-content-primary">
           {t('notFound')}
         </h1>
-        <p className="mt-3 text-base text-content-secondary">
-          {t('notFoundDescription')}
-        </p>
+        <p className="mt-3 text-base text-content-secondary">{t('notFoundDescription')}</p>
 
         <nav aria-label="Suggested pages" className="mt-6">
           <h2 className="text-base font-semibold text-content-primary">
@@ -65,9 +63,7 @@ export default async function LocaleNotFound() {
         </nav>
 
         <div className="mt-8 rounded-md border border-border-default bg-bg-surface-subtle p-4">
-          <h2 className="text-base font-semibold text-content-primary">
-            {t('contactSupport')}
-          </h2>
+          <h2 className="text-base font-semibold text-content-primary">{t('contactSupport')}</h2>
           <p className="mt-1 text-sm text-content-secondary">
             Need help finding a service or form? Visit our Help Center or reach support directly.
           </p>

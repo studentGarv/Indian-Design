@@ -36,9 +36,7 @@ export default function LocaleError({
         <h1 id="error-heading" className="text-2xl font-bold text-content-primary">
           {t('serverError')}
         </h1>
-        <p className="mt-3 text-base text-content-secondary">
-          {t('serverErrorDescription')}
-        </p>
+        <p className="mt-3 text-base text-content-secondary">{t('serverErrorDescription')}</p>
         {error?.digest ? (
           <p className="mt-2 text-sm text-content-secondary">
             Reference ID: <span className="font-mono">{error.digest}</span>

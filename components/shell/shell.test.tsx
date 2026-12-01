@@ -67,9 +67,13 @@ describe('Shell Components', () => {
 
         if (variant === 'task-focused') {
           expect(screen.getByRole('link', { name: /back/i })).toBeInTheDocument();
-          expect(screen.queryByRole('navigation', { name: /main navigation/i })).not.toBeInTheDocument();
+          expect(
+            screen.queryByRole('navigation', { name: /main navigation/i })
+          ).not.toBeInTheDocument();
         } else if (variant === 'minimal-safe') {
-          expect(screen.queryByRole('navigation', { name: /main navigation/i })).not.toBeInTheDocument();
+          expect(
+            screen.queryByRole('navigation', { name: /main navigation/i })
+          ).not.toBeInTheDocument();
         } else if (variant === 'authenticated') {
           expect(screen.getByRole('button', { name: /asha devi/i })).toBeInTheDocument();
         }
@@ -82,9 +86,7 @@ describe('Shell Components', () => {
 
   describe('DesktopNav', () => {
     it('renders 3–5 links, applies aria-current="page" to active item only, and passes axe', async () => {
-      const { container } = render(
-        <DesktopNav items={sampleNavItems} currentPath="/en/search" />
-      );
+      const { container } = render(<DesktopNav items={sampleNavItems} currentPath="/en/search" />);
 
       const nav = screen.getByRole('navigation', { name: /main navigation/i });
       const activeLinks = nav.querySelectorAll('[aria-current="page"]');
@@ -118,12 +120,16 @@ describe('Shell Components', () => {
 
   describe('MobileNav', () => {
     it('renders icon + text labels, safe-area padding, 44px targets, and passes axe', async () => {
-      const { container } = render(
-        <MobileNav items={sampleNavItems} currentPath="/en/tasks" />
-      );
+      const { container } = render(<MobileNav items={sampleNavItems} currentPath="/en/tasks" />);
 
       const nav = screen.getByRole('navigation', { name: /mobile navigation/i });
-      expect(nav).toHaveClass('fixed', 'bottom-0', 'inset-x-0', 'z-sticky', 'pb-[env(safe-area-inset-bottom)]');
+      expect(nav).toHaveClass(
+        'fixed',
+        'bottom-0',
+        'inset-x-0',
+        'z-sticky',
+        'pb-[env(safe-area-inset-bottom)]'
+      );
 
       const links = within(nav).getAllByRole('link');
       expect(links).toHaveLength(4);
@@ -177,17 +183,19 @@ describe('Shell Components', () => {
           ]}
         />
       );
-      expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true');
-      expect(screen.getByRole('button', { name: 'हिन्दी' })).toHaveAttribute('aria-pressed', 'false');
+      expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute(
+        'aria-pressed',
+        'true'
+      );
+      expect(screen.getByRole('button', { name: 'हिन्दी' })).toHaveAttribute(
+        'aria-pressed',
+        'false'
+      );
     });
 
     it('displays explicit ContentAvailability disclosure when translation is unavailable', () => {
       render(
-        <LanguageSelector
-          currentLocale="ta"
-          isTranslationAvailable={false}
-          fallbackLocale="en"
-        />
+        <LanguageSelector currentLocale="ta" isTranslationAvailable={false} fallbackLocale="en" />
       );
       expect(screen.getByRole('status')).toHaveTextContent(
         /not yet available in தமிழ்.*showing English/i
@@ -200,8 +208,12 @@ describe('Shell Components', () => {
       const { container } = render(<Footer currentLocale="en" />);
       const footer = screen.getByRole('contentinfo');
       expect(footer.tagName).toBe('FOOTER');
-      expect(within(footer).getByRole('navigation', { name: /footer navigation/i })).toBeInTheDocument();
-      expect(within(footer).getByRole('link', { name: /accessibility statement/i })).toBeInTheDocument();
+      expect(
+        within(footer).getByRole('navigation', { name: /footer navigation/i })
+      ).toBeInTheDocument();
+      expect(
+        within(footer).getByRole('link', { name: /accessibility statement/i })
+      ).toBeInTheDocument();
 
       const results = await axe(container);
       expect(results).toHaveNoViolations();
@@ -211,11 +223,7 @@ describe('Shell Components', () => {
   describe('PageShell', () => {
     it('renders SkipToContentLink, Header, <main id="main-content">, Footer, and conditional MobileNav with zero axe violations', async () => {
       const { container } = render(
-        <PageShell
-          currentPath="/en/tasks"
-          currentLocale="en"
-          navItems={sampleNavItems}
-        >
+        <PageShell currentPath="/en/tasks" currentLocale="en" navItems={sampleNavItems}>
           <h1>Tasks</h1>
         </PageShell>
       );
@@ -250,7 +258,9 @@ describe('Shell Components', () => {
       );
 
       expect(screen.getByRole('banner')).toHaveAttribute('data-header-variant', 'task-focused');
-      expect(screen.queryByRole('navigation', { name: /mobile navigation/i })).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('navigation', { name: /mobile navigation/i })
+      ).not.toBeInTheDocument();
       expect(getActiveStickyRegions()).toHaveLength(1);
     });
   });

@@ -82,7 +82,8 @@ export function TaskActionClient({ taskTitle, feeInr }: TaskActionClientProps) {
           className="mt-1 h-5 w-5 rounded border-border-default"
         />
         <label htmlFor="task-acknowledge" className="text-sm text-content-secondary">
-          I have reviewed the eligibility criteria, {feeInr === 0 ? 'zero fee' : `₹${feeInr} fee`}, terms, and limitations above.
+          I have reviewed the eligibility criteria, {feeInr === 0 ? 'zero fee' : `₹${feeInr} fee`},
+          terms, and limitations above.
         </label>
       </div>
 

@@ -41,8 +41,9 @@ describe('Bundle Analyzer CI Gate (scripts/check-bundle-budget.ts)', () => {
       const chunksDir = path.join(tmpNext, 'static', 'chunks');
       fs.mkdirSync(chunksDir, { recursive: true });
       // Generate pseudo-random incompressible data > 2 KB
-      const randomContent = Array.from({ length: 400 }, (_, i) =>
-        `var x${i} = "${Math.random().toString(36)}_${i}";`
+      const randomContent = Array.from(
+        { length: 400 },
+        (_, i) => `var x${i} = "${Math.random().toString(36)}_${i}";`
       ).join('\n');
       fs.writeFileSync(path.join(chunksDir, 'heavy.js'), randomContent);
       fs.writeFileSync(
@@ -78,12 +79,12 @@ describe('QA & CI Config Verification', () => {
     expect(lhci.ci.assert.assertions['categories:performance'][1].minScore).toBeGreaterThanOrEqual(
       0.8
     );
-    expect(lhci.ci.assert.assertions['categories:accessibility'][1].minScore).toBeGreaterThanOrEqual(
-      0.95
-    );
-    expect(lhci.ci.assert.assertions['categories:best-practices'][1].minScore).toBeGreaterThanOrEqual(
-      0.9
-    );
+    expect(
+      lhci.ci.assert.assertions['categories:accessibility'][1].minScore
+    ).toBeGreaterThanOrEqual(0.95);
+    expect(
+      lhci.ci.assert.assertions['categories:best-practices'][1].minScore
+    ).toBeGreaterThanOrEqual(0.9);
     expect(lhci.ci.assert.assertions['categories:seo'][1].minScore).toBeGreaterThanOrEqual(0.9);
   });
 

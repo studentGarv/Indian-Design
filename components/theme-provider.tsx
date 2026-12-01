@@ -2,15 +2,68 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+export { getThemeScript } from '@/components/theme-script';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
+export type ThemePreference = 'system' | Theme;
+export type StyleMode = 'restrained' | 'balanced' | 'expressive';
+export type DensityMode = 'compact' | 'comfortable' | 'spacious';
+export type Festival = 'none' | 'diwali' | 'holi' | 'baisakhi' | 'durga-puja';
+export type FestivalPreference = 'auto' | Festival;
 
 interface ThemeContextValue {
+  /** Resolved colour mode retained for backwards compatibility. */
   theme: Theme;
+  themePreference: ThemePreference;
+  styleMode: StyleMode;
+  density: DensityMode;
+  festival: Festival;
+  festivalPreference: FestivalPreference;
   toggleTheme: () => void;
+  setThemePreference: (theme: ThemePreference) => void;
+  setStyleMode: (style: StyleMode) => void;
+  setDensity: (density: DensityMode) => void;
+  setFestivalPreference: (festival: FestivalPreference) => void;
+  resetAppearance: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
+
+const THEME_PREFERENCES: readonly ThemePreference[] = ['system', 'light', 'dark'];
+const STYLE_MODES: readonly StyleMode[] = ['restrained', 'balanced', 'expressive'];
+const DENSITIES: readonly DensityMode[] = ['compact', 'comfortable', 'spacious'];
+const FESTIVAL_PREFERENCES: readonly FestivalPreference[] = [
+  'auto',
+  'none',
+  'diwali',
+  'holi',
+  'baisakhi',
+  'durga-puja',
+];
+
+function isOneOf<T extends string>(value: string | null, options: readonly T[]): value is T {
+  return value !== null && options.includes(value as T);
+}
+
+function setPreferenceCookie(name: string, value: string) {
+  const maxAge = 31536000;
+  document.cookie =
+    name + '=' + value + '; max-age=' + maxAge + '; path=/; SameSite=Strict';
+}
+
+/**
+ * Resolve a broad, configurable seasonal window. The date alone is used: no
+ * religion, language, location, or identity is inferred.
+ */
+export function resolveFestivalForDate(date: Date): Festival {
+  const marker = (date.getMonth() + 1) * 100 + date.getDate();
+
+  if (marker >= 301 && marker <= 320) return 'holi';
+  if (marker >= 410 && marker <= 418) return 'baisakhi';
+  if (marker >= 920 && marker <= 1015) return 'durga-puja';
+  if (marker >= 1016 && marker <= 1120) return 'diwali';
+  return 'none';
+}
 
 export function useTheme(): ThemeContextValue {
   const context = useContext(ThemeContext);
@@ -22,113 +75,136 @@ export function useTheme(): ThemeContextValue {
 
 interface ThemeProviderProps {
   children: ReactNode;
-  defaultTheme?: Theme;
+  defaultTheme?: ThemePreference;
+  defaultStyle?: StyleMode;
+  defaultDensity?: DensityMode;
+  defaultFestival?: FestivalPreference;
 }
 
 /**
- * ThemeProvider manages theme state with FOUC prevention.
- *
- * Features:
- * - Toggles `data-theme` attribute on `<html>` element
- * - Persists theme preference via cookie
- * - Inline script in component prevents FOUC (Flash of Unstyled Content)
- * - Components never branch on theme mode; only CSS variable values change
- *
- * Requirements: 2.14, 1.3
+ * Applies independent appearance axes to the document root. Components consume
+ * semantic tokens and do not branch on colour mode in React.
  */
-export function ThemeProvider({ children, defaultTheme = 'light' }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(defaultTheme);
+export function ThemeProvider({
+  children,
+  defaultTheme = 'light',
+  defaultStyle = 'balanced',
+  defaultDensity = 'comfortable',
+  defaultFestival = 'auto',
+}: ThemeProviderProps) {
+  const [theme, setTheme] = useState<Theme>(defaultTheme === 'dark' ? 'dark' : 'light');
+  const [themePreference, setThemePreference] = useState<ThemePreference>(defaultTheme);
+  const [styleMode, setStyleMode] = useState<StyleMode>(defaultStyle);
+  const [density, setDensity] = useState<DensityMode>(defaultDensity);
+  const [festivalPreference, setFestivalPreference] =
+    useState<FestivalPreference>(defaultFestival);
+  const [festival, setFestival] = useState<Festival>(
+    defaultFestival === 'auto' ? 'none' : defaultFestival
+  );
   const [mounted, setMounted] = useState(false);
 
-  // After mount, sync with the actual theme applied by the inline script
   useEffect(() => {
-    const htmlElement = document.documentElement;
-    const currentTheme = htmlElement.getAttribute('data-theme') as Theme;
-    if (currentTheme && (currentTheme === 'light' || currentTheme === 'dark')) {
-      setTheme(currentTheme);
+    const html = document.documentElement;
+    const hasFirstPaintState = html.getAttribute('data-appearance-ready') === 'true';
+
+    if (hasFirstPaintState) {
+      const documentTheme = html.getAttribute('data-theme');
+      const documentPreference = html.getAttribute('data-color-scheme');
+      const documentStyle = html.getAttribute('data-style');
+      const documentDensity = html.getAttribute('data-density');
+      const documentFestivalPreference = html.getAttribute('data-festival-preference');
+      const documentFestival = html.getAttribute('data-festival');
+
+      if (isOneOf(documentTheme, ['light', 'dark'] as const)) setTheme(documentTheme);
+      if (isOneOf(documentPreference, THEME_PREFERENCES)) {
+        setThemePreference(documentPreference);
+      }
+      if (isOneOf(documentStyle, STYLE_MODES)) setStyleMode(documentStyle);
+      if (isOneOf(documentDensity, DENSITIES)) setDensity(documentDensity);
+      if (isOneOf(documentFestivalPreference, FESTIVAL_PREFERENCES)) {
+        setFestivalPreference(documentFestivalPreference);
+      }
+      if (isOneOf(documentFestival, FESTIVAL_PREFERENCES.slice(1) as readonly Festival[])) {
+        setFestival(documentFestival);
+      }
     }
+
     setMounted(true);
   }, []);
 
-  // Update the HTML element when theme changes
   useEffect(() => {
     if (!mounted) return;
 
-    const htmlElement = document.documentElement;
-    htmlElement.setAttribute('data-theme', theme);
+    const html = document.documentElement;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
 
-    // Persist to cookie with HttpOnly-equivalent settings (via document.cookie)
-    // Cookie settings: 1 year expiration, SameSite=Strict, path=/
-    const maxAge = 31536000; // 1 year in seconds
-    document.cookie = `theme=${theme}; max-age=${maxAge}; path=/; SameSite=Strict`;
-  }, [theme, mounted]);
+    const applyTheme = () => {
+      const resolved: Theme =
+        themePreference === 'system' ? (media.matches ? 'dark' : 'light') : themePreference;
+
+      setTheme(resolved);
+      html.setAttribute('data-theme', resolved);
+      html.setAttribute('data-color-scheme', themePreference);
+      if (meta) {
+        meta.setAttribute('content', themePreference === 'system' ? 'light dark' : themePreference);
+      }
+    };
+
+    applyTheme();
+    if (themePreference === 'system') media.addEventListener?.('change', applyTheme);
+    setPreferenceCookie('theme', themePreference);
+
+    return () => media.removeEventListener?.('change', applyTheme);
+  }, [mounted, themePreference]);
+
+  useEffect(() => {
+    if (!mounted) return;
+
+    const html = document.documentElement;
+    const resolvedFestival =
+      festivalPreference === 'auto' ? resolveFestivalForDate(new Date()) : festivalPreference;
+
+    setFestival(resolvedFestival);
+    html.setAttribute('data-style', styleMode);
+    html.setAttribute('data-density', density);
+    html.setAttribute('data-festival-preference', festivalPreference);
+    html.setAttribute('data-festival', resolvedFestival);
+
+    setPreferenceCookie('style', styleMode);
+    setPreferenceCookie('density', density);
+    setPreferenceCookie('festival', festivalPreference);
+  }, [density, festivalPreference, mounted, styleMode]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setThemePreference(theme === 'light' ? 'dark' : 'light');
   };
 
-  // Always provide context, but render children conditionally based on mounted state
-  return (
-    <>
-      {/* FOUC prevention script - runs synchronously before React hydration */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
-(function() {
-  try {
-    var cookieValue = document.cookie
-      .split('; ')
-      .find(function(row) { return row.startsWith('theme='); });
-    
-    var theme = cookieValue ? cookieValue.split('=')[1] : 'light';
-    
-    if (theme !== 'light' && theme !== 'dark') {
-      theme = 'light';
-    }
-    
-    document.documentElement.setAttribute('data-theme', theme);
-  } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'light');
-  }
-})();
-          `.trim(),
-        }}
-      />
-      <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>
-    </>
-  );
-}
+  const resetAppearance = () => {
+    setThemePreference('system');
+    setStyleMode('balanced');
+    setDensity('comfortable');
+    setFestivalPreference('auto');
+  };
 
-/**
- * Returns the inline script that prevents FOUC by reading the theme cookie
- * and applying data-theme attribute before first paint.
- *
- * This script should be injected into the document <head> before any stylesheets.
- *
- * @returns Script string to be used with dangerouslySetInnerHTML
- */
-export function getThemeScript(): string {
-  return `
-(function() {
-  try {
-    // Read theme cookie
-    var cookieValue = document.cookie
-      .split('; ')
-      .find(function(row) { return row.startsWith('theme='); });
-    
-    var theme = cookieValue ? cookieValue.split('=')[1] : 'light';
-    
-    // Validate theme value
-    if (theme !== 'light' && theme !== 'dark') {
-      theme = 'light';
-    }
-    
-    // Apply theme immediately before first paint
-    document.documentElement.setAttribute('data-theme', theme);
-  } catch (e) {
-    // Fallback to light theme on any error
-    document.documentElement.setAttribute('data-theme', 'light');
-  }
-})();
-`.trim();
+  return (
+    <ThemeContext.Provider
+      value={{
+        theme,
+        themePreference,
+        styleMode,
+        density,
+        festival,
+        festivalPreference,
+        toggleTheme,
+        setThemePreference,
+        setStyleMode,
+        setDensity,
+        setFestivalPreference,
+        resetAppearance,
+      }}
+    >
+      {children}
+    </ThemeContext.Provider>
+  );
 }

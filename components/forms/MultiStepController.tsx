@@ -371,7 +371,8 @@ export function MultiStepController<T extends FieldValues>({
               Resume your progress?
             </DialogPrimitive.Title>
             <DialogPrimitive.Description className="mt-2 text-sm text-content-secondary">
-              We found a saved draft for this form. Would you like to continue where you left off or start fresh?
+              We found a saved draft for this form. Would you like to continue where you left off or
+              start fresh?
             </DialogPrimitive.Description>
             <div className="mt-5 flex justify-end gap-3">
               <button

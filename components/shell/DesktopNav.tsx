@@ -63,10 +63,7 @@ export function DesktopNav({
     return () => document.removeEventListener('mousedown', handlePointerDown);
   }, [openIndex]);
 
-  const handleTriggerKeyDown = (
-    event: React.KeyboardEvent<HTMLButtonElement>,
-    index: number
-  ) => {
+  const handleTriggerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     const isOpen = openIndex === index;
     if (event.key === 'Escape' && isOpen) {
       event.preventDefault();
@@ -88,13 +85,8 @@ export function DesktopNav({
     }
   };
 
-  const handleSubmenuKeyDown = (
-    event: React.KeyboardEvent<HTMLAnchorElement>,
-    index: number
-  ) => {
-    const links = Array.from(
-      menuRefs.current[index]?.querySelectorAll<HTMLElement>('a') ?? []
-    );
+  const handleSubmenuKeyDown = (event: React.KeyboardEvent<HTMLAnchorElement>, index: number) => {
+    const links = Array.from(menuRefs.current[index]?.querySelectorAll<HTMLElement>('a') ?? []);
     if (links.length === 0) return;
 
     const currentIdx = links.indexOf(document.activeElement as HTMLElement);
@@ -123,11 +115,7 @@ export function DesktopNav({
   const activeIndex = visibleItems.findIndex((item) => isRouteActive(item.href, currentPath));
 
   return (
-    <nav
-      ref={containerRef}
-      aria-label={ariaLabel}
-      className={cn('items-center', className)}
-    >
+    <nav ref={containerRef} aria-label={ariaLabel} className={cn('items-center', className)}>
       <ul className="flex items-center gap-1 list-none m-0 p-0">
         {visibleItems.map((item, index) => {
           const isActive = index === activeIndex;

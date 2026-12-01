@@ -18,16 +18,12 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary:
-          'bg-action-primary text-content-on-primary hover:bg-action-primary-hover',
+        primary: 'bg-action-primary text-content-on-primary hover:bg-action-primary-hover',
         secondary:
           'bg-bg-surface text-content-primary border border-action-secondary-border hover:bg-bg-surface-subtle',
-        tertiary:
-          'bg-transparent text-link hover:bg-bg-surface-subtle',
-        destructive:
-          'bg-error-fg text-content-on-primary hover:opacity-90',
-        icon:
-          'bg-bg-surface text-content-primary border border-border-default hover:bg-bg-surface-subtle p-0',
+        tertiary: 'bg-transparent text-link hover:bg-bg-surface-subtle',
+        destructive: 'bg-error-fg text-content-on-primary hover:opacity-90',
+        icon: 'bg-bg-surface text-content-primary border border-border-default hover:bg-bg-surface-subtle p-0',
       },
       size: {
         sm: 'min-h-control-sm px-3 text-xs',
@@ -59,10 +55,7 @@ export const buttonVariants = cva(
   }
 );
 
-type BaseButtonProps = Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
-  'aria-label'
-> &
+type BaseButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'aria-label'> &
   Omit<VariantProps<typeof buttonVariants>, 'variant'> & {
     asChild?: boolean;
     loading?: boolean;
@@ -135,10 +128,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {loading && (
-          <Loader2
-            className="h-icon-sm w-icon-sm shrink-0 animate-spin"
-            aria-hidden="true"
-          />
+          <Loader2 className="h-icon-sm w-icon-sm shrink-0 animate-spin" aria-hidden="true" />
         )}
         {children}
         {loading && loadingText && (

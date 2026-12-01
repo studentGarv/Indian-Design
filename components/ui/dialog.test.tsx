@@ -15,11 +15,7 @@ function DialogHarness({
 
   return (
     <div>
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => setOpen(true)}
-      >
+      <button ref={triggerRef} type="button" onClick={() => setOpen(true)}>
         Open confirmation
       </button>
       <Dialog
@@ -60,9 +56,7 @@ describe('Dialog', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Confirm submission' });
     expect(dialog).toHaveAttribute('aria-modal', 'true');
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Dialog opened: Confirm submission'
-    );
+    expect(screen.getByRole('status')).toHaveTextContent('Dialog opened: Confirm submission');
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -86,9 +80,7 @@ describe('Dialog', () => {
     expect(closeBtn).toHaveFocus();
 
     await user.keyboard('{Escape}');
-    expect(
-      screen.queryByRole('dialog', { name: 'Confirm submission' })
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: 'Confirm submission' })).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
   });
 
@@ -105,8 +97,6 @@ describe('Dialog', () => {
     await user.click(backdrop);
 
     expect(onInteractOutside).toHaveBeenCalledTimes(1);
-    expect(
-      screen.getByRole('dialog', { name: 'Confirm submission' })
-    ).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Confirm submission' })).toBeInTheDocument();
   });
 });

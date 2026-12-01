@@ -61,11 +61,7 @@ export function Alert({
   return (
     <div
       role={role}
-      className={cn(
-        'flex items-start gap-3 rounded-md border p-4 text-sm',
-        container,
-        className
-      )}
+      className={cn('flex items-start gap-3 rounded-md border p-4 text-sm', container, className)}
     >
       <Icon className="mt-0.5 h-icon-md w-icon-md shrink-0" aria-hidden={true} />
       <div className="min-w-0 flex-1">

@@ -170,11 +170,7 @@ export function Table<T>({
       </div>
 
       {/* Mobile stacked-card view (below md) */}
-      <div
-        className="flex flex-col gap-3 md:hidden"
-        role="region"
-        aria-label={caption}
-      >
+      <div className="flex flex-col gap-3 md:hidden" role="region" aria-label={caption}>
         {sortedData.map((row, index) => (
           <div
             key={getRowKey ? getRowKey(row, index) : index}

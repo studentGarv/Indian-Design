@@ -3,12 +3,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'jest-axe';
-import {
-  SkipToContentLink,
-  LiveRegion,
-  useFocusTrap,
-  useReturnFocus,
-} from '@/lib/accessibility';
+import { SkipToContentLink, LiveRegion, useFocusTrap, useReturnFocus } from '@/lib/accessibility';
 
 const originalOffsetParentDescriptor = Object.getOwnPropertyDescriptor(
   HTMLElement.prototype,
@@ -62,12 +57,7 @@ function AccessibleModalHarness() {
         <LiveRegion politeness="polite">3 results found</LiveRegion>
 
         {open && (
-          <div
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="dialog-title"
-          >
+          <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="dialog-title">
             <h2 id="dialog-title">Confirm action</h2>
             <button ref={firstActionRef} type="button">
               First action
@@ -138,9 +128,7 @@ describe('Keyboard Navigation & Accessibility Suite (WCAG 2.2 AA)', () => {
   });
 
   it('renders LiveRegion with appropriate ARIA role and politeness', () => {
-    const { rerender } = render(
-      <LiveRegion politeness="polite">Saved successfully</LiveRegion>
-    );
+    const { rerender } = render(<LiveRegion politeness="polite">Saved successfully</LiveRegion>);
     const politeEl = screen.getByRole('status');
     expect(politeEl).toHaveAttribute('aria-live', 'polite');
     expect(politeEl).toHaveAttribute('aria-atomic', 'true');

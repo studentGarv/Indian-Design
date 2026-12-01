@@ -42,10 +42,7 @@ export function Breadcrumbs({
           return (
             <React.Fragment key={`${item.label}-${index}`}>
               {shouldTruncateMobile && index === 1 && (
-                <li
-                  className="inline-flex items-center sm:hidden"
-                  aria-hidden="true"
-                >
+                <li className="inline-flex items-center sm:hidden" aria-hidden="true">
                   <span className="px-1 text-content-secondary">…</span>
                   <ChevronRight className="ms-1 h-icon-sm w-icon-sm text-content-secondary rtl:rotate-180" />
                 </li>
@@ -58,10 +55,7 @@ export function Breadcrumbs({
                 )}
               >
                 {isLast ? (
-                  <span
-                    aria-current="page"
-                    className="font-medium text-content-primary"
-                  >
+                  <span aria-current="page" className="font-medium text-content-primary">
                     {item.label}
                   </span>
                 ) : item.href ? (

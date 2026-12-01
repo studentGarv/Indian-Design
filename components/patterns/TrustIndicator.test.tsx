@@ -89,9 +89,7 @@ describe('TrustIndicator', () => {
     const { container: defaultContainer } = render(<TrustIndicator data={validData} />);
     expect(await axe(defaultContainer)).toHaveNoViolations();
 
-    const { container: compactContainer } = render(
-      <TrustIndicator data={validData} compact />
-    );
+    const { container: compactContainer } = render(<TrustIndicator data={validData} compact />);
     expect(await axe(compactContainer)).toHaveNoViolations();
   });
 });

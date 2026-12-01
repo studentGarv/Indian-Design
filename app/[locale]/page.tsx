@@ -1,191 +1,327 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { getVerifiedSession } from '@/lib/auth/session';
-import { getTasksSortedByFrequency } from '@/lib/data/tasks';
+import { ArrowRight, Blocks, BookOpen, Braces, Compass, Languages, Layers3 } from 'lucide-react';
+import { setRequestLocale } from 'next-intl/server';
+import {
+  FestivalFrame,
+  ScaffoldHeader,
+  SeasonalNotice,
+  ThemeStudio,
+} from '@/components/design-scaffold';
 
-export const revalidate = 3600;
+export const metadata: Metadata = {
+  title: 'Indian Design Scaffold',
+  description:
+    'A living design scaffold for Indian digital products: accessible components, cultural context, adaptable themes, and implementation-ready foundations.',
+};
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string };
-}): Promise<Metadata> {
-  const t = await getTranslations({ locale: params.locale, namespace: 'common' });
-  return {
-    title: t('siteName'),
-    description:
-      'Complete essential public services online in your preferred language with transparent fees and step-by-step guidance.',
-  };
-}
+const foundations = [
+  {
+    number: '01',
+    title: 'Language before layout',
+    text: 'Typography, spacing, and content patterns are tested across Indian scripts—not retrofitted after English.',
+  },
+  {
+    number: '02',
+    title: 'Context, not costume',
+    text: 'Regional and historic references carry a reason and a source. Ornament supports hierarchy rather than replacing it.',
+  },
+  {
+    number: '03',
+    title: 'Accessible by default',
+    text: 'Keyboard use, contrast, motion preferences, readable density, and resilient components form the stable base.',
+  },
+] as const;
 
-export default async function HomePage({
-  params,
-}: {
-  params: { locale: string };
-}) {
+const eras = [
+  {
+    time: 'c. 250 BCE',
+    title: 'Inscription and civic clarity',
+    text: 'Public messages carved for durability suggest direct language, strong hierarchy, and deliberate placement.',
+  },
+  {
+    time: '12th–18th c.',
+    title: 'Manuscript systems',
+    text: 'Margins, folios, rubrics, and illustrated pauses offer useful editorial structures for dense information.',
+  },
+  {
+    time: '19th–20th c.',
+    title: 'Print in many scripts',
+    text: 'Newspapers, tickets, calendars, and packaging reveal practical ways to balance scripts, numbers, and colour.',
+  },
+  {
+    time: 'Today',
+    title: 'One system, many contexts',
+    text: 'The scaffold translates those lessons into tokens, components, content guidance, and adaptable product patterns.',
+  },
+] as const;
+
+export default function HomePage({ params }: { params: { locale: string } }) {
   const { locale } = params;
   setRequestLocale(locale);
-  const tCommon = await getTranslations('common');
-  const tTrust = await getTranslations('trust');
-  const tHelp = await getTranslations('help');
-  const session = await getVerifiedSession();
-
-  // Maximum 5-6 task shortcuts ordered by task frequency data
-  const topTasks = getTasksSortedByFrequency(6);
-  const primaryTask = topTasks[0];
 
   return (
-    <main id="main-content" className="mx-auto max-w-6xl px-4 py-8 text-content-primary">
-      {/* Above-the-fold H1 + primary validated task entry */}
-      <section
-        aria-labelledby="home-purpose-heading"
-        className="rounded-lg border border-border-default bg-bg-surface p-6 md:p-8"
-      >
-        <h1 id="home-purpose-heading" className="text-3xl font-bold text-content-primary md:text-4xl">
-          {tCommon('siteName')} — Public Services Portal
-        </h1>
-        <p className="mt-3 max-w-2xl text-base text-content-secondary">
-          Complete verified citizen services, check certificate status, and track your requests in 10 Indian languages with clear fees upfront.
-        </p>
-        {primaryTask ? (
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link
-              href={`/${locale}/tasks/${primaryTask.slug}`}
-              className="inline-flex min-h-11 items-center justify-center rounded-md bg-action-primary px-6 py-3 text-base font-medium text-content-on-primary hover:bg-action-primary-hover"
-            >
-              Start: {primaryTask.title}
-            </Link>
-            <Link
-              href={`/${locale}/tasks`}
-              className="inline-flex min-h-11 items-center justify-center rounded-md border border-action-secondary-border bg-bg-surface px-5 py-3 text-base font-medium text-content-primary hover:bg-bg-surface-subtle"
-            >
-              Browse all services
-            </Link>
-          </div>
-        ) : null}
-      </section>
+    <div className="scaffold-page">
+      <FestivalFrame />
+      <SeasonalNotice />
+      <ScaffoldHeader locale={locale} />
 
-      {/* Conditional Resume-existing-task section for authenticated users */}
-      {session ? (
-        <section
-          aria-labelledby="resume-task-heading"
-          className="mt-6 rounded-lg border border-border-strong bg-info-bg p-5 text-info-fg"
-        >
-          <h2 id="resume-task-heading" className="text-lg font-semibold">
-            Welcome back, {session.name} — Resume your existing task
-          </h2>
-          <p className="mt-1 text-sm">
-            Application #REG-2026-1042 (Citizen Service Registration) is saved and ready to continue.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link
-              href={`/${locale}/account/activity`}
-              className="inline-flex min-h-11 items-center justify-center rounded-md bg-action-primary px-4 py-2 text-sm font-medium text-content-on-primary hover:bg-action-primary-hover"
-            >
-              View my activity
-            </Link>
+      <main id="main-content">
+        <section className="scaffold-container scaffold-hero" aria-labelledby="scaffold-title">
+          <div>
+            <p className="scaffold-eyebrow">A living foundation for Indian digital products</p>
+            <h1 id="scaffold-title">
+              Design with <em>context.</em>
+            </h1>
+            <p className="scaffold-hero__lede">
+              An adaptable, implementation-ready scaffold that brings together accessibility,
+              multilingual craft, cultural research, components, and contemporary Indian visual
+              expression.
+            </p>
+            <div className="scaffold-actions">
+              <a className="scaffold-button scaffold-button--primary" href="#foundations">
+                Explore the system <ArrowRight aria-hidden="true" size={17} />
+              </a>
+              <a className="scaffold-button" href="#theme-studio">
+                Try Theme Studio
+              </a>
+            </div>
+          </div>
+
+          <div className="scaffold-specimen" aria-label="Multilingual type specimen">
+            <div className="scaffold-specimen__card">
+              <div className="scaffold-specimen__scripts" aria-hidden="true">
+                <span>भारत</span>
+                <span>ভারত</span>
+                <span>இந்தியா</span>
+              </div>
+              <div className="scaffold-specimen__meta">
+                <div>
+                  <strong>10</strong>
+                  <small>starter locales</small>
+                </div>
+                <div>
+                  <strong>3</strong>
+                  <small>expression levels</small>
+                </div>
+                <div>
+                  <strong>4</strong>
+                  <small>festival layers</small>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
-      ) : null}
 
-      {/* Top 5-6 task shortcuts ordered by task frequency */}
-      <section aria-labelledby="frequent-tasks-heading" className="mt-10">
-        <h2 id="frequent-tasks-heading" className="text-2xl font-semibold text-content-primary">
-          Most requested services
-        </h2>
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {topTasks.map((task) => (
-            <article
-              key={task.slug}
-              className="flex flex-col justify-between rounded-lg border border-border-default bg-bg-surface p-5"
-            >
+        <section id="foundations" className="scaffold-section">
+          <div className="scaffold-container">
+            <div className="scaffold-section__head">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-content-secondary">
-                  {task.category} · {task.estimatedTime}
-                </p>
-                <h3 className="mt-1 text-lg font-semibold text-content-primary">
-                  <Link href={`/${locale}/tasks/${task.slug}`} className="hover:underline">
-                    {task.title}
-                  </Link>
-                </h3>
-                <p className="mt-2 text-sm text-content-secondary">{task.shortDescription}</p>
+                <p className="scaffold-eyebrow">Foundations</p>
+                <h2>Principles beneath the pixels</h2>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-border-default pt-3 text-sm">
-                <span className="font-medium text-content-primary">
-                  {task.feeInr === 0 ? 'Free (₹0)' : `Fee: ₹${task.feeInr}`}
-                </span>
-                <Link
-                  href={`/${locale}/tasks/${task.slug}`}
-                  className="inline-flex min-h-11 items-center font-medium text-link underline"
-                >
-                  Open service
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Verifiable TrustIndicator section */}
-      <section
-        aria-labelledby="trust-summary-heading"
-        className="mt-10 rounded-lg border border-border-default bg-bg-surface-subtle p-6"
-      >
-        <h2 id="trust-summary-heading" className="text-xl font-semibold text-content-primary">
-          {tTrust('verifiedBy', { authority: 'Digital Public Services Authority' })}
-        </h2>
-        <p className="mt-2 text-sm text-content-secondary">
-          {tTrust('license')}: DPSA-IN-2026-0041 · {tTrust('lastReviewed', { date: '20 Nov 2026' })}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-4">
-          <Link
-            href={`/${locale}/trust`}
-            className="inline-flex min-h-11 items-center text-sm font-medium text-link underline"
-          >
-            {tTrust('verifyLicense')} &amp; governance details
-          </Link>
-        </div>
-      </section>
-
-      {/* Collapsed-by-default requirements / how-it-works ContentSection */}
-      <section aria-labelledby="how-it-works-heading" className="mt-10">
-        <details className="rounded-lg border border-border-default bg-bg-surface p-5">
-          <summary
-            id="how-it-works-heading"
-            className="cursor-pointer text-lg font-semibold text-content-primary"
-          >
-            How it works &amp; document requirements (click to expand)
-          </summary>
-          <div className="mt-4 space-y-2 text-sm text-content-secondary">
-            <p>1. Select your service and review eligibility, fees, and timelines upfront.</p>
-            <p>2. Complete the guided form. Non-sensitive fields auto-save as you go.</p>
-            <p>3. Receive an instant trackable reference number upon submission.</p>
+              <p>
+                A shared central system gives teams consistency. Adaptable layers let products
+                change expression without changing meaning or behaviour.
+              </p>
+            </div>
+            <div className="scaffold-card-grid">
+              {foundations.map((foundation) => (
+                <article className="scaffold-card" key={foundation.number}>
+                  <span className="scaffold-card__number">{foundation.number}</span>
+                  <h3>{foundation.title}</h3>
+                  <p>{foundation.text}</p>
+                </article>
+              ))}
+            </div>
           </div>
-        </details>
-      </section>
+        </section>
 
-      {/* HelpContactModule */}
-      <section
-        aria-labelledby="help-contact-heading"
-        className="mt-10 rounded-lg border border-border-default bg-bg-surface p-6"
-      >
-        <h2 id="help-contact-heading" className="text-xl font-semibold text-content-primary">
-          {tHelp('stillNeedHelp')}
-        </h2>
-        <p className="mt-2 text-sm text-content-secondary">
-          {tTrust('availability', { days: 'Mon–Sat', hours: '9:00 AM – 6:00 PM IST' })} ·{' '}
-          {tTrust('phone')}: 1800-11-0042 (Toll-free)
-        </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Link
-            href={`/${locale}/help`}
-            className="inline-flex min-h-11 items-center justify-center rounded-md border border-action-secondary-border bg-bg-surface px-4 py-2 text-sm font-medium text-content-primary hover:bg-bg-surface-subtle"
-          >
-            {tHelp('contactSupport')}
-          </Link>
+        <section id="components" className="scaffold-section scaffold-section--ink">
+          <div className="scaffold-container">
+            <div className="scaffold-section__head">
+              <div>
+                <p className="scaffold-eyebrow">Component workshop</p>
+                <h2>Stable behaviour, flexible expression</h2>
+              </div>
+              <p>
+                Components inherit colour, density, script, and visual character through semantic
+                tokens. Teams can use the CSS, React components, or Tailwind conventions.
+              </p>
+            </div>
+
+            <div className="scaffold-component-stage">
+              <div className="scaffold-component-sample">
+                <div className="scaffold-demo-alert" role="status">
+                  <strong>Your application is saved</strong>
+                  <span>Continue when you are ready. No information has been submitted yet.</span>
+                </div>
+                <div className="scaffold-demo-buttons" aria-label="Button examples">
+                  <button type="button">Primary action</button>
+                  <button type="button">Secondary action</button>
+                  <button type="button">Text action</button>
+                </div>
+              </div>
+              <aside className="scaffold-token-panel">
+                <h3>Semantic colour roles</h3>
+                <div className="scaffold-swatches">
+                  <span className="scaffold-swatch">
+                    <i style={{ '--swatch': 'var(--scaffold-saffron)' } as React.CSSProperties} />
+                    Action / warm
+                    <code>saffron</code>
+                  </span>
+                  <span className="scaffold-swatch">
+                    <i style={{ '--swatch': 'var(--scaffold-indigo)' } as React.CSSProperties} />
+                    Information
+                    <code>indigo</code>
+                  </span>
+                  <span className="scaffold-swatch">
+                    <i style={{ '--swatch': 'var(--scaffold-green)' } as React.CSSProperties} />
+                    Success
+                    <code>green</code>
+                  </span>
+                  <span className="scaffold-swatch">
+                    <i style={{ '--swatch': 'var(--scaffold-gold)' } as React.CSSProperties} />
+                    Attention
+                    <code>gold</code>
+                  </span>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section id="atlas" className="scaffold-section">
+          <div className="scaffold-container scaffold-atlas">
+            <div className="scaffold-atlas__aside">
+              <p className="scaffold-eyebrow">Living archive</p>
+              <h2>Design Atlas</h2>
+              <p>
+                Historical references are presented as learning material—not as a single, flattened
+                “Indian style.” State and regional atlases can be added later.
+              </p>
+            </div>
+            <div className="scaffold-atlas__timeline">
+              {eras.map((era) => (
+                <article className="scaffold-era" key={era.time}>
+                  <time>{era.time}</time>
+                  <div>
+                    <h3>{era.title}</h3>
+                    <p>{era.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="patterns" className="scaffold-section scaffold-section--tint">
+          <div className="scaffold-container">
+            <div className="scaffold-section__head">
+              <div>
+                <p className="scaffold-eyebrow">Patterns and templates</p>
+                <h2>Useful starting points, not rigid screens</h2>
+              </div>
+              <p>
+                Combine proven navigation, forms, task flows, content pages, and dashboards while
+                keeping space for product-specific needs.
+              </p>
+            </div>
+            <div className="scaffold-patterns">
+              <article className="scaffold-pattern">
+                <div className="scaffold-pattern__visual" aria-hidden="true">
+                  <div>
+                    <span />
+                    <span />
+                  </div>
+                </div>
+                <div className="scaffold-pattern__copy">
+                  <h3>Guided task flow</h3>
+                  <p>Clear status, one decision at a time, and language that lowers uncertainty.</p>
+                </div>
+              </article>
+              <article className="scaffold-pattern">
+                <div className="scaffold-pattern__visual" aria-hidden="true">
+                  <div>
+                    <span />
+                    <span />
+                  </div>
+                </div>
+                <div className="scaffold-pattern__copy">
+                  <h3>Editorial explainer</h3>
+                  <p>
+                    Long-form guidance with summaries, examples, and multilingual reading space.
+                  </p>
+                </div>
+              </article>
+            </div>
+            <div className="scaffold-actions">
+              <Link
+                className="scaffold-button scaffold-button--primary"
+                href={'/' + locale + '/patterns'}
+              >
+                Explore all patterns <ArrowRight aria-hidden="true" size={17} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <div className="scaffold-container">
+          <ThemeStudio />
         </div>
-      </section>
-    </main>
+
+        <section className="scaffold-section">
+          <div className="scaffold-container">
+            <div className="scaffold-section__head">
+              <div>
+                <p className="scaffold-eyebrow">Use what fits your stack</p>
+                <h2>From reference to production</h2>
+              </div>
+              <p>
+                Start with tokens only, copy accessible markup, or adopt the complete component
+                layer. The system is designed to be learned in pieces.
+              </p>
+            </div>
+            <div className="scaffold-code-formats" aria-label="Supported implementation formats">
+              <span>
+                <Braces aria-hidden="true" size={16} /> CSS variables
+              </span>
+              <span>
+                <Blocks aria-hidden="true" size={16} /> React components
+              </span>
+              <span>
+                <Layers3 aria-hidden="true" size={16} /> Tailwind tokens
+              </span>
+              <span>
+                <Languages aria-hidden="true" size={16} /> Locale patterns
+              </span>
+            </div>
+            <div className="scaffold-actions">
+              <Link
+                className="scaffold-button scaffold-button--primary"
+                href={'/' + locale + '/tasks'}
+              >
+                View existing examples <ArrowRight aria-hidden="true" size={17} />
+              </Link>
+              <a className="scaffold-button" href="#atlas">
+                <BookOpen aria-hidden="true" size={17} /> Read the atlas
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="scaffold-footer">
+        <div className="scaffold-container scaffold-footer__inner">
+          <p>
+            Indian Design Scaffold is an evolving design foundation. Cultural references should be
+            researched, credited, and reviewed with the communities they represent.
+          </p>
+          <span>
+            <Compass aria-hidden="true" size={17} /> Central system · regional layers later
+          </span>
+        </div>
+      </footer>
+    </div>
   );
 }

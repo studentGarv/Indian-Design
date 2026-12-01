@@ -9,8 +9,7 @@ export const TooltipTrigger = TooltipPrimitive.Trigger;
 
 export type TooltipSide = 'top' | 'right' | 'bottom' | 'left';
 
-export interface TooltipProps
-  extends React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Root> {
+export interface TooltipProps extends React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Root> {
   /**
    * Hover delay in milliseconds before the tooltip appears.
    */

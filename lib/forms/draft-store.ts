@@ -8,8 +8,7 @@ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
  */
 const draftStore = new Map<string, FormDraft>();
 
-const getCompositeKey = (userId: string, formId: string): string =>
-  `${userId}:${formId}`;
+const getCompositeKey = (userId: string, formId: string): string => `${userId}:${formId}`;
 
 export function saveServerDraft(
   userId: string,

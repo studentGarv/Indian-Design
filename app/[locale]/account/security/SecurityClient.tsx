@@ -37,7 +37,10 @@ export function SecurityClient() {
 
   return (
     <div className="space-y-6">
-      <section aria-labelledby="active-sessions-heading" className="rounded-lg border border-border-default bg-bg-surface p-6">
+      <section
+        aria-labelledby="active-sessions-heading"
+        className="rounded-lg border border-border-default bg-bg-surface p-6"
+      >
         <h2 id="active-sessions-heading" className="text-lg font-semibold text-content-primary">
           Active sessions
         </h2>
@@ -69,7 +72,10 @@ export function SecurityClient() {
         </ul>
       </section>
 
-      <section aria-labelledby="two-factor-heading" className="rounded-lg border border-border-default bg-bg-surface p-6">
+      <section
+        aria-labelledby="two-factor-heading"
+        className="rounded-lg border border-border-default bg-bg-surface p-6"
+      >
         <h2 id="two-factor-heading" className="text-lg font-semibold text-content-primary">
           Two-factor authentication (Optional)
         </h2>

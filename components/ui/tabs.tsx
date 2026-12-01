@@ -12,8 +12,7 @@ export interface TabItem {
   disabled?: boolean;
 }
 
-export interface TabsProps
-  extends React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root> {
+export interface TabsProps extends React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root> {
   /**
    * Optional declarative items array. When provided with > 6 items and
    * `mobileSelectLabel`, renders a Select fallback below the `md:` breakpoint.
@@ -25,28 +24,13 @@ export interface TabsProps
   mobileSelectLabel?: string;
 }
 
-export const Tabs = React.forwardRef<
-  React.ElementRef<typeof TabsPrimitive.Root>,
-  TabsProps
->(
+export const Tabs = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Root>, TabsProps>(
   (
-    {
-      className,
-      items,
-      mobileSelectLabel,
-      value,
-      defaultValue,
-      onValueChange,
-      children,
-      ...props
-    },
+    { className, items, mobileSelectLabel, value, defaultValue, onValueChange, children, ...props },
     ref
   ) => {
-    const initialValue =
-      defaultValue ?? (items && items.length > 0 ? items[0].value : undefined);
-    const [internalValue, setInternalValue] = React.useState<string | undefined>(
-      initialValue
-    );
+    const initialValue = defaultValue ?? (items && items.length > 0 ? items[0].value : undefined);
+    const [internalValue, setInternalValue] = React.useState<string | undefined>(initialValue);
 
     const isControlled = value !== undefined;
     const currentValue = isControlled ? value : internalValue;
@@ -58,9 +42,7 @@ export const Tabs = React.forwardRef<
       onValueChange?.(next);
     };
 
-    const showMobileSelect = Boolean(
-      items && items.length > 6 && mobileSelectLabel
-    );
+    const showMobileSelect = Boolean(items && items.length > 6 && mobileSelectLabel);
 
     return (
       <TabsPrimitive.Root
@@ -89,11 +71,7 @@ export const Tabs = React.forwardRef<
             )}
             <TabsList className={showMobileSelect ? 'hidden md:inline-flex' : undefined}>
               {items.map((item) => (
-                <TabsTrigger
-                  key={item.value}
-                  value={item.value}
-                  disabled={item.disabled}
-                >
+                <TabsTrigger key={item.value} value={item.value} disabled={item.disabled}>
                   {item.label}
                 </TabsTrigger>
               ))}

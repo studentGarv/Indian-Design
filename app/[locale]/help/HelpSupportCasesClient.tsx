@@ -37,13 +37,19 @@ export function HelpSupportCasesClient({ locale }: { locale: string }) {
         <h2 id="your-support-cases-heading" className="text-xl font-semibold text-content-primary">
           Your active support cases
         </h2>
-        <Link href={`/${locale}/account/support`} className="text-sm font-medium text-link underline">
+        <Link
+          href={`/${locale}/account/support`}
+          className="text-sm font-medium text-link underline"
+        >
           Manage all cases
         </Link>
       </div>
       <ul className="mt-4 space-y-3">
         {cases.slice(0, 3).map((item) => (
-          <li key={item.id} className="rounded border border-border-default bg-bg-surface-subtle p-4">
+          <li
+            key={item.id}
+            className="rounded border border-border-default bg-bg-surface-subtle p-4"
+          >
             <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
               <span className="font-mono font-semibold text-content-primary">
                 {item.referenceNumber}

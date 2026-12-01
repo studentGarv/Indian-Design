@@ -31,10 +31,7 @@ export async function POST(request: Request) {
 
   const parsed = localeSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json(
-      { error: 'Invalid locale payload' },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: 'Invalid locale payload' }, { status: 400 });
   }
 
   const { locale } = parsed.data;

@@ -14,24 +14,33 @@ export function PrivacyClient() {
 
   return (
     <div className="space-y-6">
-      <section aria-labelledby="data-collected-heading" className="rounded-lg border border-border-default bg-bg-surface p-6">
+      <section
+        aria-labelledby="data-collected-heading"
+        className="rounded-lg border border-border-default bg-bg-surface p-6"
+      >
         <h2 id="data-collected-heading" className="text-lg font-semibold text-content-primary">
           Data we collect &amp; why
         </h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-content-secondary">
           <li>
-            <strong>Account profile (Required):</strong> Your name and contact details to issue certificates and send transactional updates.
+            <strong>Account profile (Required):</strong> Your name and contact details to issue
+            certificates and send transactional updates.
           </li>
           <li>
-            <strong>Service records (Required):</strong> Submitted forms and payment receipts for legal and audit verification.
+            <strong>Service records (Required):</strong> Submitted forms and payment receipts for
+            legal and audit verification.
           </li>
           <li>
-            <strong>Usage analytics (Optional):</strong> Anonymized performance metrics to improve slow-network reliability.
+            <strong>Usage analytics (Optional):</strong> Anonymized performance metrics to improve
+            slow-network reliability.
           </li>
         </ul>
       </section>
 
-      <section aria-labelledby="consent-controls-heading" className="rounded-lg border border-border-default bg-bg-surface p-6">
+      <section
+        aria-labelledby="consent-controls-heading"
+        className="rounded-lg border border-border-default bg-bg-surface p-6"
+      >
         <h2 id="consent-controls-heading" className="text-lg font-semibold text-content-primary">
           Granular privacy controls
         </h2>
@@ -57,7 +66,10 @@ export function PrivacyClient() {
         </div>
       </section>
 
-      <section aria-labelledby="data-export-heading" className="rounded-lg border border-border-default bg-bg-surface p-6">
+      <section
+        aria-labelledby="data-export-heading"
+        className="rounded-lg border border-border-default bg-bg-surface p-6"
+      >
         <h2 id="data-export-heading" className="text-lg font-semibold text-content-primary">
           Export your data
         </h2>
@@ -80,12 +92,16 @@ export function PrivacyClient() {
         </div>
       </section>
 
-      <section aria-labelledby="delete-account-heading" className="rounded-lg border border-border-strong bg-error-bg p-6 text-error-fg">
+      <section
+        aria-labelledby="delete-account-heading"
+        className="rounded-lg border border-border-strong bg-error-bg p-6 text-error-fg"
+      >
         <h2 id="delete-account-heading" className="text-lg font-semibold">
           Delete account permanently
         </h2>
         <p className="mt-1 text-sm">
-          Warning: Account deletion is irreversible. All saved drafts, preferences, and active sessions will be permanently removed.
+          Warning: Account deletion is irreversible. All saved drafts, preferences, and active
+          sessions will be permanently removed.
         </p>
 
         {deleteStep === 'idle' ? (
@@ -100,9 +116,7 @@ export function PrivacyClient() {
 
         {deleteStep === 'confirm' ? (
           <div className="mt-4 space-y-3 rounded border border-border-strong bg-bg-surface p-4 text-content-primary">
-            <p className="text-sm font-semibold">
-              Are you sure? This action cannot be undone.
-            </p>
+            <p className="text-sm font-semibold">Are you sure? This action cannot be undone.</p>
             <div className="flex flex-wrap gap-3">
               <button
                 type="button"

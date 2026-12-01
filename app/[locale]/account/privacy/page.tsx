@@ -6,7 +6,8 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: 'Privacy & Data Controls',
-    description: 'Review collected data, manage granular consent, export data, or delete your account.',
+    description:
+      'Review collected data, manage granular consent, export data, or delete your account.',
   };
 }
 

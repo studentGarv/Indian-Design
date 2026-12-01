@@ -4,13 +4,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import { z } from 'zod';
 import { NextRequest } from 'next/server';
-import {
-  FormField,
-  FormStepper,
-  ErrorSummary,
-  OfflineBanner,
-  MultiStepController,
-} from './index';
+import { FormField, FormStepper, ErrorSummary, OfflineBanner, MultiStepController } from './index';
 import {
   saveDraftLocal,
   loadDraftLocal,
@@ -49,9 +43,7 @@ describe('Stage 7 Form System', () => {
       </FormStepper>
     );
 
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Step 2 of 2: Contact Info'
-    );
+    expect(screen.getByRole('status')).toHaveTextContent('Step 2 of 2: Contact Info');
     expect(await axe(container)).toHaveNoViolations();
 
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
@@ -65,17 +57,16 @@ describe('Stage 7 Form System', () => {
     const { container } = render(
       <ErrorSummary
         submitAttempt={1}
-        errors={[
-          { fieldId: 'email', label: 'Email', message: 'Email address is required' },
-        ]}
+        errors={[{ fieldId: 'email', label: 'Email', message: 'Email address is required' }]}
       />
     );
 
     const summary = screen.getByRole('alert');
     expect(summary).toHaveFocus();
-    expect(
-      screen.getByRole('link', { name: /Email: Email address is required/i })
-    ).toHaveAttribute('href', '#email');
+    expect(screen.getByRole('link', { name: /Email: Email address is required/i })).toHaveAttribute(
+      'href',
+      '#email'
+    );
 
     expect(await axe(container)).toHaveNoViolations();
   });

@@ -81,11 +81,13 @@ export function Card(props: CardProps): React.ReactElement {
       <article className={baseClasses}>
         <div className="mb-3">
           <Heading className="text-lg font-semibold text-content-primary">{title}</Heading>
-          {description && (
-            <p className="mt-1 text-sm text-content-secondary">{description}</p>
-          )}
+          {description && <p className="mt-1 text-sm text-content-secondary">{description}</p>}
         </div>
-        <PricingBlock data={props.pricing} locale={props.locale} className="border-0 p-0 shadow-0" />
+        <PricingBlock
+          data={props.pricing}
+          locale={props.locale}
+          className="border-0 p-0 shadow-0"
+        />
       </article>
     );
   }
@@ -101,9 +103,7 @@ export function Card(props: CardProps): React.ReactElement {
             )}
           </div>
           <Heading className="text-lg font-semibold text-content-primary">{title}</Heading>
-          {description && (
-            <p className="text-sm text-content-secondary">{description}</p>
-          )}
+          {description && <p className="text-sm text-content-secondary">{description}</p>}
         </div>
       </article>
     );
@@ -132,14 +132,10 @@ export function Card(props: CardProps): React.ReactElement {
               title
             )}
           </Heading>
-          {description && (
-            <p className="text-sm text-content-secondary">{description}</p>
-          )}
+          {description && <p className="text-sm text-content-secondary">{description}</p>}
         </div>
         {props.referenceId && (
-          <p className="mt-3 font-mono text-xs text-content-secondary">
-            Ref: {props.referenceId}
-          </p>
+          <p className="mt-3 font-mono text-xs text-content-secondary">Ref: {props.referenceId}</p>
         )}
       </article>
     );
@@ -164,9 +160,7 @@ export function Card(props: CardProps): React.ReactElement {
               title
             )}
           </Heading>
-          {description && (
-            <p className="text-sm text-content-secondary">{description}</p>
-          )}
+          {description && <p className="text-sm text-content-secondary">{description}</p>}
           {props.outcomeText && (
             <p className="text-xs font-medium text-primary-700">{props.outcomeText}</p>
           )}
@@ -240,13 +234,9 @@ export function Card(props: CardProps): React.ReactElement {
             title
           )}
         </Heading>
-        {description && (
-          <p className="text-sm text-content-secondary">{description}</p>
-        )}
+        {description && <p className="text-sm text-content-secondary">{description}</p>}
       </div>
-      {props.meta && (
-        <p className="mt-3 text-xs text-content-secondary">{props.meta}</p>
-      )}
+      {props.meta && <p className="mt-3 text-xs text-content-secondary">{props.meta}</p>}
     </article>
   );
 }

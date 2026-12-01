@@ -2,23 +2,20 @@ import { useEffect, RefObject } from 'react';
 
 /**
  * useFocusTrap
- * 
+ *
  * Traps focus within a container element when enabled, cycling through
  * focusable elements with Tab/Shift+Tab. Used by Dialog, Sheet, and mobile menu.
- * 
+ *
  * @param containerRef - React ref to the container element
  * @param enabled - Whether the focus trap is active
- * 
+ *
  * @example
  * ```tsx
  * const dialogRef = useRef<HTMLDivElement>(null);
  * useFocusTrap(dialogRef, isOpen);
  * ```
  */
-export function useFocusTrap(
-  containerRef: RefObject<HTMLElement>,
-  enabled: boolean
-): void {
+export function useFocusTrap(containerRef: RefObject<HTMLElement>, enabled: boolean): void {
   useEffect(() => {
     if (!enabled || !containerRef.current) {
       return;

@@ -13,11 +13,7 @@ const getDraftKey = (formId: string): string => `draft-${formId}`;
  * Saves non-sensitive form draft fields to sessionStorage for guest users.
  * Automatically clears when the browser tab/session closes.
  */
-export function saveDraftLocal(
-  formId: string,
-  data: Record<string, unknown>,
-  step = 0
-): void {
+export function saveDraftLocal(formId: string, data: Record<string, unknown>, step = 0): void {
   if (typeof window === 'undefined' || !window.sessionStorage) {
     return;
   }
@@ -57,10 +53,7 @@ export function loadDraftLocal(formId: string): LocalFormDraft | null {
       formId,
       data: filterForClientPersistence(parsed.data),
       step: typeof parsed.step === 'number' ? parsed.step : 0,
-      updatedAt:
-        typeof parsed.updatedAt === 'string'
-          ? parsed.updatedAt
-          : new Date().toISOString(),
+      updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString(),
     };
   } catch {
     return null;

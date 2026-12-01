@@ -24,7 +24,8 @@ export default function GlobalError({
               Something went wrong on our end
             </h1>
             <p className="mt-3 text-base text-content-secondary">
-              An unexpected application error occurred. You can try reloading or return to the home page.
+              An unexpected application error occurred. You can try reloading or return to the home
+              page.
             </p>
             {error?.digest ? (
               <p className="mt-2 text-sm text-content-secondary">

@@ -5,10 +5,6 @@
  * This file exists only to satisfy Next.js App Router requirements
  * The middleware handles redirecting to the appropriate locale
  */
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return children;
 }

@@ -3,8 +3,7 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils/cn';
 
-export interface TextareaProps
-  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: React.ReactNode;
   helpText?: React.ReactNode;
   error?: string;
@@ -58,8 +57,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       (el: HTMLTextAreaElement | null) => {
         if (!autoResize || !el) return;
         el.style.height = 'auto';
-        const lineHeight =
-          parseFloat(getComputedStyle(el).lineHeight || '24') || 24;
+        const lineHeight = parseFloat(getComputedStyle(el).lineHeight || '24') || 24;
         const maxHeight = lineHeight * maxRows;
         el.style.height = `${Math.min(el.scrollHeight, maxHeight)}px`;
       },
@@ -92,10 +90,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="flex w-full flex-col gap-1.5">
         {label && (
-          <label
-            htmlFor={textareaId}
-            className="text-sm font-medium text-content-primary"
-          >
+          <label htmlFor={textareaId} className="text-sm font-medium text-content-primary">
             {label}
           </label>
         )}
@@ -127,9 +122,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         />
         {(helpText || showCharCount) && (
           <div className="flex items-center justify-between gap-2 text-xs text-content-secondary">
-            <div>
-              {helpText && <span id={helpId}>{helpText}</span>}
-            </div>
+            <div>{helpText && <span id={helpId}>{helpText}</span>}</div>
             {showCharCount && (
               <span id={countId} aria-live="polite" className="tabular-nums">
                 {maxLength !== undefined
@@ -140,11 +133,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           </div>
         )}
         {error && (
-          <p
-            id={errorId}
-            role="alert"
-            className="text-xs font-medium text-error-fg"
-          >
+          <p id={errorId} role="alert" className="text-xs font-medium text-error-fg">
             {error}
           </p>
         )}

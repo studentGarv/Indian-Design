@@ -3,13 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
-export function RecoverAccessClient({
-  locale,
-  returnUrl,
-}: {
-  locale: string;
-  returnUrl: string;
-}) {
+export function RecoverAccessClient({ locale, returnUrl }: { locale: string; returnUrl: string }) {
   const [step, setStep] = useState<'identify' | 'reset' | 'done'>('identify');
   const [channel, setChannel] = useState<'email' | 'phone'>('email');
   const [contact, setContact] = useState('');
@@ -33,7 +27,8 @@ export function RecoverAccessClient({
       <div role="status" className="space-y-4 rounded-md bg-success-bg p-5 text-success-fg">
         <h2 className="text-lg font-semibold">Password reset successful</h2>
         <p className="text-sm">
-          Your account access has been restored. You can now sign in and return to your previous page.
+          Your account access has been restored. You can now sign in and return to your previous
+          page.
         </p>
         <Link
           href={`/${locale}/sign-in?returnUrl=${encodeURIComponent(returnUrl)}`}
@@ -49,10 +44,14 @@ export function RecoverAccessClient({
     return (
       <form onSubmit={handleReset} className="space-y-4">
         <p className="text-sm text-content-secondary">
-          Identity verified for <strong>{contact}</strong>. Choose a new password (minimum 8 characters).
+          Identity verified for <strong>{contact}</strong>. Choose a new password (minimum 8
+          characters).
         </p>
         <div>
-          <label htmlFor="recover-new-password" className="block text-sm font-medium text-content-primary">
+          <label
+            htmlFor="recover-new-password"
+            className="block text-sm font-medium text-content-primary"
+          >
             New password
           </label>
           <div className="mt-1 flex gap-2">
@@ -90,9 +89,7 @@ export function RecoverAccessClient({
   return (
     <form onSubmit={handleIdentify} className="space-y-4">
       <fieldset>
-        <legend className="text-sm font-medium text-content-primary">
-          Verification method
-        </legend>
+        <legend className="text-sm font-medium text-content-primary">Verification method</legend>
         <div className="mt-2 flex gap-4 text-sm">
           <label className="flex items-center gap-2">
             <input

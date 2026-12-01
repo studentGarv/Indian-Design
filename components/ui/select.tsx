@@ -37,10 +37,7 @@ export interface SelectProps {
   'aria-invalid'?: boolean | 'true' | 'false';
 }
 
-export const Select = React.forwardRef<
-  HTMLSelectElement | HTMLButtonElement,
-  SelectProps
->(
+export const Select = React.forwardRef<HTMLSelectElement | HTMLButtonElement, SelectProps>(
   (
     {
       options,
@@ -65,9 +62,7 @@ export const Select = React.forwardRef<
     ref
   ) => {
     const [open, setOpen] = React.useState(false);
-    const [internalValue, setInternalValue] = React.useState<string>(
-      defaultValue ?? ''
-    );
+    const [internalValue, setInternalValue] = React.useState<string>(defaultValue ?? '');
     const listboxId = React.useId();
 
     const isControlled = value !== undefined;
@@ -88,7 +83,7 @@ export const Select = React.forwardRef<
             id={id}
             name={name}
             value={isControlled ? currentValue : undefined}
-            defaultValue={!isControlled ? defaultValue ?? '' : undefined}
+            defaultValue={!isControlled ? (defaultValue ?? '') : undefined}
             disabled={disabled}
             required={required}
             aria-label={ariaLabel}
@@ -118,11 +113,7 @@ export const Select = React.forwardRef<
               </option>
             )}
             {options.map((option) => (
-              <option
-                key={option.value}
-                value={option.value}
-                disabled={option.disabled}
-              >
+              <option key={option.value} value={option.value} disabled={option.disabled}>
                 {option.label}
               </option>
             ))}
@@ -139,9 +130,7 @@ export const Select = React.forwardRef<
 
     return (
       <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
-        {name && (
-          <input type="hidden" name={name} value={currentValue} />
-        )}
+        {name && <input type="hidden" name={name} value={currentValue} />}
         <PopoverPrimitive.Trigger asChild>
           <button
             ref={ref as React.Ref<HTMLButtonElement>}
@@ -168,9 +157,7 @@ export const Select = React.forwardRef<
               className
             )}
           >
-            <span className="truncate">
-              {selectedOption ? selectedOption.label : placeholder}
-            </span>
+            <span className="truncate">{selectedOption ? selectedOption.label : placeholder}</span>
             <ChevronDown
               className="h-icon-md w-icon-md shrink-0 text-content-secondary"
               aria-hidden="true"
@@ -202,11 +189,7 @@ export const Select = React.forwardRef<
                   )}
                 />
               </div>
-              <Command.List
-                id={listboxId}
-                role="listbox"
-                className="max-h-60 overflow-y-auto py-1"
-              >
+              <Command.List id={listboxId} role="listbox" className="max-h-60 overflow-y-auto py-1">
                 <Command.Empty className="px-3 py-4 text-center text-sm text-content-secondary">
                   {emptyText}
                 </Command.Empty>

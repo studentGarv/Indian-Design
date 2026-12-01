@@ -3,11 +3,7 @@
 import * as React from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
-import {
-  useFocusTrap,
-  useReturnFocus,
-  LiveRegion,
-} from '@/lib/accessibility';
+import { useFocusTrap, useReturnFocus, LiveRegion } from '@/lib/accessibility';
 
 export interface DialogProps {
   open?: boolean;
@@ -148,17 +144,11 @@ export function Dialog({
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-1">
-                <h2
-                  id={titleId}
-                  className="text-lg font-semibold text-content-primary"
-                >
+                <h2 id={titleId} className="text-lg font-semibold text-content-primary">
                   {title}
                 </h2>
                 {description && (
-                  <p
-                    id={descriptionId}
-                    className="text-sm text-content-secondary"
-                  >
+                  <p id={descriptionId} className="text-sm text-content-secondary">
                     {description}
                   </p>
                 )}

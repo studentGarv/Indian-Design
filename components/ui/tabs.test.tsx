@@ -58,9 +58,7 @@ describe('Tabs', () => {
       content: `Content for category ${i + 1}`,
     }));
 
-    const { container } = render(
-      <Tabs items={items} mobileSelectLabel="Choose category" />
-    );
+    const { container } = render(<Tabs items={items} mobileSelectLabel="Choose category" />);
 
     const selectFallback = screen.getByLabelText('Choose category');
     expect(selectFallback.tagName).toBe('SELECT');

@@ -12,11 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function AccountOverviewPage({
-  params,
-}: {
-  params: { locale: string };
-}) {
+export default async function AccountOverviewPage({ params }: { params: { locale: string } }) {
   const { locale } = params;
   const session = await getVerifiedSession();
   const cases = session ? listSupportCasesForUser(session.userId) : [];
@@ -30,12 +26,18 @@ export default async function AccountOverviewPage({
         </p>
       </header>
 
-      <section aria-labelledby="recent-records-heading" className="rounded-lg border border-border-default bg-bg-surface p-6">
+      <section
+        aria-labelledby="recent-records-heading"
+        className="rounded-lg border border-border-default bg-bg-surface p-6"
+      >
         <div className="flex items-center justify-between">
           <h2 id="recent-records-heading" className="text-lg font-semibold text-content-primary">
             Recent activity
           </h2>
-          <Link href={`/${locale}/account/activity`} className="text-sm font-medium text-link underline">
+          <Link
+            href={`/${locale}/account/activity`}
+            className="text-sm font-medium text-link underline"
+          >
             View all activity
           </Link>
         </div>
@@ -61,12 +63,18 @@ export default async function AccountOverviewPage({
         </ul>
       </section>
 
-      <section aria-labelledby="overview-support-heading" className="rounded-lg border border-border-default bg-bg-surface p-6">
+      <section
+        aria-labelledby="overview-support-heading"
+        className="rounded-lg border border-border-default bg-bg-surface p-6"
+      >
         <div className="flex items-center justify-between">
           <h2 id="overview-support-heading" className="text-lg font-semibold text-content-primary">
             Support cases ({cases.length})
           </h2>
-          <Link href={`/${locale}/account/support`} className="text-sm font-medium text-link underline">
+          <Link
+            href={`/${locale}/account/support`}
+            className="text-sm font-medium text-link underline"
+          >
             Manage support cases
           </Link>
         </div>

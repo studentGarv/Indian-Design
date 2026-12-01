@@ -1,10 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getVerifiedSession } from '@/lib/auth/session';
-import {
-  createSupportCase,
-  listSupportCasesForUser,
-} from '@/lib/support/store';
+import { createSupportCase, listSupportCasesForUser } from '@/lib/support/store';
 
 const createCaseSchema = z.object({
   subject: z.string().trim().min(3).max(160),
@@ -57,8 +54,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { subject, description, channel, consentToShareContext, context } =
-    parsed.data;
+  const { subject, description, channel, consentToShareContext, context } = parsed.data;
 
   // Task context is attached ONLY when explicit user consent is true
   const created = createSupportCase({

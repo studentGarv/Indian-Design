@@ -36,13 +36,7 @@ describe('Select', () => {
   it('selects an option in native mode and fires onValueChange', async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    render(
-      <Select
-        aria-label="State"
-        options={sampleOptions}
-        onValueChange={onValueChange}
-      />
-    );
+    render(<Select aria-label="State" options={sampleOptions} onValueChange={onValueChange} />);
     const select = screen.getByLabelText('State');
     await user.selectOptions(select, 'ka');
     expect(select).toHaveValue('ka');
@@ -90,12 +84,7 @@ describe('Select', () => {
   it('closes searchable popover on Escape key', async () => {
     const user = userEvent.setup();
     render(
-      <Select
-        searchable
-        aria-label="State"
-        options={sampleOptions}
-        placeholder="Choose state"
-      />
+      <Select searchable aria-label="State" options={sampleOptions} placeholder="Choose state" />
     );
     const trigger = screen.getByRole('combobox', { name: 'State' });
     await user.click(trigger);
@@ -106,9 +95,7 @@ describe('Select', () => {
   });
 
   it('contains zero raw hex values in rendered innerHTML', () => {
-    const { container } = render(
-      <Select aria-label="State" options={sampleOptions} />
-    );
+    const { container } = render(<Select aria-label="State" options={sampleOptions} />);
     expect(container.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
   });
 });

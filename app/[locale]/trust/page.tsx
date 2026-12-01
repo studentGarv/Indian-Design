@@ -12,11 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function TrustPage({
-  params,
-}: {
-  params: { locale: string };
-}) {
+export default async function TrustPage({ params }: { params: { locale: string } }) {
   const { locale } = params;
   setRequestLocale(locale);
   const tTrust = await getTranslations('trust');
@@ -28,7 +24,8 @@ export default async function TrustPage({
           Trust, Verification &amp; Data Governance
         </h1>
         <p className="mt-2 text-base text-content-secondary">
-          Clear, verifiable information about who operates this service, how your data is protected, and how to raise a complaint.
+          Clear, verifiable information about who operates this service, how your data is protected,
+          and how to raise a complaint.
         </p>
       </header>
 
@@ -75,9 +72,18 @@ export default async function TrustPage({
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-content-secondary">
             <li>We collect only the details required to process your chosen service.</li>
-            <li>Sensitive fields (passwords, OTPs, identity numbers, payment details) are never saved in browser storage.</li>
-            <li>Marketing notifications are strictly opt-in, never pre-checked, and separate from service alerts.</li>
-            <li>You can export or permanently delete your account data at any time from Account Privacy.</li>
+            <li>
+              Sensitive fields (passwords, OTPs, identity numbers, payment details) are never saved
+              in browser storage.
+            </li>
+            <li>
+              Marketing notifications are strictly opt-in, never pre-checked, and separate from
+              service alerts.
+            </li>
+            <li>
+              You can export or permanently delete your account data at any time from Account
+              Privacy.
+            </li>
           </ul>
         </section>
 
@@ -90,10 +96,14 @@ export default async function TrustPage({
             Fees, Eligibility &amp; Terms
           </h2>
           <p className="mt-2 text-sm text-content-secondary">
-            Every service displays its total fee (in INR), eligibility rules, and processing limitations before your final confirmation step.
+            Every service displays its total fee (in INR), eligibility rules, and processing
+            limitations before your final confirmation step.
           </p>
           <div className="mt-3">
-            <Link href={`/${locale}/fee-schedule`} className="text-sm font-medium text-link underline">
+            <Link
+              href={`/${locale}/fee-schedule`}
+              className="text-sm font-medium text-link underline"
+            >
               View complete fee schedule
             </Link>
           </div>
@@ -108,9 +118,18 @@ export default async function TrustPage({
             Security Posture &amp; Service Status
           </h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-content-secondary">
-            <li>HTTP-only, SameSite=Strict session cookies with server-side verification on every account request.</li>
-            <li>Strict Content Security Policy, frame protection, and no-store caching on all account routes.</li>
-            <li>Live service health monitoring available at <span className="font-mono">/api/health</span>.</li>
+            <li>
+              HTTP-only, SameSite=Strict session cookies with server-side verification on every
+              account request.
+            </li>
+            <li>
+              Strict Content Security Policy, frame protection, and no-store caching on all account
+              routes.
+            </li>
+            <li>
+              Live service health monitoring available at{' '}
+              <span className="font-mono">/api/health</span>.
+            </li>
           </ul>
         </section>
 
@@ -123,7 +142,8 @@ export default async function TrustPage({
             Complaint &amp; Grievance Redressal
           </h2>
           <p className="mt-2 text-sm text-content-secondary">
-            If you encounter an issue, overcharge, or accessibility barrier, you receive a trackable reference number at first contact.
+            If you encounter an issue, overcharge, or accessibility barrier, you receive a trackable
+            reference number at first contact.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link

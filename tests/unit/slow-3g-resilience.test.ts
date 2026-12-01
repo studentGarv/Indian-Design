@@ -78,9 +78,7 @@ describe('Slow-3G Network Resilience', () => {
   });
 
   it('does not retry 4xx client validation errors', async () => {
-    const mockFetcher = vi.fn(() =>
-      Promise.resolve(new Response('Bad Request', { status: 400 }))
-    );
+    const mockFetcher = vi.fn(() => Promise.resolve(new Response('Bad Request', { status: 400 })));
 
     const res = await fetchWithTimeoutAndRetry(mockFetcher, {
       timeoutMs: 100,

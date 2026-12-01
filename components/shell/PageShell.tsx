@@ -3,7 +3,11 @@
 import React, { useEffect } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { SkipToContentLink } from '@/lib/accessibility';
-import { getHeaderVariant, shouldShowMobileNav, type HeaderVariant } from '@/lib/utils/getHeaderVariant';
+import {
+  getHeaderVariant,
+  shouldShowMobileNav,
+  type HeaderVariant,
+} from '@/lib/utils/getHeaderVariant';
 import { registerStickyRegion, unregisterStickyRegion } from '@/lib/layout/StickyRegion';
 import { Header } from './Header';
 import { Footer } from './Footer';
@@ -123,11 +127,7 @@ export function PageShell({
       <main
         id="main-content"
         tabIndex={-1}
-        className={cn(
-          'flex-1 focus:outline-none',
-          showMobileNav && 'pb-20 lg:pb-0',
-          mainClassName
-        )}
+        className={cn('flex-1 focus:outline-none', showMobileNav && 'pb-20 lg:pb-0', mainClassName)}
       >
         {children}
       </main>
@@ -141,11 +141,7 @@ export function PageShell({
       />
 
       {showMobileNav && (
-        <MobileNav
-          items={navItems}
-          currentPath={currentPath}
-          className="lg:hidden"
-        />
+        <MobileNav items={navItems} currentPath={currentPath} className="lg:hidden" />
       )}
     </div>
   );

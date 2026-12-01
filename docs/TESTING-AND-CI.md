@@ -4,15 +4,15 @@ This document describes the quality assurance, automated testing, performance bu
 
 ## 1. Test Suites & Commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm test` | Run all Vitest unit, property-based, and component a11y tests |
-| `npm run test:coverage` | Run Vitest with V8 coverage thresholds (80% statements/functions/lines, 75% branches) |
-| `npm run test:properties` | Run all 12 `fast-check` property-based test suites |
-| `npm run test:a11y` | Run `jest-axe` and keyboard navigation tests under `tests/a11y/` |
-| `npm run test:e2e` | Run Playwright E2E, slow-3G, pseudo-locale, and `@axe-core/playwright` suites |
-| `npm run analyze:check` | Enforce per-route (180 KB gzip) and per-chunk (120 KB gzip) JS budgets on `.next/` |
-| `npm run lhci` | Run Lighthouse CI mobile audits against `lighthouserc.json` budgets |
+| Command                   | Purpose                                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------- |
+| `npm test`                | Run all Vitest unit, property-based, and component a11y tests                         |
+| `npm run test:coverage`   | Run Vitest with V8 coverage thresholds (80% statements/functions/lines, 75% branches) |
+| `npm run test:properties` | Run all 12 `fast-check` property-based test suites                                    |
+| `npm run test:a11y`       | Run `jest-axe` and keyboard navigation tests under `tests/a11y/`                      |
+| `npm run test:e2e`        | Run Playwright E2E, slow-3G, pseudo-locale, and `@axe-core/playwright` suites         |
+| `npm run analyze:check`   | Enforce per-route (180 KB gzip) and per-chunk (120 KB gzip) JS budgets on `.next/`    |
+| `npm run lhci`            | Run Lighthouse CI mobile audits against `lighthouserc.json` budgets                   |
 
 ## 2. Property-Based Tests (12 Invariants)
 
@@ -42,6 +42,7 @@ All 12 properties run 100+ `fast-check` iterations per test:
 ## 4. CI Pipeline & Budgets
 
 `.github/workflows/ci.yml` runs five gates:
+
 1. `lint-and-typecheck`: ESLint, `tsc --noEmit`, Prettier check.
 2. `unit-and-coverage`: Vitest with 80/75/80/80 coverage thresholds.
 3. `build-and-bundle-gate`: `next build` + `scripts/check-bundle-budget.ts`.

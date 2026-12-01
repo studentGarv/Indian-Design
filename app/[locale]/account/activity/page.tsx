@@ -48,11 +48,21 @@ export default function AccountActivityPage() {
           <caption className="sr-only">Account activity and application records</caption>
           <thead className="border-b border-border-default bg-bg-surface-subtle text-xs uppercase text-content-secondary">
             <tr>
-              <th scope="col" className="px-4 py-3 font-semibold">Reference</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Service</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Date</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Fee</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Status</th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Reference
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Service
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Date
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Fee
+              </th>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                Status
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border-default">

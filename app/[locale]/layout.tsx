@@ -3,14 +3,17 @@ import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { Noto_Sans } from 'next/font/google';
-import { ThemeProvider } from '@/components/theme-provider';
-import { Toaster } from 'sonner';
 import {
-  supportedLocales,
-  localeMetadata,
-  type SupportedLocale,
-} from '@/lib/i18n/config';
+  Noto_Sans,
+  Noto_Sans_Bengali,
+  Noto_Sans_Devanagari,
+  Noto_Sans_Tamil,
+  Noto_Serif,
+} from 'next/font/google';
+import { ThemeProvider } from '@/components/theme-provider';
+import { getThemeScript } from '@/components/theme-script';
+import { Toaster } from 'sonner';
+import { supportedLocales, localeMetadata, type SupportedLocale } from '@/lib/i18n/config';
 import '@/styles/globals.css';
 
 /**
@@ -25,6 +28,37 @@ const notoSans = Noto_Sans({
   weight: ['400', '500', '600', '700'],
   variable: '--font-noto-sans',
   display: 'swap',
+});
+
+const notoSerif = Noto_Serif({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-editorial',
+  display: 'swap',
+});
+
+const notoSansDevanagari = Noto_Sans_Devanagari({
+  subsets: ['devanagari'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-devanagari',
+  display: 'swap',
+  preload: false,
+});
+
+const notoSansBengali = Noto_Sans_Bengali({
+  subsets: ['bengali'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-bengali',
+  display: 'swap',
+  preload: false,
+});
+
+const notoSansTamil = Noto_Sans_Tamil({
+  subsets: ['tamil'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-tamil',
+  display: 'swap',
+  preload: false,
 });
 
 /**
@@ -47,19 +81,19 @@ export async function generateMetadata({
   params: { locale: string };
 }): Promise<Metadata> {
   const { locale } = params;
-  
+
   // Validate locale
   if (!supportedLocales.includes(locale as SupportedLocale)) {
     notFound();
   }
-  
+
   return {
     title: {
-      template: '%s | Indian Context Website',
-      default: 'Indian Context Website',
+      template: '%s | Indian Design Scaffold',
+      default: 'Indian Design Scaffold',
     },
     description:
-      'Evidence-based website framework for Indian digital contexts with multilingual support',
+      'An adaptable design scaffold for building inclusive Indian digital products.',
     metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'),
     alternates: {
       languages: supportedLocales.reduce(
@@ -102,7 +136,7 @@ export default async function LocaleLayout({
 
   // Get locale metadata for direction and other attributes
   const metadata = localeMetadata[locale as SupportedLocale];
-  
+
   // Load messages for the current locale
   const messages = await getMessages();
 
@@ -111,10 +145,25 @@ export default async function LocaleLayout({
       lang={locale}
       dir={metadata.direction}
       suppressHydrationWarning
-      className={notoSans.variable}
+      className={[
+        notoSans.variable,
+        notoSerif.variable,
+        notoSansDevanagari.variable,
+        notoSansBengali.variable,
+        notoSansTamil.variable,
+      ].join(' ')}
     >
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: getThemeScript() }} />
+      </head>
       <body>
-        <ThemeProvider>
+        <ThemeProvider
+          defaultTheme="system"
+          defaultStyle="balanced"
+          defaultDensity="comfortable"
+          defaultFestival="auto"
+        >
           <NextIntlClientProvider locale={locale} messages={messages}>
             {children}
             <Toaster position="top-right" />

@@ -1,9 +1,9 @@
 /**
  * Accessibility Utilities
- * 
+ *
  * Reusable accessibility hooks and components for focus management,
  * screen reader announcements, and keyboard navigation.
- * 
+ *
  * These utilities are shared by Dialog, Sheet, mobile menu, and other
  * interactive components to ensure consistent WCAG 2.2 Level AA compliance.
  */

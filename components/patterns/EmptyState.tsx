@@ -45,9 +45,7 @@ export function EmptyState({
       <h2 className="text-lg font-semibold text-content-primary">{title}</h2>
 
       {description && (
-        <p className="mt-2 max-w-reading text-sm text-content-secondary">
-          {description}
-        </p>
+        <p className="mt-2 max-w-reading text-sm text-content-secondary">{description}</p>
       )}
 
       {children && <div className="mt-4 w-full max-w-reading">{children}</div>}

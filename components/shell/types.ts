@@ -15,7 +15,10 @@ export interface NavItem {
   /** Target route href */
   href: string;
   /** Optional supplemental icon component */
-  icon?: React.ComponentType<{ className?: string; 'aria-hidden'?: React.AriaAttributes['aria-hidden'] }>;
+  icon?: React.ComponentType<{
+    className?: string;
+    'aria-hidden'?: React.AriaAttributes['aria-hidden'];
+  }>;
   /** Optional accessible label override */
   ariaLabel?: string;
   /** Optional disclosure sub-menu items */

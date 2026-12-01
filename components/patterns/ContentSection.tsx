@@ -27,10 +27,7 @@ export function ContentSection({
   const Heading = headingLevel;
 
   return (
-    <section
-      aria-labelledby={headingId}
-      className={cn('space-y-4 py-6', className)}
-    >
+    <section aria-labelledby={headingId} className={cn('space-y-4 py-6', className)}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-reading space-y-1">
           {eyebrow && (
@@ -38,15 +35,10 @@ export function ContentSection({
               {eyebrow}
             </p>
           )}
-          <Heading
-            id={headingId}
-            className="text-xl font-bold text-content-primary sm:text-2xl"
-          >
+          <Heading id={headingId} className="text-xl font-bold text-content-primary sm:text-2xl">
             {title}
           </Heading>
-          {description && (
-            <p className="text-base text-content-secondary">{description}</p>
-          )}
+          {description && <p className="text-base text-content-secondary">{description}</p>}
         </div>
         {action && <div className="shrink-0">{action}</div>}
       </div>

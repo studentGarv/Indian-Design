@@ -59,12 +59,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  const draft = saveServerDraft(
-    userId,
-    parsed.data.formId,
-    parsed.data.data,
-    parsed.data.step
-  );
+  const draft = saveServerDraft(userId, parsed.data.formId, parsed.data.data, parsed.data.step);
 
   return NextResponse.json({ draft }, { status: 201 });
 }

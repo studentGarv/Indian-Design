@@ -122,7 +122,13 @@ describe('Stage 6 Pattern Components', () => {
         hasSearched
         results={[
           { id: '1', title: 'Public Service', type: 'task', href: '/tasks/1' },
-          { id: '2', title: 'Private Account Record', type: 'account', href: '/account/1', scope: 'account' },
+          {
+            id: '2',
+            title: 'Private Account Record',
+            type: 'account',
+            href: '/account/1',
+            scope: 'account',
+          },
         ]}
         onSearch={onSearch}
         voiceEnabled
@@ -159,8 +165,20 @@ describe('Stage 6 Pattern Components', () => {
     const { container } = render(
       <div>
         <Card variant="content" title="Guide" description="Read guide" href="/guide" />
-        <Card variant="task" title="Apply" description="Start task" actionLabel="Start" href="/apply" />
-        <Card variant="record" title="Receipt #1" status="success" statusLabel="Approved" href="/r/1" />
+        <Card
+          variant="task"
+          title="Apply"
+          description="Start task"
+          actionLabel="Start"
+          href="/apply"
+        />
+        <Card
+          variant="record"
+          title="Receipt #1"
+          status="success"
+          statusLabel="Approved"
+          href="/r/1"
+        />
         <Card variant="status" title="Server Status" status="warning" statusLabel="Degraded" />
         <Card
           variant="pricing"
@@ -192,9 +210,7 @@ describe('Stage 6 Pattern Components', () => {
           <p>Section body</p>
         </ContentSection>
         <FAQAccordion
-          items={[
-            { id: 'q1', question: 'How long does it take?', answer: '3 working days.' },
-          ]}
+          items={[{ id: 'q1', question: 'How long does it take?', answer: '3 working days.' }]}
         />
       </div>
     );

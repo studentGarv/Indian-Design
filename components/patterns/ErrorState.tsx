@@ -53,9 +53,7 @@ export function ErrorState({
           {referenceNumber && (
             <p className="mt-2 text-xs text-content-secondary">
               Reference number:{' '}
-              <span className="font-mono font-medium text-content-primary">
-                {referenceNumber}
-              </span>
+              <span className="font-mono font-medium text-content-primary">{referenceNumber}</span>
             </p>
           )}
 

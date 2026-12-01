@@ -28,16 +28,12 @@ export const RadioGroup = React.forwardRef<
   ) => {
     const errorId = React.useId();
     const describedBy =
-      [ariaDescribedBy, error ? errorId : undefined]
-        .filter(Boolean)
-        .join(' ') || undefined;
+      [ariaDescribedBy, error ? errorId : undefined].filter(Boolean).join(' ') || undefined;
 
     return (
       <fieldset className={cn('flex flex-col gap-2 border-0 p-0 m-0', className)}>
         {legend && (
-          <legend className="text-sm font-semibold text-content-primary mb-1">
-            {legend}
-          </legend>
+          <legend className="text-sm font-semibold text-content-primary mb-1">{legend}</legend>
         )}
         <RadioGroupPrimitive.Root
           ref={ref}
@@ -49,11 +45,7 @@ export const RadioGroup = React.forwardRef<
           {children}
         </RadioGroupPrimitive.Root>
         {error && (
-          <p
-            id={errorId}
-            role="alert"
-            className="text-xs font-medium text-error-fg mt-1"
-          >
+          <p id={errorId} role="alert" className="text-xs font-medium text-error-fg mt-1">
             {error}
           </p>
         )}

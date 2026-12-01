@@ -66,7 +66,10 @@ export function SearchClient({
         {/* Progressive filter options */}
         <div className="flex flex-wrap gap-4">
           <div>
-            <label htmlFor="search-type-filter" className="mr-2 text-sm font-medium text-content-secondary">
+            <label
+              htmlFor="search-type-filter"
+              className="mr-2 text-sm font-medium text-content-secondary"
+            >
               Result type:
             </label>
             <select
@@ -84,7 +87,10 @@ export function SearchClient({
           </div>
 
           <div>
-            <label htmlFor="search-lang-filter" className="mr-2 text-sm font-medium text-content-secondary">
+            <label
+              htmlFor="search-lang-filter"
+              className="mr-2 text-sm font-medium text-content-secondary"
+            >
               Content language:
             </label>
             <select

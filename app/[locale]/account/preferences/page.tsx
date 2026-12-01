@@ -10,11 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function AccountPreferencesPage({
-  params,
-}: {
-  params: { locale: string };
-}) {
+export default function AccountPreferencesPage({ params }: { params: { locale: string } }) {
   return (
     <div className="space-y-6">
       <header>

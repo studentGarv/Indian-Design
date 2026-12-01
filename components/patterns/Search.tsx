@@ -142,14 +142,10 @@ export function Search({
 
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setActiveIndex((prev) =>
-        prev < filteredSuggestions.length - 1 ? prev + 1 : 0
-      );
+      setActiveIndex((prev) => (prev < filteredSuggestions.length - 1 ? prev + 1 : 0));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setActiveIndex((prev) =>
-        prev > 0 ? prev - 1 : filteredSuggestions.length - 1
-      );
+      setActiveIndex((prev) => (prev > 0 ? prev - 1 : filteredSuggestions.length - 1));
     } else if (e.key === 'Enter' && activeIndex >= 0) {
       e.preventDefault();
       const selected = filteredSuggestions[activeIndex];
@@ -168,14 +164,17 @@ export function Search({
 
   const startVoiceInput = () => {
     setVoiceError(null);
-    const win = typeof window !== 'undefined' ? (window as unknown as Record<string, unknown>) : null;
+    const win =
+      typeof window !== 'undefined' ? (window as unknown as Record<string, unknown>) : null;
     const SpeechRecognitionCtor =
       win &&
       ((win.SpeechRecognition as new () => SpeechRecognitionLike) ||
         (win.webkitSpeechRecognition as new () => SpeechRecognitionLike));
 
     if (!SpeechRecognitionCtor) {
-      setVoiceError('Voice input is not supported in this browser. Please type your search instead.');
+      setVoiceError(
+        'Voice input is not supported in this browser. Please type your search instead.'
+      );
       return;
     }
 
@@ -330,9 +329,7 @@ export function Search({
               >
                 <span>{suggestion.label}</span>
                 {suggestion.category && (
-                  <span className="text-xs text-content-secondary">
-                    {suggestion.category}
-                  </span>
+                  <span className="text-xs text-content-secondary">{suggestion.category}</span>
                 )}
               </li>
             ))}
@@ -351,7 +348,10 @@ export function Search({
 
       {voiceTranscript !== null && (
         <div className="rounded-md border border-border-default bg-bg-surface-subtle p-3 text-sm">
-          <label htmlFor={`${inputId}-transcript`} className="block font-medium text-content-primary">
+          <label
+            htmlFor={`${inputId}-transcript`}
+            className="block font-medium text-content-primary"
+          >
             Voice transcript (editable)
           </label>
           <input

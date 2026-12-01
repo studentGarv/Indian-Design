@@ -63,14 +63,17 @@ describe('Layout Primitives', () => {
       ['lg', 'max-w-container-lg'],
       ['xl', 'max-w-container-xl'],
       ['reading', 'max-w-reading'],
-    ] as const)('applies %s token max-width class %s and logical padding', (size, expectedClass) => {
-      render(
-        <Container size={size} data-testid={`container-${size}`}>
-          Body
-        </Container>
-      );
-      const el = screen.getByTestId(`container-${size}`);
-      expect(el).toHaveClass('w-full', 'mx-auto', expectedClass, 'ps-4', 'pe-4');
-    });
+    ] as const)(
+      'applies %s token max-width class %s and logical padding',
+      (size, expectedClass) => {
+        render(
+          <Container size={size} data-testid={`container-${size}`}>
+            Body
+          </Container>
+        );
+        const el = screen.getByTestId(`container-${size}`);
+        expect(el).toHaveClass('w-full', 'mx-auto', expectedClass, 'ps-4', 'pe-4');
+      }
+    );
   });
 });
