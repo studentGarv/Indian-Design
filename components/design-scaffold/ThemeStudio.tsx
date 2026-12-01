@@ -120,9 +120,7 @@ export function ThemeStudio() {
           <select
             id="festival-theme"
             value={festivalPreference}
-            onChange={(event) =>
-              setFestivalPreference(event.target.value as FestivalPreference)
-            }
+            onChange={(event) => setFestivalPreference(event.target.value as FestivalPreference)}
           >
             {festivals.map((option) => (
               <option key={option.value} value={option.value}>

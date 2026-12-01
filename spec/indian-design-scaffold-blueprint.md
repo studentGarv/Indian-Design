@@ -205,7 +205,7 @@ The intended document-level contract is:
   data-density="comfortable"
   data-color-scheme="system"
   data-festival="none"
->
+></html>
 ```
 
 The exact implementation may evolve, but these axes must remain independently selectable and serialisable.
@@ -352,4 +352,3 @@ Stage 2 is approved when the following are accepted or corrected:
 - The seasonal behaviour and symbol policy in Section 6
 - Moving the current public-service experience to Examples instead of deleting it
 - Proceeding to three visual directions and mobile/desktop wireframes in Stage 3
-

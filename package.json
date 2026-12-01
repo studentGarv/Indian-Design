@@ -26,8 +26,7 @@
     "build-tokens": "tsx scripts/build-tokens.ts",
     "analyze": "cross-env ANALYZE=true next build",
     "analyze:check": "tsx scripts/check-bundle-budget.ts",
-    "lhci": "lhci autorun",
-    "prepare": "husky"
+    "lhci": "lhci autorun"
   },
   "dependencies": {
     "@hookform/resolvers": "3.9.0",
@@ -79,7 +78,6 @@
     "eslint-config-next": "14.2.15",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "fast-check": "3.22.0",
-    "husky": "9.1.6",
     "jest-axe": "9.0.0",
     "jsdom": "25.0.1",
     "postcss": "8.4.47",

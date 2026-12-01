@@ -54,7 +54,7 @@ export function getThemeScript(): string {
     "    root.setAttribute('data-festival', resolveFestival());",
     "    root.setAttribute('data-appearance-ready', 'true');",
     '',
-    "    var meta = document.querySelector('meta[name=\"color-scheme\"]');",
+    '    var meta = document.querySelector(\'meta[name="color-scheme"]\');',
     "    if (meta) meta.setAttribute('content', theme === 'system' ? 'light dark' : theme);",
     '  } catch (error) {',
     "    document.documentElement.setAttribute('data-theme', 'light');",

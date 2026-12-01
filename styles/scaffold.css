@@ -84,8 +84,12 @@ select {
   position: relative;
   min-height: 100vh;
   overflow: clip;
-  background:
-    linear-gradient(90deg, transparent 49.92%, rgb(200 91 33 / 7%) 50%, transparent 50.08%),
+  background: linear-gradient(
+      90deg,
+      transparent 49.92%,
+      rgb(200 91 33 / 7%) 50%,
+      transparent 50.08%
+    ),
     var(--scaffold-paper);
   color: var(--scaffold-ink);
   isolation: isolate;
@@ -235,8 +239,12 @@ select {
   aspect-ratio: 1;
   border: 1px solid color-mix(in srgb, var(--scaffold-saffron) 35%, transparent);
   border-radius: 50%;
-  background:
-    radial-gradient(circle, transparent 0 28%, rgb(200 91 33 / 6%) 28.5% 29%, transparent 29.5%),
+  background: radial-gradient(
+      circle,
+      transparent 0 28%,
+      rgb(200 91 33 / 6%) 28.5% 29%,
+      transparent 29.5%
+    ),
     repeating-conic-gradient(from 12deg, rgb(200 91 33 / 8%) 0 2deg, transparent 2deg 16deg);
   content: '';
   opacity: var(--scaffold-pattern-opacity);
@@ -467,7 +475,8 @@ select {
   inset: auto -2rem -3.5rem auto;
   width: 8rem;
   aspect-ratio: 1;
-  border: 1rem double color-mix(in srgb, var(--card-accent, var(--scaffold-saffron)) 22%, transparent);
+  border: 1rem double
+    color-mix(in srgb, var(--card-accent, var(--scaffold-saffron)) 22%, transparent);
   border-radius: 50%;
   content: '';
   opacity: var(--scaffold-pattern-opacity);
@@ -670,8 +679,12 @@ select {
 .scaffold-pattern__visual {
   display: grid;
   place-items: center;
-  background:
-    linear-gradient(135deg, transparent 48%, rgb(200 91 33 / 12%) 49% 51%, transparent 52%),
+  background: linear-gradient(
+      135deg,
+      transparent 48%,
+      rgb(200 91 33 / 12%) 49% 51%,
+      transparent 52%
+    ),
     var(--scaffold-surface-strong);
   background-size: 2rem 2rem;
   padding: 2rem;
@@ -910,18 +923,24 @@ select {
   height: 1rem;
   border-radius: 50% 50% 55% 55%;
   background: #ffb32e;
-  box-shadow: 0 0 0.5rem #ffb32e, 0 0 1.25rem rgb(255 156 25 / 70%);
+  box-shadow:
+    0 0 0.5rem #ffb32e,
+    0 0 1.25rem rgb(255 156 25 / 70%);
   transform: translateX(-50%);
 }
 
 .festival-light:nth-child(3n) span {
   background: #f05757;
-  box-shadow: 0 0 0.5rem #f05757, 0 0 1.25rem rgb(240 87 87 / 65%);
+  box-shadow:
+    0 0 0.5rem #f05757,
+    0 0 1.25rem rgb(240 87 87 / 65%);
 }
 
 .festival-light:nth-child(3n + 1) span {
   background: #6ec8a3;
-  box-shadow: 0 0 0.5rem #6ec8a3, 0 0 1.25rem rgb(110 200 163 / 65%);
+  box-shadow:
+    0 0 0.5rem #6ec8a3,
+    0 0 1.25rem rgb(110 200 163 / 65%);
 }
 
 [data-festival='diwali'] .festival-diya-rail {

@@ -96,15 +96,15 @@ Can become generic institutional design if the Atlas, typography, composition, a
 
 ## Comparison
 
-| Criterion | Living Archive | Contemporary Craft | Civic Modern India |
-| --- | --- | --- | --- |
-| Historical explanation | Strongest | Moderate | Moderate |
-| Developer documentation | Moderate | Moderate | Strongest |
-| Cultural expression | Contextual | Most visible | Restrained |
-| Festival themes | Elegant | Strongest | Subtle |
-| Dense components and code | Needs functional mode | Needs restraint | Natural fit |
-| Risk of generic design | Low | Low | Highest |
-| Risk of over-decoration | Low–moderate | Highest | Low |
+| Criterion                 | Living Archive        | Contemporary Craft | Civic Modern India |
+| ------------------------- | --------------------- | ------------------ | ------------------ |
+| Historical explanation    | Strongest             | Moderate           | Moderate           |
+| Developer documentation   | Moderate              | Moderate           | Strongest          |
+| Cultural expression       | Contextual            | Most visible       | Restrained         |
+| Festival themes           | Elegant               | Strongest          | Subtle             |
+| Dense components and code | Needs functional mode | Needs restraint    | Natural fit        |
+| Risk of generic design    | Low                   | Low                | Highest            |
+| Risk of over-decoration   | Low–moderate          | Highest            | Low                |
 
 ## Recommended direction
 
@@ -175,4 +175,3 @@ Choose one of the following before implementation:
 4. Recommended hybrid: Civic structure + Archive editorial voice + Craft expressive layer
 
 After this choice, Stage 4 can implement the selected design shell, theme architecture, and first documentation pages without yet building regional packs.
-

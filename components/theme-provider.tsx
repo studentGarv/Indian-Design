@@ -47,8 +47,7 @@ function isOneOf<T extends string>(value: string | null, options: readonly T[]):
 
 function setPreferenceCookie(name: string, value: string) {
   const maxAge = 31536000;
-  document.cookie =
-    name + '=' + value + '; max-age=' + maxAge + '; path=/; SameSite=Strict';
+  document.cookie = name + '=' + value + '; max-age=' + maxAge + '; path=/; SameSite=Strict';
 }
 
 /**
@@ -96,8 +95,7 @@ export function ThemeProvider({
   const [themePreference, setThemePreference] = useState<ThemePreference>(defaultTheme);
   const [styleMode, setStyleMode] = useState<StyleMode>(defaultStyle);
   const [density, setDensity] = useState<DensityMode>(defaultDensity);
-  const [festivalPreference, setFestivalPreference] =
-    useState<FestivalPreference>(defaultFestival);
+  const [festivalPreference, setFestivalPreference] = useState<FestivalPreference>(defaultFestival);
   const [festival, setFestival] = useState<Festival>(
     defaultFestival === 'auto' ? 'none' : defaultFestival
   );

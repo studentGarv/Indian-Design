@@ -92,8 +92,7 @@ export async function generateMetadata({
       template: '%s | Indian Design Scaffold',
       default: 'Indian Design Scaffold',
     },
-    description:
-      'An adaptable design scaffold for building inclusive Indian digital products.',
+    description: 'An adaptable design scaffold for building inclusive Indian digital products.',
     metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'),
     alternates: {
       languages: supportedLocales.reduce(
