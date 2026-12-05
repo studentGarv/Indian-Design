@@ -1,7 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Clock3,
+  FileCheck2,
+  IndianRupee,
+  Landmark,
+  ShieldCheck,
+} from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { FestivalFrame, ScaffoldHeader, SeasonalNotice } from '@/components/design-scaffold';
 import { SERVICE_TASKS, getTaskBySlug } from '@/lib/data/tasks';
 import { supportedLocales } from '@/lib/i18n/config';
 import { TaskActionClient } from './TaskActionClient';
@@ -20,13 +31,8 @@ export async function generateMetadata({
   params: { taskSlug: string };
 }): Promise<Metadata> {
   const task = getTaskBySlug(params.taskSlug);
-  if (!task) {
-    return { title: 'Service Not Found' };
-  }
-  return {
-    title: task.title,
-    description: task.shortDescription,
-  };
+  if (!task) return { title: 'Service Not Found' };
+  return { title: task.title, description: task.shortDescription };
 }
 
 export default async function TaskDetailPage({
@@ -37,9 +43,7 @@ export default async function TaskDetailPage({
   const { locale, taskSlug } = params;
   setRequestLocale(locale);
   const task = getTaskBySlug(taskSlug);
-  if (!task) {
-    notFound();
-  }
+  if (!task) notFound();
 
   const tNav = await getTranslations('nav');
   const tTrust = await getTranslations('trust');
@@ -49,166 +53,248 @@ export default async function TaskDetailPage({
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
-    <main id="main-content" className="mx-auto max-w-4xl px-4 py-8 text-content-primary">
-      {/* Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-content-secondary">
-        <ol className="flex flex-wrap items-center gap-2">
-          <li>
-            <Link href={`/${locale}`} className="text-link underline">
-              {tNav('home')}
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <Link href={`/${locale}/tasks`} className="text-link underline">
-              {tNav('tasks')}
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" className="font-medium text-content-primary">
-            {task.title}
-          </li>
-        </ol>
-      </nav>
+    <div className="scaffold-page task-page">
+      <FestivalFrame />
+      <SeasonalNotice />
+      <ScaffoldHeader locale={locale} />
 
-      <header className="border-b border-border-default pb-6">
-        <p className="text-xs font-medium uppercase tracking-wide text-content-secondary">
-          {task.category} · Estimated time: {task.estimatedTime}
-        </p>
-        <h1 className="mt-2 text-3xl font-bold text-content-primary">{task.title}</h1>
-        <p className="mt-2 text-base text-content-secondary">{task.shortDescription}</p>
-      </header>
+      <main id="main-content" className="task-main">
+        <div className="scaffold-container">
+          <nav aria-label="Breadcrumb" className="task-breadcrumb">
+            <ol>
+              <li>
+                <Link href={`/${locale}`}>{tNav('home')}</Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href={`/${locale}/tasks`}>{tNav('tasks')}</Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">{task.title}</li>
+            </ol>
+          </nav>
 
-      {/* Decision-time transparency: PricingBlock, Eligibility, Terms, Limitations BEFORE final action */}
-      <section aria-labelledby="transparency-heading" className="mt-8 space-y-6">
-        <h2 id="transparency-heading" className="text-2xl font-semibold text-content-primary">
-          Fees, eligibility, and terms
-        </h2>
+          <header className="task-hero">
+            <div className="task-hero__copy">
+              <Link className="task-back-link" href={`/${locale}/tasks`}>
+                <ArrowLeft aria-hidden="true" size={17} /> All services
+              </Link>
+              <p className="task-hero__category">{task.category} service</p>
+              <h1>{task.title}</h1>
+              <p>{task.shortDescription}</p>
+            </div>
 
-        <div className="rounded-lg border border-border-default bg-bg-surface p-5">
-          <h3 className="text-lg font-semibold text-content-primary">Fee breakdown</h3>
-          <p className="mt-1 text-2xl font-bold text-content-primary">
-            {task.feeInr === 0 ? '₹0 (Free)' : `₹${task.feeInr}`}
-          </p>
-          <p className="mt-1 text-sm text-content-secondary">{task.feeNotes}</p>
-        </div>
+            <dl className="task-hero__facts">
+              <div>
+                <dt>
+                  <Clock3 aria-hidden="true" size={18} /> Time
+                </dt>
+                <dd>{task.estimatedTime}</dd>
+              </div>
+              <div>
+                <dt>
+                  <IndianRupee aria-hidden="true" size={18} /> Government fee
+                </dt>
+                <dd>{task.feeInr === 0 ? 'Free · ₹0' : `₹${task.feeInr}`}</dd>
+              </div>
+              <div>
+                <dt>
+                  <FileCheck2 aria-hidden="true" size={18} /> Documents
+                </dt>
+                <dd>{task.requiredDocuments.length} required</dd>
+              </div>
+            </dl>
+          </header>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-lg border border-border-default bg-bg-surface p-5">
-            <h3 className="text-lg font-semibold text-content-primary">Eligibility</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-content-secondary">
-              {task.eligibility.map((item) => (
-                <li key={item}>{item}</li>
+          {/* This becomes horizontally scrollable on small screens and needs keyboard access. */}
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+          <nav className="task-route" aria-label="Service journey" tabIndex={0}>
+            <ol>
+              <li aria-current="step">
+                <span>01</span>
+                <div>
+                  <strong>Prepare</strong>
+                  <small>Check before starting</small>
+                </div>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <strong>Apply</strong>
+                  <small>Share basic details</small>
+                </div>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <strong>Track</strong>
+                  <small>Keep your reference</small>
+                </div>
+              </li>
+            </ol>
+          </nav>
+
+          <div className="task-layout">
+            <div className="task-content">
+              <section aria-labelledby="prepare-title" className="task-section">
+                <div className="task-section__head">
+                  <p>पहले तैयारी · Prepare first</p>
+                  <h2 id="prepare-title">Check what you need</h2>
+                  <span>Nothing is submitted until you confirm the application.</span>
+                </div>
+
+                <div className="task-requirement-grid">
+                  <article>
+                    <div className="task-requirement-grid__icon" aria-hidden="true">
+                      <Check size={20} />
+                    </div>
+                    <h3>Who can apply</h3>
+                    <ul>
+                      {task.eligibility.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </article>
+
+                  <article>
+                    <div className="task-requirement-grid__icon" aria-hidden="true">
+                      <FileCheck2 size={20} />
+                    </div>
+                    <h3>Documents to keep ready</h3>
+                    <ul>
+                      {task.requiredDocuments.map((document) => (
+                        <li key={document}>{document}</li>
+                      ))}
+                    </ul>
+                  </article>
+                </div>
+              </section>
+
+              <section aria-labelledby="fee-title" className="task-fee-card">
+                <div>
+                  <IndianRupee aria-hidden="true" size={21} />
+                  <p>Full fee</p>
+                  <h2 id="fee-title">{task.feeInr === 0 ? '₹0 · No charge' : `₹${task.feeInr}`}</h2>
+                </div>
+                <p>{task.feeNotes}</p>
+              </section>
+
+              <section aria-labelledby="terms-title" className="task-section task-section--compact">
+                <div className="task-section__head">
+                  <p>Transparent by design</p>
+                  <h2 id="terms-title">Terms and limitations</h2>
+                </div>
+                <div className="task-terms">
+                  <div>
+                    <h3>What to expect</h3>
+                    <ul>
+                      {task.terms.map((term) => (
+                        <li key={term}>{term}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3>Important limits</h3>
+                    <ul>
+                      {task.limitations.map((limit) => (
+                        <li key={limit}>{limit}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <aside className="task-action-column" aria-labelledby="start-task-heading">
+              <div className="task-action-column__intro">
+                <p>Step 2 of the journey</p>
+                <h2 id="start-task-heading">Start your application</h2>
+                <span>Your details stay in this browser for this demonstration.</span>
+              </div>
+              <TaskActionClient taskTitle={task.title} feeInr={task.feeInr} />
+              <div className="task-security-note">
+                <ShieldCheck aria-hidden="true" size={19} />
+                <p>
+                  <strong>Designed for trust</strong>
+                  Do not share identity numbers or OTPs in this example.
+                </p>
+              </div>
+            </aside>
+          </div>
+
+          <section aria-labelledby="task-trust-heading" className="task-authority">
+            <Landmark aria-hidden="true" size={24} />
+            <div>
+              <p>Verified public-service example</p>
+              <h2 id="task-trust-heading">
+                {tTrust('verifiedBy', { authority: 'Digital Public Services Authority' })}
+              </h2>
+              <span>
+                {tTrust('license')}: DPSA-IN-2026-0041 ·{' '}
+                <Link href={`/${locale}/trust`}>{tTrust('verifyLicense')}</Link>
+              </span>
+            </div>
+          </section>
+
+          <section aria-labelledby="task-faq-heading" className="task-faq">
+            <div className="task-section__head">
+              <p>Common questions</p>
+              <h2 id="task-faq-heading">{tHelp('faqTitle')}</h2>
+            </div>
+            <div>
+              {task.faqs.map((faq) => (
+                <details key={faq.question}>
+                  <summary>{faq.question}</summary>
+                  <p>{faq.answer}</p>
+                </details>
               ))}
-            </ul>
-          </div>
+            </div>
+          </section>
 
-          <div className="rounded-lg border border-border-default bg-bg-surface p-5">
-            <h3 className="text-lg font-semibold text-content-primary">Required documents</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-content-secondary">
-              {task.requiredDocuments.map((doc) => (
-                <li key={doc}>{doc}</li>
-              ))}
-            </ul>
-          </div>
+          {relatedTasks.length > 0 ? (
+            <section aria-labelledby="related-tasks-heading" className="task-related">
+              <div className="task-section__head">
+                <p>Continue the journey</p>
+                <h2 id="related-tasks-heading">Related services</h2>
+              </div>
+              <div className="task-related__grid">
+                {relatedTasks.map((relatedTask) => (
+                  <article key={relatedTask.slug}>
+                    <p>{relatedTask.category}</p>
+                    <h3>
+                      <Link href={`/${locale}/tasks/${relatedTask.slug}`}>{relatedTask.title}</Link>
+                    </h3>
+                    <span>{relatedTask.shortDescription}</span>
+                    <Link href={`/${locale}/tasks/${relatedTask.slug}`}>
+                      View service <ArrowRight aria-hidden="true" size={17} />
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          <section aria-labelledby="task-help-heading" className="task-help">
+            <div>
+              <p>सहायता · Help</p>
+              <h2 id="task-help-heading">{tHelp('stillNeedHelp')}</h2>
+            </div>
+            <p>
+              {tTrust('phone')}: <a href="tel:1800110042">1800-11-0042</a>
+            </p>
+            <Link className="service-button" href={`/${locale}/help`}>
+              {tHelp('contactSupport')}
+            </Link>
+          </section>
         </div>
+      </main>
 
-        <div className="rounded-lg border border-border-default bg-bg-surface-subtle p-5">
-          <h3 className="text-base font-semibold text-content-primary">Terms &amp; limitations</h3>
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-content-secondary">
-            {task.terms.map((term) => (
-              <li key={term}>{term}</li>
-            ))}
-            {task.limitations.map((limit) => (
-              <li key={limit}>{limit}</li>
-            ))}
-          </ul>
+      <footer className="scaffold-footer">
+        <div className="scaffold-container scaffold-footer__inner">
+          <p>Clear requirements, transparent fees, and a reference you can keep.</p>
+          <span>Prepare · Apply · Track</span>
         </div>
-      </section>
-
-      {/* Dynamic Client island for task form initiation */}
-      <section aria-labelledby="start-task-heading" className="mt-8">
-        <h2 id="start-task-heading" className="sr-only">
-          Start service
-        </h2>
-        <TaskActionClient taskTitle={task.title} feeInr={task.feeInr} />
-      </section>
-
-      {/* TrustIndicator */}
-      <section
-        aria-labelledby="task-trust-heading"
-        className="mt-8 rounded-lg border border-border-default bg-bg-surface-subtle p-5"
-      >
-        <h2 id="task-trust-heading" className="text-lg font-semibold text-content-primary">
-          {tTrust('verifiedBy', { authority: 'Digital Public Services Authority' })}
-        </h2>
-        <p className="mt-1 text-sm text-content-secondary">
-          {tTrust('license')}: DPSA-IN-2026-0041 ·{' '}
-          <Link href={`/${locale}/trust`} className="text-link underline">
-            {tTrust('verifyLicense')}
-          </Link>
-        </p>
-      </section>
-
-      {/* FAQAccordion */}
-      <section aria-labelledby="task-faq-heading" className="mt-8">
-        <h2 id="task-faq-heading" className="text-xl font-semibold text-content-primary">
-          {tHelp('faqTitle')}
-        </h2>
-        <div className="mt-4 space-y-3">
-          {task.faqs.map((faq) => (
-            <details
-              key={faq.question}
-              className="rounded-lg border border-border-default bg-bg-surface p-4"
-            >
-              <summary className="cursor-pointer font-medium text-content-primary">
-                {faq.question}
-              </summary>
-              <p className="mt-2 text-sm text-content-secondary">{faq.answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      {/* Related content cards */}
-      {relatedTasks.length > 0 ? (
-        <section aria-labelledby="related-tasks-heading" className="mt-10">
-          <h2 id="related-tasks-heading" className="text-xl font-semibold text-content-primary">
-            Related services
-          </h2>
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {relatedTasks.map((rel) => (
-              <article
-                key={rel.slug}
-                className="rounded-lg border border-border-default bg-bg-surface p-5"
-              >
-                <h3 className="text-base font-semibold text-content-primary">
-                  <Link href={`/${locale}/tasks/${rel.slug}`} className="text-link underline">
-                    {rel.title}
-                  </Link>
-                </h3>
-                <p className="mt-1 text-sm text-content-secondary">{rel.shortDescription}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {/* HelpContactModule */}
-      <section
-        aria-labelledby="task-help-heading"
-        className="mt-10 rounded-lg border border-border-default bg-bg-surface p-5"
-      >
-        <h2 id="task-help-heading" className="text-lg font-semibold text-content-primary">
-          {tHelp('stillNeedHelp')}
-        </h2>
-        <p className="mt-1 text-sm text-content-secondary">
-          {tTrust('phone')}: 1800-11-0042 ·{' '}
-          <Link href={`/${locale}/help`} className="text-link underline">
-            {tHelp('contactSupport')}
-          </Link>
-        </p>
-      </section>
-    </main>
+      </footer>
+    </div>
   );
 }

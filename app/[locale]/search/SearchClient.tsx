@@ -1,9 +1,27 @@
 'use client';
 
-import { useState } from 'react';
+/* eslint-disable jsx-a11y/no-redundant-roles -- Safari needs an explicit list role when CSS removes markers. */
+
+import { useEffect, useState, useTransition } from 'react';
 import Link from 'next/link';
-import { useRouter, usePathname } from 'next/navigation';
-import type { SearchResponse } from '@/lib/search/types';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpenText,
+  CalendarDays,
+  CheckCircle2,
+  FileSearch,
+  Languages,
+  LifeBuoy,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { localeMetadata, supportedLocales, type SupportedLocale } from '@/lib/i18n/config';
+import type { SearchResponse, SearchResultType } from '@/lib/search/types';
 
 interface SearchClientProps {
   locale: string;
@@ -12,6 +30,21 @@ interface SearchClientProps {
   initialLanguage: string;
   initialData: SearchResponse;
 }
+
+const TYPE_OPTIONS: Array<{ value: 'all' | SearchResultType; label: string }> = [
+  { value: 'all', label: 'Everything' },
+  { value: 'task', label: 'Services & tasks' },
+  { value: 'help', label: 'Help articles' },
+  { value: 'trust', label: 'Trust & policies' },
+  { value: 'content', label: 'Information' },
+];
+
+const RESULT_ICONS = {
+  task: CheckCircle2,
+  help: LifeBuoy,
+  trust: ShieldCheck,
+  content: BookOpenText,
+} as const;
 
 export function SearchClient({
   locale,
@@ -22,161 +55,361 @@ export function SearchClient({
 }: SearchClientProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const [queryInput, setQueryInput] = useState(initialQuery);
+  const [isPending, startTransition] = useTransition();
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [query, setQuery] = useState(initialQuery);
+  const [type, setType] = useState(initialType);
+  const [language, setLanguage] = useState(initialLanguage);
 
-  function navigateWithParams(nextQuery: string, nextType: string, nextLang: string) {
-    const qp = new URLSearchParams();
-    if (nextQuery.trim()) qp.set('q', nextQuery.trim());
-    if (nextType && nextType !== 'all') qp.set('type', nextType);
-    if (nextLang && nextLang !== 'all') qp.set('language', nextLang);
-    const qs = qp.toString();
-    router.push(qs ? `${pathname}?${qs}` : pathname);
+  useEffect(() => {
+    setQuery(initialQuery);
+    setType(initialType);
+    setLanguage(initialLanguage);
+  }, [initialLanguage, initialQuery, initialType]);
+
+  const activeFilterCount = [initialQuery, initialType !== 'all', initialLanguage !== 'all'].filter(
+    Boolean
+  ).length;
+  const totalPages = Math.max(1, Math.ceil(initialData.total / initialData.pageSize));
+  const currentLocale = localeMetadata[locale as SupportedLocale] ?? localeMetadata.en;
+
+  function buildHref(nextQuery: string, nextType: string, nextLanguage: string, page = 1) {
+    const params = new URLSearchParams();
+    if (nextQuery.trim()) params.set('q', nextQuery.trim());
+    if (nextType !== 'all') params.set('type', nextType);
+    if (nextLanguage !== 'all') params.set('language', nextLanguage);
+    if (page > 1) params.set('page', String(page));
+    const queryString = params.toString();
+    return queryString ? `${pathname}?${queryString}` : pathname;
   }
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    navigateWithParams(queryInput, initialType, initialLanguage);
+  function navigate(nextQuery: string, nextType: string, nextLanguage: string) {
+    startTransition(() => {
+      router.push(buildHref(nextQuery, nextType, nextLanguage));
+    });
+    setMobileFiltersOpen(false);
+  }
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    navigate(query, type, language);
+  }
+
+  function applySuggestion(suggestion: string) {
+    setQuery(suggestion);
+    navigate(suggestion, type, language);
+  }
+
+  function formatDate(value?: string) {
+    if (!value) return null;
+    return new Intl.DateTimeFormat(currentLocale.dateLocale, {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    }).format(new Date(value));
   }
 
   return (
-    <div className="space-y-6">
-      <form onSubmit={handleSubmit} role="search" aria-label="Site search" className="space-y-4">
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <div className="flex-1">
-            <label htmlFor="site-search-input" className="sr-only">
-              Search services, help articles, and policies
-            </label>
-            <input
-              id="site-search-input"
-              type="search"
-              value={queryInput}
-              onChange={(e) => setQueryInput(e.target.value)}
-              placeholder="Search in English, Hindi, Romanized Hindi, or regional scripts…"
-              className="min-h-11 w-full rounded-md border border-border-default bg-bg-surface px-4 py-2 text-base text-content-primary"
-            />
+    <div className="scaffold-container search-workspace__layout">
+      <div className="search-filters">
+        <button
+          type="button"
+          className="search-filters__toggle"
+          aria-expanded={mobileFiltersOpen}
+          aria-controls="search-filter-panel"
+          onClick={() => setMobileFiltersOpen((current) => !current)}
+        >
+          <SlidersHorizontal aria-hidden="true" size={19} />
+          Search &amp; filters
+          {activeFilterCount > 0 ? <span>{activeFilterCount}</span> : null}
+        </button>
+
+        <div
+          id="search-filter-panel"
+          className={`search-filters__panel${mobileFiltersOpen ? ' is-open' : ''}`}
+        >
+          <div className="search-filters__heading">
+            <div>
+              <p lang="hi">अपनी खोज सुधारें</p>
+              <h2 id="search-form-title">Refine your search</h2>
+            </div>
+            <button
+              type="button"
+              className="search-filters__close"
+              aria-label="Close search filters"
+              onClick={() => setMobileFiltersOpen(false)}
+            >
+              <X aria-hidden="true" size={20} />
+            </button>
           </div>
-          <button
-            type="submit"
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-action-primary px-6 py-2 text-sm font-medium text-content-on-primary hover:bg-action-primary-hover"
-          >
-            Search
-          </button>
+
+          <search>
+            <form
+              action={pathname}
+              method="get"
+              aria-labelledby="search-form-title"
+              onSubmit={handleSubmit}
+            >
+              <div className="search-query-field">
+                <label htmlFor="site-search-query">What are you trying to do?</label>
+                <p id="site-search-hint">
+                  Try a service, document, fee, or outcome. Romanized Hindi is supported.
+                </p>
+                <div>
+                  <Search aria-hidden="true" size={20} />
+                  <input
+                    id="site-search-query"
+                    name="q"
+                    type="search"
+                    value={query}
+                    maxLength={200}
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    enterKeyHint="search"
+                    aria-describedby="site-search-hint"
+                    placeholder="e.g. renew permit or madad"
+                    onChange={(event) => setQuery(event.target.value)}
+                  />
+                </div>
+              </div>
+
+              <fieldset className="search-filter-group">
+                <legend>What should we search?</legend>
+                <div className="search-filter-options">
+                  {TYPE_OPTIONS.map((option) => {
+                    const id = `search-type-${option.value}`;
+                    return (
+                      <div key={option.value}>
+                        <input
+                          id={id}
+                          type="radio"
+                          name="type"
+                          value={option.value}
+                          checked={type === option.value}
+                          onChange={(event) => setType(event.target.value)}
+                        />
+                        <label htmlFor={id}>{option.label}</label>
+                      </div>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <div className="search-language-field">
+                <label htmlFor="search-language">Content language</label>
+                <div>
+                  <Languages aria-hidden="true" size={18} />
+                  <select
+                    id="search-language"
+                    name="language"
+                    value={language}
+                    onChange={(event) => setLanguage(event.target.value)}
+                  >
+                    <option value="all">All available languages</option>
+                    {supportedLocales.map((localeCode) => {
+                      const metadata = localeMetadata[localeCode];
+                      return (
+                        <option key={localeCode} value={localeCode}>
+                          {metadata.name === metadata.nativeName
+                            ? metadata.name
+                            : `${metadata.name} · ${metadata.nativeName}`}
+                        </option>
+                      );
+                    })}
+                  </select>
+                </div>
+              </div>
+
+              <div className="search-filter-actions">
+                <button type="submit" className="search-button search-button--primary">
+                  <Search aria-hidden="true" size={18} /> Show results
+                </button>
+                <Link className="search-filter-clear" href={pathname}>
+                  Clear all
+                </Link>
+              </div>
+            </form>
+          </search>
+
+          <p className="search-privacy-note">
+            <ShieldCheck aria-hidden="true" size={17} /> Public searches do not require an account.
+            Avoid entering personal identity numbers.
+          </p>
+        </div>
+      </div>
+
+      <section
+        id="search-results"
+        className="search-results"
+        aria-labelledby="search-results-title"
+        aria-busy={isPending}
+      >
+        <div className="search-results__head">
+          <div>
+            <p>{initialQuery ? 'Search results' : 'Browse the index'}</p>
+            <h2 id="search-results-title">
+              {initialQuery
+                ? `${initialData.total} result${initialData.total === 1 ? '' : 's'} for “${initialQuery}”`
+                : `${initialData.total} public resources`}
+            </h2>
+          </div>
+          <p className="search-results__status" role="status" aria-live="polite">
+            {initialData.total === 0
+              ? 'No matches found'
+              : `Showing ${Math.min(
+                  (initialData.page - 1) * initialData.pageSize + 1,
+                  initialData.total
+                )}–${Math.min(initialData.page * initialData.pageSize, initialData.total)}`}
+          </p>
         </div>
 
-        {/* Progressive filter options */}
-        <div className="flex flex-wrap gap-4">
-          <div>
-            <label
-              htmlFor="search-type-filter"
-              className="mr-2 text-sm font-medium text-content-secondary"
-            >
-              Result type:
-            </label>
-            <select
-              id="search-type-filter"
-              value={initialType}
-              onChange={(e) => navigateWithParams(queryInput, e.target.value, initialLanguage)}
-              className="min-h-11 rounded-md border border-border-default bg-bg-surface px-3 py-1.5 text-sm text-content-primary"
-            >
-              <option value="all">All types</option>
-              <option value="task">Tasks &amp; services</option>
-              <option value="help">Help articles</option>
-              <option value="trust">Trust &amp; policies</option>
-              <option value="content">Information</option>
-            </select>
+        {initialQuery && initialData.detectedScript ? (
+          <div className="search-script-detected">
+            <FileSearch aria-hidden="true" size={18} />
+            <span>
+              <strong>{initialData.detectedScript} script recognised</strong>
+              {initialData.normalizedQuery &&
+              initialData.normalizedQuery !== initialQuery.toLowerCase()
+                ? ' · Related Indian-language terms included'
+                : ' · Typo-tolerant matching is on'}
+            </span>
           </div>
+        ) : null}
 
-          <div>
-            <label
-              htmlFor="search-lang-filter"
-              className="mr-2 text-sm font-medium text-content-secondary"
-            >
-              Content language:
-            </label>
-            <select
-              id="search-lang-filter"
-              value={initialLanguage}
-              onChange={(e) => navigateWithParams(queryInput, initialType, e.target.value)}
-              className="min-h-11 rounded-md border border-border-default bg-bg-surface px-3 py-1.5 text-sm text-content-primary"
-            >
-              <option value="all">All languages</option>
-              <option value="en">English</option>
-              <option value="hi">Hindi (हिन्दी)</option>
-            </select>
+        {isPending ? (
+          <div className="search-pending">
+            <progress aria-label="Updating search results" />
+            <span>Finding the best matches…</span>
           </div>
-        </div>
-      </form>
-
-      {/* Results list */}
-      <section aria-label="Search results" aria-live="polite">
-        <p className="mb-4 text-sm text-content-secondary">
-          {initialData.total} result{initialData.total === 1 ? '' : 's'}
-          {initialQuery ? ` for "${initialQuery}"` : ''}
-        </p>
+        ) : null}
 
         {initialData.results.length === 0 ? (
-          <div className="rounded-lg border border-border-default bg-bg-surface p-6">
-            <h2 className="text-lg font-semibold text-content-primary">
-              No matching results found
-            </h2>
-            <p className="mt-1 text-sm text-content-secondary">
-              Try a simpler keyword, check spelling, or choose a popular service below:
+          <div className="search-empty">
+            <div className="search-empty__mark" aria-hidden="true">
+              शून्य
+            </div>
+            <p className="search-empty__eyebrow">No exact match this time</p>
+            <h3>Try a shorter phrase or describe your goal.</h3>
+            <p>
+              Search for what you want to complete—such as “verify certificate”—instead of a
+              department or office name.
             </p>
-            {initialData.suggestions && initialData.suggestions.length > 0 ? (
-              <div className="mt-4 flex flex-wrap gap-2">
-                {initialData.suggestions.map((suggestion) => (
-                  <button
-                    key={suggestion}
-                    type="button"
-                    onClick={() => {
-                      setQueryInput(suggestion);
-                      navigateWithParams(suggestion, initialType, initialLanguage);
-                    }}
-                    className="inline-flex min-h-11 items-center rounded-md border border-border-default bg-bg-surface-subtle px-3 py-1.5 text-sm text-content-primary hover:bg-bg-surface"
-                  >
-                    {suggestion}
-                  </button>
-                ))}
+
+            {initialData.suggestions?.length ? (
+              <div className="search-empty__suggestions" aria-label="Suggested searches">
+                <span>
+                  <Sparkles aria-hidden="true" size={16} /> Try one of these
+                </span>
+                <div>
+                  {initialData.suggestions.map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      type="button"
+                      onClick={() => applySuggestion(suggestion)}
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
               </div>
             ) : null}
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href={`/${locale}/tasks`}
-                className="inline-flex min-h-11 items-center justify-center rounded-md bg-action-primary px-4 py-2 text-sm font-medium text-content-on-primary"
-              >
-                Browse all tasks
+
+            <div className="search-empty__actions">
+              <Link className="search-button search-button--primary" href={`/${locale}/tasks`}>
+                Browse all services <ArrowRight aria-hidden="true" size={18} />
               </Link>
-              <Link
-                href={`/${locale}/help`}
-                className="inline-flex min-h-11 items-center justify-center rounded-md border border-action-secondary-border bg-bg-surface px-4 py-2 text-sm font-medium text-content-primary"
-              >
-                Contact support
+              <Link className="search-button" href={`/${locale}/help`}>
+                Ask for help
               </Link>
             </div>
           </div>
         ) : (
-          <ul className="space-y-4">
-            {initialData.results.map((result) => (
-              <li
-                key={result.id}
-                className="rounded-lg border border-border-default bg-bg-surface p-5"
-              >
-                <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-content-secondary">
-                  <span className="rounded bg-bg-surface-subtle px-2.5 py-0.5 text-content-primary">
-                    Type: {result.typeLabel}
-                  </span>
-                  <span>Language: {result.language.toUpperCase()}</span>
-                </div>
-                <h2 className="mt-2 text-lg font-semibold text-content-primary">
-                  <Link href={result.url} className="text-link underline">
-                    {result.title}
-                  </Link>
-                </h2>
-                <p className="mt-1 text-sm text-content-secondary">{result.excerpt}</p>
-              </li>
-            ))}
-          </ul>
+          <ol className="search-result-list" role="list">
+            {initialData.results.map((result, index) => {
+              const Icon = RESULT_ICONS[result.type];
+              const updatedDate = formatDate(result.metadata?.lastUpdated);
+              return (
+                <li key={result.id}>
+                  <article className={`search-result-card search-result-card--${result.type}`}>
+                    <div className="search-result-card__index" aria-hidden="true">
+                      {String((initialData.page - 1) * initialData.pageSize + index + 1).padStart(
+                        2,
+                        '0'
+                      )}
+                    </div>
+                    <div className="search-result-card__icon" aria-hidden="true">
+                      <Icon size={21} />
+                    </div>
+                    <div className="search-result-card__body">
+                      <div className="search-result-card__meta">
+                        <span>{result.typeLabel}</span>
+                        {result.metadata?.category ? <span>{result.metadata.category}</span> : null}
+                        <span lang={result.language}>{result.language.toUpperCase()}</span>
+                      </div>
+                      <h3>
+                        <Link href={result.url}>{result.title}</Link>
+                      </h3>
+                      <p>{result.excerpt}</p>
+                      {updatedDate ? (
+                        <small>
+                          <CalendarDays aria-hidden="true" size={15} /> Updated {updatedDate}
+                        </small>
+                      ) : null}
+                    </div>
+                    <span className="search-result-card__action" aria-hidden="true">
+                      Open
+                      <ArrowRight aria-hidden="true" size={18} />
+                    </span>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
         )}
+
+        {totalPages > 1 ? (
+          <nav className="search-pagination" aria-label="Search result pages">
+            {initialData.page > 1 ? (
+              <Link
+                className="search-pagination__direction"
+                href={buildHref(initialQuery, initialType, initialLanguage, initialData.page - 1)}
+              >
+                <ArrowLeft aria-hidden="true" size={17} /> Previous
+              </Link>
+            ) : (
+              <span className="search-pagination__direction is-disabled" aria-disabled="true">
+                <ArrowLeft aria-hidden="true" size={17} /> Previous
+              </span>
+            )}
+
+            <div>
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
+                <Link
+                  key={pageNumber}
+                  href={buildHref(initialQuery, initialType, initialLanguage, pageNumber)}
+                  aria-current={pageNumber === initialData.page ? 'page' : undefined}
+                >
+                  <span className="sr-only">Page </span>
+                  {pageNumber}
+                </Link>
+              ))}
+            </div>
+
+            {initialData.page < totalPages ? (
+              <Link
+                className="search-pagination__direction"
+                href={buildHref(initialQuery, initialType, initialLanguage, initialData.page + 1)}
+              >
+                Next <ArrowRight aria-hidden="true" size={17} />
+              </Link>
+            ) : (
+              <span className="search-pagination__direction is-disabled" aria-disabled="true">
+                Next <ArrowRight aria-hidden="true" size={17} />
+              </span>
+            )}
+          </nav>
+        ) : null}
       </section>
     </div>
   );

@@ -1,14 +1,63 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import {
+  Accessibility,
+  ArrowRight,
+  BookOpenCheck,
+  Compass,
+  FileQuestion,
+  Languages,
+  LifeBuoy,
+  LockKeyhole,
+  Mail,
+  PhoneCall,
+  ReceiptIndianRupee,
+  Search,
+  ShieldCheck,
+} from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { FestivalFrame, ScaffoldHeader, SeasonalNotice } from '@/components/design-scaffold';
 import { HELP_ARTICLES, HELP_CATEGORIES, HELP_FAQS } from '@/lib/data/help';
 import { HelpSupportCasesClient } from './HelpSupportCasesClient';
 
 export const revalidate = 3600;
 
-export async function generateMetadata(): Promise<Metadata> {
+interface HelpSearchParams {
+  q?: string;
+  category?: string;
+}
+
+const categoryDetails = {
+  'getting-started': {
+    Icon: Compass,
+    script: 'आरंभ',
+    tone: 'saffron',
+  },
+  'language-accessibility': {
+    Icon: Accessibility,
+    script: 'அணுகல்',
+    tone: 'green',
+  },
+  'account-security': {
+    Icon: LockKeyhole,
+    script: 'সুরক্ষা',
+    tone: 'indigo',
+  },
+  'fees-payments': {
+    Icon: ReceiptIndianRupee,
+    script: 'હિસાબ',
+    tone: 'gold',
+  },
+} as const;
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: HelpSearchParams;
+}): Promise<Metadata> {
+  const query = searchParams.q?.trim();
   return {
-    title: 'Help & Support Center',
+    title: query ? `Help results for “${query}”` : 'Help & Support Centre',
     description:
       'Find answers, browse help categories, read step-by-step guides, or contact support without signing in.',
   };
@@ -19,172 +68,298 @@ export default async function HelpPage({
   searchParams,
 }: {
   params: { locale: string };
-  searchParams: { q?: string };
+  searchParams: HelpSearchParams;
 }) {
   const { locale } = params;
   setRequestLocale(locale);
   const tHelp = await getTranslations('help');
   const tTrust = await getTranslations('trust');
   const query = searchParams.q?.trim() || '';
+  const activeCategory = HELP_CATEGORIES.find((category) => category.id === searchParams.category);
 
-  const filteredArticles = query
-    ? HELP_ARTICLES.filter(
-        (art) =>
-          art.title.toLowerCase().includes(query.toLowerCase()) ||
-          art.summary.toLowerCase().includes(query.toLowerCase()) ||
-          art.category.toLowerCase().includes(query.toLowerCase())
-      )
-    : HELP_ARTICLES;
+  const normalizedQuery = query.toLocaleLowerCase(locale);
+  const filteredArticles = HELP_ARTICLES.filter((article) => {
+    const categoryMatches = activeCategory ? article.category === activeCategory.title : true;
+    const queryMatches = query
+      ? [article.title, article.summary, article.category, ...article.content].some((value) =>
+          value.toLocaleLowerCase(locale).includes(normalizedQuery)
+        )
+      : true;
+    return categoryMatches && queryMatches;
+  });
+
+  const hasFilters = Boolean(query || activeCategory);
 
   return (
-    <main id="main-content" className="mx-auto max-w-5xl px-4 py-8 text-content-primary">
-      <header className="rounded-lg border border-border-default bg-bg-surface p-6">
-        <h1 className="text-3xl font-bold text-content-primary">Help &amp; Support Center</h1>
-        <p className="mt-2 text-base text-content-secondary">
-          Public help guides and FAQs are available without signing in.
-        </p>
+    <div className="scaffold-page help-page">
+      <FestivalFrame />
+      <SeasonalNotice />
+      <ScaffoldHeader locale={locale} />
 
-        {/* Help-scoped Search */}
-        <form
-          action={`/${locale}/help`}
-          method="get"
-          role="search"
-          aria-label={tHelp('searchHelp')}
-          className="mt-5 flex flex-col gap-3 sm:flex-row"
-        >
-          <label htmlFor="help-search-input" className="sr-only">
-            {tHelp('searchHelp')}
-          </label>
-          <input
-            id="help-search-input"
-            name="q"
-            type="search"
-            defaultValue={query}
-            placeholder={tHelp('searchPlaceholder')}
-            className="min-h-11 flex-1 rounded-md border border-border-default bg-bg-surface px-4 py-2 text-base text-content-primary"
-          />
-          <button
-            type="submit"
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-action-primary px-6 py-2 text-sm font-medium text-content-on-primary hover:bg-action-primary-hover"
-          >
-            Search help
-          </button>
-        </form>
-      </header>
+      <main id="main-content" className="help-main">
+        <header className="help-hero">
+          <div className="scaffold-container help-hero__layout">
+            <div className="help-hero__copy">
+              <p className="scaffold-eyebrow">सहायता · Help that moves with you</p>
+              <h1>
+                Find the answer.
+                <em>Continue with confidence.</em>
+              </h1>
+              <p>
+                Clear guidance for documents, languages, account safety, fees, and receipts. Browse
+                freely—sign-in is only needed when you want to manage a support case.
+              </p>
 
-      {/* Conditional authenticated support case list */}
-      <HelpSupportCasesClient locale={locale} />
+              <search className="help-search">
+                <form action={`/${locale}/help`} method="get">
+                  <label htmlFor="help-search-input">{tHelp('searchHelp')}</label>
+                  <div className="help-search__row">
+                    <Search aria-hidden="true" size={20} />
+                    <input
+                      id="help-search-input"
+                      name="q"
+                      type="search"
+                      defaultValue={query}
+                      placeholder={tHelp('searchPlaceholder')}
+                      autoCorrect="off"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      enterKeyHint="search"
+                    />
+                    <button type="submit">Search help</button>
+                  </div>
+                </form>
+              </search>
 
-      {/* Search results or zero-result recovery */}
-      <section aria-labelledby="help-articles-heading" className="mt-8">
-        <h2 id="help-articles-heading" className="text-2xl font-semibold text-content-primary">
-          {query ? `Help results for "${query}"` : tHelp('popularTopics')}
-        </h2>
-
-        {filteredArticles.length === 0 ? (
-          <div className="mt-4 rounded-lg border border-border-default bg-bg-surface p-6">
-            <h3 className="text-lg font-semibold text-content-primary">{tHelp('noResults')}</h3>
-            <p className="mt-1 text-sm text-content-secondary">{tHelp('noResultsDescription')}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Link
-                href={`/${locale}/help?q=documents`}
-                className="inline-flex min-h-11 items-center rounded-md border border-border-default bg-bg-surface-subtle px-3 py-1.5 text-sm text-link underline"
-              >
-                Try: documents
-              </Link>
-              <Link
-                href={`/${locale}/help?q=language`}
-                className="inline-flex min-h-11 items-center rounded-md border border-border-default bg-bg-surface-subtle px-3 py-1.5 text-sm text-link underline"
-              >
-                Try: language
-              </Link>
-              <Link
-                href={`/${locale}/help`}
-                className="inline-flex min-h-11 items-center rounded-md bg-action-primary px-4 py-1.5 text-sm font-medium text-content-on-primary"
-              >
-                Browse all categories
-              </Link>
+              <div className="help-hero__suggestions" aria-label="Suggested searches">
+                <span>Try:</span>
+                <Link href={`/${locale}/help?q=documents#help-library`}>documents</Link>
+                <Link href={`/${locale}/help?q=language#help-library`}>language</Link>
+                <Link href={`/${locale}/help?q=receipt#help-library`}>receipt</Link>
+              </div>
             </div>
+
+            <aside className="help-script-panel" aria-label="Help centre highlights">
+              <div className="help-script-panel__words" aria-hidden="true">
+                <span lang="hi">सहायता</span>
+                <span lang="bn">সহায়তা</span>
+                <span lang="ta">உதவி</span>
+              </div>
+              <div className="help-script-panel__promise">
+                <ShieldCheck aria-hidden="true" size={22} />
+                <div>
+                  <strong>Safe, public guidance</strong>
+                  <span>No account needed to read any guide.</span>
+                </div>
+              </div>
+              <dl>
+                <div>
+                  <dt>Guides</dt>
+                  <dd>{HELP_ARTICLES.length}</dd>
+                </div>
+                <div>
+                  <dt>Languages</dt>
+                  <dd>10</dd>
+                </div>
+                <div>
+                  <dt>Support</dt>
+                  <dd>Mon–Sat</dd>
+                </div>
+              </dl>
+            </aside>
           </div>
-        ) : (
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {filteredArticles.map((art) => (
-              <article
-                key={art.id}
-                className="rounded-lg border border-border-default bg-bg-surface p-5"
-              >
-                <p className="text-xs font-medium uppercase text-content-secondary">
-                  {art.category}
-                </p>
-                <h3 className="mt-1 text-lg font-semibold text-content-primary">
-                  <Link href={`/${locale}/help/${art.slug}`} className="text-link underline">
-                    {art.title}
+        </header>
+
+        <HelpSupportCasesClient locale={locale} />
+
+        <section className="help-category-section" aria-labelledby="help-categories-heading">
+          <div className="scaffold-container">
+            <div className="help-section-heading">
+              <div>
+                <p>Choose your path</p>
+                <h2 id="help-categories-heading">{tHelp('browseCategories')}</h2>
+              </div>
+              <span>Four clear starting points, designed for quick scanning.</span>
+            </div>
+
+            <div className="help-category-grid">
+              {HELP_CATEGORIES.map((category, index) => {
+                const details = categoryDetails[category.id as keyof typeof categoryDetails];
+                const Icon = details.Icon;
+                const isCurrent = activeCategory?.id === category.id;
+                return (
+                  <Link
+                    key={category.id}
+                    className={`help-category-card help-category-card--${details.tone}`}
+                    href={`/${locale}/help?category=${category.id}#help-library`}
+                    aria-current={isCurrent ? 'page' : undefined}
+                  >
+                    <span className="help-category-card__number" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="help-category-card__icon" aria-hidden="true">
+                      <Icon size={22} />
+                    </span>
+                    <span className="help-category-card__script" aria-hidden="true">
+                      {details.script}
+                    </span>
+                    <strong>{category.title}</strong>
+                    <span>{category.description}</span>
+                    <small>
+                      {category.articleCount} guides <ArrowRight aria-hidden="true" size={16} />
+                    </small>
                   </Link>
-                </h3>
-                <p className="mt-1 text-sm text-content-secondary">{art.summary}</p>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Category Card grid */}
-      <section aria-labelledby="help-categories-heading" className="mt-10">
-        <h2 id="help-categories-heading" className="text-2xl font-semibold text-content-primary">
-          {tHelp('browseCategories')}
-        </h2>
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-          {HELP_CATEGORIES.map((cat) => (
-            <div key={cat.id} className="rounded-lg border border-border-default bg-bg-surface p-5">
-              <h3 className="text-lg font-semibold text-content-primary">{cat.title}</h3>
-              <p className="mt-1 text-sm text-content-secondary">{cat.description}</p>
-              <p className="mt-2 text-xs text-content-secondary">{cat.articleCount} guides</p>
+                );
+              })}
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
+        </section>
 
-      {/* FAQAccordion */}
-      <section aria-labelledby="help-faq-heading" className="mt-10">
-        <h2 id="help-faq-heading" className="text-2xl font-semibold text-content-primary">
-          {tHelp('faqTitle')}
-        </h2>
-        <div className="mt-4 space-y-3">
-          {HELP_FAQS.map((faq) => (
-            <details
-              key={faq.question}
-              className="rounded-lg border border-border-default bg-bg-surface p-4"
-            >
-              <summary className="cursor-pointer font-medium text-content-primary">
-                {faq.question}
-              </summary>
-              <p className="mt-2 text-sm text-content-secondary">{faq.answer}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+        <section id="help-library" className="help-library" aria-labelledby="help-articles-heading">
+          <div className="scaffold-container">
+            <div className="help-library__head">
+              <div>
+                <p>{hasFilters ? 'Filtered guidance' : 'Most useful now'}</p>
+                <h2 id="help-articles-heading">
+                  {query
+                    ? `Results for “${query}”`
+                    : activeCategory
+                      ? activeCategory.title
+                      : tHelp('popularTopics')}
+                </h2>
+              </div>
+              <div className="help-library__status">
+                <BookOpenCheck aria-hidden="true" size={19} />
+                <p aria-live="polite">
+                  {filteredArticles.length} guide{filteredArticles.length === 1 ? '' : 's'} found
+                </p>
+                {hasFilters ? (
+                  <Link href={`/${locale}/help#help-library`}>Clear filters</Link>
+                ) : null}
+              </div>
+            </div>
 
-      {/* HelpContactModule */}
-      <section
-        aria-labelledby="help-contact-box-heading"
-        className="mt-10 rounded-lg border border-border-default bg-bg-surface-subtle p-6"
-      >
-        <h2 id="help-contact-box-heading" className="text-xl font-semibold text-content-primary">
-          {tHelp('stillNeedHelp')}
-        </h2>
-        <p className="mt-2 text-sm text-content-secondary">
-          {tTrust('phone')}: 1800-11-0042 · {tTrust('email')}: support@example.in ·{' '}
-          {tTrust('availability', { days: 'Mon–Sat', hours: '9:00 AM – 6:00 PM IST' })}
-        </p>
-        <div className="mt-4">
-          <Link
-            href={`/${locale}/account/support`}
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-action-primary px-5 py-2 text-sm font-medium text-content-on-primary hover:bg-action-primary-hover"
-          >
-            Open or track a support case
-          </Link>
+            {filteredArticles.length === 0 ? (
+              <div className="help-empty">
+                <span aria-hidden="true">
+                  <FileQuestion size={32} />
+                </span>
+                <p className="help-empty__script" aria-hidden="true">
+                  उत्तर खोजें
+                </p>
+                <h3>{tHelp('noResults')}</h3>
+                <p>{tHelp('noResultsDescription')}</p>
+                <div>
+                  <Link className="help-button help-button--primary" href={`/${locale}/help`}>
+                    Browse every guide
+                  </Link>
+                  <Link className="help-button" href={`/${locale}/account/support`}>
+                    Ask support
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <ol className="help-guide-grid">
+                {filteredArticles.map((article, index) => (
+                  <li key={article.id}>
+                    <article className="help-guide-card">
+                      <div className="help-guide-card__meta">
+                        <span>{article.category}</span>
+                        <span aria-label={`Guide ${index + 1} of ${filteredArticles.length}`}>
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                      </div>
+                      <h3>
+                        <Link href={`/${locale}/help/${article.slug}`}>{article.title}</Link>
+                      </h3>
+                      <p>{article.summary}</p>
+                      <Link
+                        className="help-guide-card__action"
+                        href={`/${locale}/help/${article.slug}`}
+                      >
+                        Read guide <ArrowRight aria-hidden="true" size={17} />
+                      </Link>
+                    </article>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+        </section>
+
+        <section className="help-faq" aria-labelledby="help-faq-heading">
+          <div className="scaffold-container help-faq__layout">
+            <div className="help-faq__intro">
+              <p>सीधे जवाब · Straight answers</p>
+              <h2 id="help-faq-heading">{tHelp('faqTitle')}</h2>
+              <span>
+                The essentials about accounts, interrupted connections, and support references.
+              </span>
+            </div>
+            <div className="help-faq__items">
+              {HELP_FAQS.map((faq, index) => (
+                <details key={faq.question}>
+                  <summary>
+                    <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    {faq.question}
+                  </summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="help-contact" aria-labelledby="help-contact-heading">
+          <div className="scaffold-container help-contact__layout">
+            <div className="help-contact__title">
+              <span aria-hidden="true">
+                <LifeBuoy size={28} />
+              </span>
+              <div>
+                <p>Human help, when you need it</p>
+                <h2 id="help-contact-heading">{tHelp('stillNeedHelp')}</h2>
+              </div>
+            </div>
+
+            <div className="help-contact__channels">
+              <a href="tel:1800110042">
+                <PhoneCall aria-hidden="true" size={19} />
+                <span>
+                  <small>{tTrust('phone')}</small>
+                  1800-11-0042
+                </span>
+              </a>
+              <a href="mailto:support@example.in">
+                <Mail aria-hidden="true" size={19} />
+                <span>
+                  <small>{tTrust('email')}</small>
+                  support@example.in
+                </span>
+              </a>
+              <span className="help-contact__availability">
+                <Languages aria-hidden="true" size={19} />
+                <span>
+                  <small>Availability</small>
+                  Mon–Sat · 9:00 AM–6:00 PM IST
+                </span>
+              </span>
+            </div>
+
+            <Link className="help-contact__action" href={`/${locale}/account/support`}>
+              <LifeBuoy aria-hidden="true" size={18} />
+              Open or track a case
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      <footer className="scaffold-footer">
+        <div className="scaffold-container scaffold-footer__inner">
+          <p>Public guidance designed to stay clear across languages, devices, and contexts.</p>
+          <span>सहायता · Help · உதவி</span>
         </div>
-      </section>
-    </main>
+      </footer>
+    </div>
   );
 }

@@ -2,6 +2,10 @@
 @import './scaffold.css';
 @import './component-catalogue.css';
 @import './pattern-gallery.css';
+@import './task-journey.css';
+@import './help-centre.css';
+@import './search-experience.css';
+@import './auth-experience.css';
 
 @tailwind base;
 @tailwind components;

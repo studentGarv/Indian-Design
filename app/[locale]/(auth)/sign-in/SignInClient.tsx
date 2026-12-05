@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
+import { ArrowRight, Eye, EyeOff, KeyRound, UserRound } from 'lucide-react';
 
 export function SignInClient({ locale, returnUrl }: { locale: string; returnUrl: string }) {
   const router = useRouter();
@@ -12,6 +13,19 @@ export function SignInClient({ locale, returnUrl }: { locale: string; returnUrl:
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [identifierError, setIdentifierError] = useState<string | null>(null);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+  const serverErrorRef = useRef<HTMLDivElement>(null);
+
+  function validateIdentifier(value: string) {
+    return value.trim() ? null : 'Enter your registered email address or mobile number.';
+  }
+
+  function validatePassword(value: string) {
+    if (!value) return 'Enter your password.';
+    if (value.length < 8) return 'Enter a password with at least 8 characters.';
+    return null;
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -28,6 +42,7 @@ export function SignInClient({ locale, returnUrl }: { locale: string; returnUrl:
 
       if (result?.error) {
         setErrorMsg('Invalid credentials. Please check your email/mobile number and password.');
+        window.requestAnimationFrame(() => serverErrorRef.current?.focus());
         return;
       }
 
@@ -39,76 +54,133 @@ export function SignInClient({ locale, returnUrl }: { locale: string; returnUrl:
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label
-          htmlFor="signin-identifier"
-          className="block text-sm font-medium text-content-primary"
-        >
-          Email address or mobile number
-        </label>
-        <input
-          id="signin-identifier"
-          type="text"
-          required
-          autoComplete="username"
-          inputMode="email"
-          value={identifier}
-          onChange={(e) => setIdentifier(e.target.value)}
-          className="mt-1 min-h-11 w-full rounded-md border border-border-default bg-bg-surface px-3 py-2 text-base text-content-primary"
-        />
+    <form
+      action="/api/auth/callback/credentials"
+      method="post"
+      onSubmit={handleSubmit}
+      className="auth-form"
+      aria-labelledby="sign-in-heading"
+      aria-busy={submitting}
+    >
+      <div className="auth-field">
+        <label htmlFor="signin-identifier">Email address or mobile number</label>
+        <p id="signin-identifier-hint" className="auth-field__hint">
+          Enter the same detail used when the account was created.
+        </p>
+        <div className="auth-input-wrap">
+          <UserRound aria-hidden="true" size={19} />
+          <input
+            id="signin-identifier"
+            name="identifier"
+            type="text"
+            required
+            autoComplete="username"
+            enterKeyHint="next"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            aria-describedby={
+              identifierError
+                ? 'signin-identifier-hint signin-identifier-error'
+                : 'signin-identifier-hint'
+            }
+            aria-invalid={identifierError ? 'true' : 'false'}
+            value={identifier}
+            onBlur={(event) => setIdentifierError(validateIdentifier(event.currentTarget.value))}
+            onInvalid={(event) => {
+              event.preventDefault();
+              setIdentifierError(validateIdentifier(event.currentTarget.value));
+            }}
+            onChange={(event) => {
+              setIdentifier(event.target.value);
+              if (identifierError) setIdentifierError(validateIdentifier(event.target.value));
+              if (errorMsg) setErrorMsg(null);
+            }}
+          />
+        </div>
+        {identifierError ? (
+          <p id="signin-identifier-error" className="auth-field__error">
+            <span aria-hidden="true">!</span> {identifierError}
+          </p>
+        ) : null}
       </div>
 
-      <div>
-        <label htmlFor="signin-password" className="block text-sm font-medium text-content-primary">
-          Password
-        </label>
-        <div className="mt-1 flex gap-2">
+      <div className="auth-field">
+        <div className="auth-field__label-row">
+          <label htmlFor="signin-password">Password</label>
+          <Link href={`/${locale}/recover-access?returnUrl=${encodeURIComponent(returnUrl)}`}>
+            Forgot password?
+          </Link>
+        </div>
+        <p id="signin-password-hint" className="auth-field__hint">
+          Passwords are case-sensitive. Pasting from a password manager is supported.
+        </p>
+        <div className="auth-input-wrap auth-input-wrap--password">
+          <KeyRound aria-hidden="true" size={19} />
           <input
             id="signin-password"
+            name="password"
             type={showPassword ? 'text' : 'password'}
             required
             minLength={8}
             autoComplete="current-password"
+            enterKeyHint="done"
+            aria-describedby={
+              passwordError ? 'signin-password-hint signin-password-error' : 'signin-password-hint'
+            }
+            aria-invalid={passwordError ? 'true' : 'false'}
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="min-h-11 flex-1 rounded-md border border-border-default bg-bg-surface px-3 py-2 text-base text-content-primary"
+            onBlur={(event) => setPasswordError(validatePassword(event.currentTarget.value))}
+            onInvalid={(event) => {
+              event.preventDefault();
+              setPasswordError(validatePassword(event.currentTarget.value));
+            }}
+            onChange={(event) => {
+              setPassword(event.target.value);
+              if (passwordError) setPasswordError(validatePassword(event.target.value));
+              if (errorMsg) setErrorMsg(null);
+            }}
           />
           <button
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
             aria-pressed={showPassword}
-            className="inline-flex min-h-11 items-center rounded-md border border-action-secondary-border bg-bg-surface px-3 text-sm font-medium text-content-primary hover:bg-bg-surface-subtle"
+            className="auth-password-toggle"
           >
-            {showPassword ? 'Hide' : 'Show'}
+            {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
           </button>
         </div>
+        {passwordError ? (
+          <p id="signin-password-error" className="auth-field__error">
+            <span aria-hidden="true">!</span> {passwordError}
+          </p>
+        ) : null}
       </div>
 
       {errorMsg ? (
-        <p role="alert" className="rounded bg-error-bg p-3 text-sm text-error-fg">
-          {errorMsg}
-        </p>
+        <div ref={serverErrorRef} role="alert" tabIndex={-1} className="auth-form-alert">
+          <strong>We could not sign you in.</strong>
+          <span>{errorMsg}</span>
+        </div>
       ) : null}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-action-primary px-6 py-2.5 text-base font-medium text-content-on-primary hover:bg-action-primary-hover disabled:opacity-50"
-      >
-        {submitting ? 'Signing in…' : 'Sign in'}
+      <button type="submit" disabled={submitting} className="auth-submit">
+        <span>{submitting ? 'Checking your details…' : 'Sign in securely'}</span>
+        {submitting ? (
+          <span className="auth-spinner" aria-hidden="true" />
+        ) : (
+          <ArrowRight aria-hidden="true" />
+        )}
       </button>
+      <p className="auth-submit-status" role="status" aria-live="polite">
+        {submitting ? 'Signing in. Please wait.' : ''}
+      </p>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-sm">
-        <Link
-          href={`/${locale}/recover-access?returnUrl=${encodeURIComponent(returnUrl)}`}
-          className="text-link underline"
-        >
-          Forgot password or recover access?
-        </Link>
-        <Link href={`/${locale}`} className="text-content-secondary underline">
-          Return to home
+      <div className="auth-form__footer">
+        <span>Having trouble accessing your account?</span>
+        <Link href={`/${locale}/recover-access?returnUrl=${encodeURIComponent(returnUrl)}`}>
+          Recover account access
         </Link>
       </div>
     </form>

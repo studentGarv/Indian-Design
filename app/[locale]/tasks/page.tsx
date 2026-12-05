@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowRight, Clock3, FileCheck2, IndianRupee, Search } from 'lucide-react';
 import { setRequestLocale } from 'next-intl/server';
+import { FestivalFrame, ScaffoldHeader, SeasonalNotice } from '@/components/design-scaffold';
 import { SERVICE_TASKS } from '@/lib/data/tasks';
 import { TasksFiltersClient } from './TasksFiltersClient';
 
 interface TasksSearchParams {
+  q?: string;
   category?: string;
   fee?: string;
   sort?: string;
@@ -21,11 +24,15 @@ export async function generateMetadata({
   return {
     title: `Public Services${categoryPart}`,
     description:
-      'Browse and filter all public citizen services, verification tools, and renewal workflows.',
+      'Find and start public service registrations, verification tools, renewals, and certificates.',
   };
 }
 
 const PAGE_SIZE = 4;
+
+function categoryClass(category: string) {
+  return `service-card--${category.toLowerCase()}`;
+}
 
 export default function TasksListingPage({
   params,
@@ -36,21 +43,30 @@ export default function TasksListingPage({
 }) {
   const { locale } = params;
   setRequestLocale(locale);
+  const activeQuery = searchParams.q?.trim() || '';
   const activeCategory = searchParams.category || 'all';
   const activeFee = searchParams.fee || 'all';
   const activeSort = searchParams.sort || 'popular';
   const currentPage = Math.max(1, Number.parseInt(searchParams.page || '1', 10) || 1);
 
-  const categories = Array.from(new Set(SERVICE_TASKS.map((t) => t.category)));
+  const categories = Array.from(new Set(SERVICE_TASKS.map((task) => task.category)));
 
   let filtered = [...SERVICE_TASKS];
+  if (activeQuery) {
+    const normalizedQuery = activeQuery.toLocaleLowerCase(locale);
+    filtered = filtered.filter((task) =>
+      [task.title, task.shortDescription, task.category].some((value) =>
+        value.toLocaleLowerCase(locale).includes(normalizedQuery)
+      )
+    );
+  }
   if (activeCategory !== 'all') {
-    filtered = filtered.filter((t) => t.category === activeCategory);
+    filtered = filtered.filter((task) => task.category === activeCategory);
   }
   if (activeFee === 'free') {
-    filtered = filtered.filter((t) => t.feeInr === 0);
+    filtered = filtered.filter((task) => task.feeInr === 0);
   } else if (activeFee === 'paid') {
-    filtered = filtered.filter((t) => t.feeInr > 0);
+    filtered = filtered.filter((task) => task.feeInr > 0);
   }
 
   if (activeSort === 'title') {
@@ -64,129 +80,191 @@ export default function TasksListingPage({
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
   const pagedTasks = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const freeServiceCount = SERVICE_TASKS.filter((task) => task.feeInr === 0).length;
 
   function buildPageHref(pageNum: number) {
-    const qp = new URLSearchParams();
-    if (activeCategory !== 'all') qp.set('category', activeCategory);
-    if (activeFee !== 'all') qp.set('fee', activeFee);
-    if (activeSort !== 'popular') qp.set('sort', activeSort);
-    if (pageNum > 1) qp.set('page', String(pageNum));
-    const qs = qp.toString();
-    return qs ? `/${locale}/tasks?${qs}` : `/${locale}/tasks`;
+    const query = new URLSearchParams();
+    if (activeQuery) query.set('q', activeQuery);
+    if (activeCategory !== 'all') query.set('category', activeCategory);
+    if (activeFee !== 'all') query.set('fee', activeFee);
+    if (activeSort !== 'popular') query.set('sort', activeSort);
+    if (pageNum > 1) query.set('page', String(pageNum));
+    const queryString = query.toString();
+    return queryString ? `/${locale}/tasks?${queryString}` : `/${locale}/tasks`;
   }
 
   return (
-    <main id="main-content" className="mx-auto max-w-6xl px-4 py-8 text-content-primary">
-      <header className="mb-6">
-        <h1 className="text-3xl font-bold text-content-primary">All Public Services</h1>
-        <p className="mt-2 text-base text-content-secondary">
-          Showing {filtered.length} service{filtered.length === 1 ? '' : 's'}
-          {activeCategory !== 'all' ? ` in ${activeCategory}` : ''}.
-        </p>
-      </header>
+    <div className="scaffold-page service-page">
+      <FestivalFrame />
+      <SeasonalNotice />
+      <ScaffoldHeader locale={locale} />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-4">
-        <div className="lg:col-span-1">
-          <TasksFiltersClient
-            categories={categories}
-            activeCategory={activeCategory}
-            activeSort={activeSort}
-            activeFeeFilter={activeFee}
-          />
-        </div>
+      <main id="main-content" className="service-main">
+        <header className="scaffold-container service-hero">
+          <div className="service-hero__copy">
+            <p className="scaffold-eyebrow">Public service journey</p>
+            <h1>
+              Find your service.
+              <em>Know what comes next.</em>
+            </h1>
+            <p className="service-hero__lede">
+              Search registrations, certificates, renewals, and verification services. Every route
+              shows its time, fee, eligibility, and documents before you begin.
+            </p>
+            <a className="service-hero__search-link" href="#service-finder">
+              <Search aria-hidden="true" size={18} /> Find a service
+            </a>
+          </div>
 
-        <section aria-label="Service results" className="lg:col-span-3">
-          {pagedTasks.length === 0 ? (
-            <div className="rounded-lg border border-border-default bg-bg-surface p-8 text-center">
-              <h2 className="text-xl font-semibold text-content-primary">
-                No services match your filters
-              </h2>
-              <p className="mt-2 text-sm text-content-secondary">
-                Try clearing one or more filters, or visit the Help Center for assistance.
-              </p>
-              <div className="mt-4 flex flex-wrap justify-center gap-3">
-                <Link
-                  href={`/${locale}/tasks`}
-                  className="inline-flex min-h-11 items-center justify-center rounded-md bg-action-primary px-4 py-2 text-sm font-medium text-content-on-primary"
-                >
-                  Reset all filters
-                </Link>
-                <Link
-                  href={`/${locale}/help`}
-                  className="inline-flex min-h-11 items-center justify-center rounded-md border border-action-secondary-border bg-bg-surface px-4 py-2 text-sm font-medium text-content-primary"
-                >
-                  Contact support
-                </Link>
-              </div>
+          <figure className="service-script-board" aria-labelledby="service-script-caption">
+            <div className="service-script-board__words" aria-hidden="true">
+              <span lang="hi">सेवा</span>
+              <span lang="bn">সেবা</span>
+              <span lang="ta">சேவை</span>
+              <span lang="gu">સેવા</span>
             </div>
-          ) : (
-            <div className="space-y-4">
-              {pagedTasks.map((task) => (
-                <article
-                  key={task.slug}
-                  className="rounded-lg border border-border-default bg-bg-surface p-5"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="text-xs font-medium uppercase tracking-wide text-content-secondary">
-                        {task.category} · {task.estimatedTime}
-                      </p>
-                      <h2 className="mt-1 text-xl font-semibold text-content-primary">
-                        <Link href={`/${locale}/tasks/${task.slug}`} className="hover:underline">
-                          {task.title}
+            <div className="service-script-board__facts">
+              <span>
+                <strong>{SERVICE_TASKS.length}</strong> live examples
+              </span>
+              <span>
+                <strong>{freeServiceCount}</strong> free services
+              </span>
+              <span>
+                <strong>3</strong> clear stages
+              </span>
+            </div>
+            <figcaption id="service-script-caption">
+              One dependable path, designed to work across Indian scripts and contexts.
+            </figcaption>
+          </figure>
+        </header>
+
+        <section
+          id="service-finder"
+          className="service-finder"
+          aria-labelledby="service-results-title"
+        >
+          <div className="scaffold-container service-finder__layout">
+            <TasksFiltersClient
+              categories={categories}
+              activeQuery={activeQuery}
+              activeCategory={activeCategory}
+              activeSort={activeSort}
+              activeFeeFilter={activeFee}
+            />
+
+            <div className="service-results">
+              <div className="service-results__head">
+                <div>
+                  <p className="service-results__kicker">Available now</p>
+                  <h2 id="service-results-title">
+                    {filtered.length} service{filtered.length === 1 ? '' : 's'} found
+                  </h2>
+                </div>
+                <p aria-live="polite">
+                  {activeQuery ? `Results for “${activeQuery}”` : 'Browse all public services'}
+                  {activeCategory !== 'all' ? ` · ${activeCategory}` : ''}
+                </p>
+              </div>
+
+              {pagedTasks.length === 0 ? (
+                <div className="service-empty">
+                  <span aria-hidden="true">शून्य</span>
+                  <h3>No services match these filters</h3>
+                  <p>Try a broader search or clear the filters to see every available service.</p>
+                  <div>
+                    <Link
+                      className="service-button service-button--primary"
+                      href={`/${locale}/tasks`}
+                    >
+                      Reset all filters
+                    </Link>
+                    <Link className="service-button" href={`/${locale}/help`}>
+                      Get help
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <ol className="service-list">
+                  {pagedTasks.map((task, index) => (
+                    <li key={task.slug}>
+                      <article className={`service-card ${categoryClass(task.category)}`}>
+                        <div className="service-card__index" aria-hidden="true">
+                          {String((safePage - 1) * PAGE_SIZE + index + 1).padStart(2, '0')}
+                        </div>
+                        <div className="service-card__body">
+                          <p className="service-card__category">{task.category}</p>
+                          <h3>
+                            <Link href={`/${locale}/tasks/${task.slug}`}>{task.title}</Link>
+                          </h3>
+                          <p className="service-card__description">{task.shortDescription}</p>
+                          <dl className="service-card__facts">
+                            <div>
+                              <dt>
+                                <Clock3 aria-hidden="true" size={16} /> Time
+                              </dt>
+                              <dd>{task.estimatedTime}</dd>
+                            </div>
+                            <div>
+                              <dt>
+                                <IndianRupee aria-hidden="true" size={16} /> Fee
+                              </dt>
+                              <dd>{task.feeInr === 0 ? 'Free' : `₹${task.feeInr}`}</dd>
+                            </div>
+                            <div>
+                              <dt>
+                                <FileCheck2 aria-hidden="true" size={16} /> Documents
+                              </dt>
+                              <dd>{task.requiredDocuments.length}</dd>
+                            </div>
+                          </dl>
+                        </div>
+                        <Link
+                          className="service-card__action"
+                          href={`/${locale}/tasks/${task.slug}`}
+                        >
+                          Check eligibility <ArrowRight aria-hidden="true" size={18} />
                         </Link>
-                      </h2>
-                    </div>
-                    <span className="rounded bg-bg-surface-subtle px-3 py-1 text-sm font-medium text-content-primary">
-                      {task.feeInr === 0 ? 'Free (₹0)' : `₹${task.feeInr}`}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm text-content-secondary">{task.shortDescription}</p>
-                  <div className="mt-4">
-                    <Link
-                      href={`/${locale}/tasks/${task.slug}`}
-                      className="inline-flex min-h-11 items-center text-sm font-medium text-link underline"
-                    >
-                      View eligibility &amp; start
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
+                      </article>
+                    </li>
+                  ))}
+                </ol>
+              )}
 
-          {/* Pagination */}
-          {totalPages > 1 ? (
-            <nav
-              aria-label="Pagination"
-              className="mt-8 flex items-center justify-between border-t border-border-default pt-4"
-            >
-              <div className="flex flex-wrap gap-2">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => {
-                  const isCurrent = pageNum === safePage;
-                  return (
-                    <Link
-                      key={pageNum}
-                      href={buildPageHref(pageNum)}
-                      aria-current={isCurrent ? 'page' : undefined}
-                      className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border px-3 text-sm font-medium ${
-                        isCurrent
-                          ? 'border-action-primary bg-action-primary text-content-on-primary'
-                          : 'border-border-default bg-bg-surface text-content-primary hover:bg-bg-surface-subtle'
-                      }`}
-                    >
-                      {pageNum}
-                    </Link>
-                  );
-                })}
-              </div>
-              <p className="text-sm text-content-secondary">
-                Page {safePage} of {totalPages}
-              </p>
-            </nav>
-          ) : null}
+              {totalPages > 1 ? (
+                <nav aria-label="Service result pages" className="service-pagination">
+                  <p>
+                    Page {safePage} of {totalPages}
+                  </p>
+                  <div>
+                    {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNum) => {
+                      const isCurrent = pageNum === safePage;
+                      return (
+                        <Link
+                          key={pageNum}
+                          href={buildPageHref(pageNum)}
+                          aria-current={isCurrent ? 'page' : undefined}
+                        >
+                          <span className="sr-only">Page </span>
+                          {pageNum}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </nav>
+              ) : null}
+            </div>
+          </div>
         </section>
-      </div>
-    </main>
+      </main>
+
+      <footer className="scaffold-footer">
+        <div className="scaffold-container scaffold-footer__inner">
+          <p>Public-service examples built from the same accessible scaffold components.</p>
+          <span>स्पष्ट · Clear · தெளிவு</span>
+        </div>
+      </footer>
+    </div>
   );
 }

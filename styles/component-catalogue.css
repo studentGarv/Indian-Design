@@ -512,7 +512,7 @@
   --catalogue-sindoor: #d76c57;
   --catalogue-sindoor-deep: #f08a70;
   --catalogue-haldi: #eac05c;
-  --catalogue-indigo: #405f96;
+  --catalogue-indigo: #263e70;
   --catalogue-leaf: #80aa8c;
   --catalogue-paper: #28231b;
   --catalogue-ink: #f6edda;
@@ -529,6 +529,10 @@
   --color-action-primary-bg-hover: #89382d;
   --color-action-secondary-border: #9ab0dc;
   --color-focus-ring: #eac05c;
+}
+
+[data-theme='dark'] .catalogue-page button.bg-error-fg {
+  background-color: #9b2f36;
 }
 
 .catalogue-page .catalogue-main {
@@ -715,7 +719,7 @@
 
 .catalogue-foundation__list p {
   margin: 0.55rem 0 0;
-  color: rgb(255 248 235 / 72%);
+  color: rgb(255 248 235 / 86%);
   font-size: 0.76rem;
   line-height: 1.55;
 }
@@ -736,7 +740,7 @@
 }
 
 .catalogue-page .catalogue-index > p {
-  color: color-mix(in oklab, var(--catalogue-ink) 60%, transparent);
+  color: color-mix(in oklab, var(--catalogue-ink) 78%, transparent);
 }
 
 .catalogue-page .catalogue-index a {
@@ -849,7 +853,7 @@
 
 .catalogue-page .catalogue-spec__bar code {
   min-inline-size: 0;
-  color: rgb(255 248 235 / 72%);
+  color: rgb(255 248 235 / 90%);
   overflow-wrap: anywhere;
   text-align: end;
 }

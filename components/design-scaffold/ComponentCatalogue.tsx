@@ -248,7 +248,9 @@ function CodeSnippet({ id, label, children }: { id: string; label: string; child
   return (
     <div className="catalogue-code">
       <CopySnippet targetId={id} />
-      <pre aria-label={label}>
+      {/* The code block is intentionally focusable so keyboard users can scroll long snippets. */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+      <pre aria-label={label} tabIndex={0}>
         <code id={id}>{children}</code>
       </pre>
     </div>

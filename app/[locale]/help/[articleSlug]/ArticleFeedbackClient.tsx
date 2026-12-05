@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Check, Printer } from 'lucide-react';
 
 export function ArticleFeedbackClient() {
   const [helpful, setHelpful] = useState<'yes' | 'no' | null>(null);
@@ -8,85 +9,87 @@ export function ArticleFeedbackClient() {
   const [submitted, setSubmitted] = useState(false);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border-default pt-6">
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="inline-flex min-h-11 items-center justify-center rounded-md border border-action-secondary-border bg-bg-surface px-4 py-2 text-sm font-medium text-content-primary hover:bg-bg-surface-subtle"
-        >
-          Print or save as PDF
-        </button>
-      </div>
+    <div className="help-feedback">
+      <button type="button" className="help-print-button" onClick={() => window.print()}>
+        <Printer aria-hidden="true" size={18} />
+        Print or save as PDF
+      </button>
 
-      <section
-        aria-labelledby="feedback-heading"
-        className="rounded-lg border border-border-default bg-bg-surface-subtle p-5"
-      >
-        <h2 id="feedback-heading" className="text-lg font-semibold text-content-primary">
-          Was this helpful?
-        </h2>
+      <section className="help-feedback__panel" aria-labelledby="feedback-heading">
+        <div className="help-feedback__heading">
+          <p>Your experience</p>
+          <h2 id="feedback-heading">Was this guide helpful?</h2>
+        </div>
 
         {submitted ? (
-          <p role="status" className="mt-2 text-sm font-medium text-success-fg">
-            Thank you for your feedback.
-          </p>
+          <div className="help-feedback__success" role="status">
+            <span aria-hidden="true">
+              <Check size={20} />
+            </span>
+            <p>
+              <strong>Thank you for your feedback.</strong>
+              Your response will help improve this guidance.
+            </p>
+          </div>
         ) : (
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSubmitted(true);
+            aria-labelledby="feedback-heading"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (helpful) setSubmitted(true);
             }}
-            className="mt-3 space-y-4"
           >
-            <div className="flex gap-3">
-              <button
-                type="button"
-                aria-pressed={helpful === 'yes'}
-                onClick={() => setHelpful('yes')}
-                className={`inline-flex min-h-11 items-center rounded-md border px-5 py-2 text-sm font-medium ${
-                  helpful === 'yes'
-                    ? 'border-action-primary bg-action-primary text-content-on-primary'
-                    : 'border-border-default bg-bg-surface text-content-primary'
-                }`}
-              >
-                Yes
-              </button>
-              <button
-                type="button"
-                aria-pressed={helpful === 'no'}
-                onClick={() => setHelpful('no')}
-                className={`inline-flex min-h-11 items-center rounded-md border px-5 py-2 text-sm font-medium ${
-                  helpful === 'no'
-                    ? 'border-action-primary bg-action-primary text-content-on-primary'
-                    : 'border-border-default bg-bg-surface text-content-primary'
-                }`}
-              >
-                No
-              </button>
-            </div>
+            <fieldset>
+              <legend>Did this guide answer your question?</legend>
+              <div className="help-feedback__choices">
+                <label>
+                  <input
+                    type="radio"
+                    name="helpful"
+                    value="yes"
+                    checked={helpful === 'yes'}
+                    onChange={() => setHelpful('yes')}
+                    required
+                  />
+                  <span>
+                    <strong>Yes</strong>I know what to do next
+                  </span>
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="helpful"
+                    value="no"
+                    checked={helpful === 'no'}
+                    onChange={() => setHelpful('no')}
+                    required
+                  />
+                  <span>
+                    <strong>No</strong>I still need an answer
+                  </span>
+                </label>
+              </div>
+            </fieldset>
 
             {helpful ? (
-              <div className="space-y-3">
-                <label
-                  htmlFor="article-feedback-comment"
-                  className="block text-sm font-medium text-content-primary"
-                >
-                  Tell us more (optional)
-                </label>
+              <div className="help-feedback__comment">
+                <label htmlFor="article-feedback-comment">Tell us more (optional)</label>
+                <p id="article-feedback-hint">
+                  Do not include names, identity numbers, payment details, or passwords.
+                </p>
                 <textarea
                   id="article-feedback-comment"
-                  rows={3}
+                  name="comment"
+                  rows={4}
+                  maxLength={500}
                   value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                  className="w-full rounded-md border border-border-default bg-bg-surface p-3 text-sm text-content-primary"
+                  aria-describedby="article-feedback-hint"
+                  onChange={(event) => setComment(event.target.value)}
                 />
-                <button
-                  type="submit"
-                  className="inline-flex min-h-11 items-center justify-center rounded-md bg-action-primary px-5 py-2 text-sm font-medium text-content-on-primary"
-                >
-                  Submit feedback
-                </button>
+                <div>
+                  <span>{comment.length}/500</span>
+                  <button type="submit">Send feedback</button>
+                </div>
               </div>
             ) : null}
           </form>

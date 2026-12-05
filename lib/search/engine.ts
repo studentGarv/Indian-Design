@@ -131,9 +131,9 @@ const PUBLIC_CORPUS: IndexedDocument[] = [
   {
     id: 'help-account-recovery',
     type: 'help',
-    title: 'Recovering account access via email or mobile number',
-    excerpt: 'Step-by-step instructions to verify your identity and reset your password safely.',
-    path: '/help/recover-account-access',
+    title: 'Protect your account and recover access safely',
+    excerpt: 'Step-by-step guidance for secure recovery, strong passwords, and safer sessions.',
+    path: '/help/protect-account',
     language: 'en',
     keywords: ['recover', 'password', 'pasword', 'sign in', 'otp', 'phone'],
     category: 'Account & Security',
@@ -358,7 +358,9 @@ export function executeSearch(params: SearchQuery, isAuthenticated: boolean): Se
   });
 
   const total = matched.length;
-  const startIdx = (page - 1) * pageSize;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const startIdx = (safePage - 1) * pageSize;
   const paged = matched.slice(startIdx, startIdx + pageSize);
 
   const results: SearchResult[] = paged.map(({ doc, relevance }) => ({
@@ -384,7 +386,7 @@ export function executeSearch(params: SearchQuery, isAuthenticated: boolean): Se
   return {
     results,
     total,
-    page,
+    page: safePage,
     pageSize,
     query: params.query,
     normalizedQuery: tokens.join(' '),

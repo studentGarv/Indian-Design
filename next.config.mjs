@@ -14,9 +14,10 @@ const bundleAnalyzer = withBundleAnalyzer({
  * @returns {string}
  */
 export function buildCSP(nonce) {
+  const developmentEval = process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : '';
   const scriptSrc = nonce
     ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
-    : "script-src 'self' 'unsafe-inline'";
+    : `script-src 'self' 'unsafe-inline'${developmentEval}`;
 
   return [
     "default-src 'self'",
