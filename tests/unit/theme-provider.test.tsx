@@ -1,7 +1,12 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { ThemeProvider, useTheme, getThemeScript } from '@/components/theme-provider';
+import {
+  ThemeProvider,
+  useTheme,
+  getThemeScript,
+  resolveFestivalForDate,
+} from '@/components/theme-provider';
 
 // Mock component to test useTheme hook
 function ThemeConsumer() {
@@ -196,6 +201,31 @@ describe('getThemeScript', () => {
     // Script should check for 'light' and 'dark' values
     expect(script).toContain('light');
     expect(script).toContain('dark');
+  });
+});
+
+describe('resolveFestivalForDate', () => {
+  it.each([
+    ['Holi 2027', new Date(2027, 2, 23), 'holi'],
+    ['Baisakhi 2027', new Date(2027, 3, 14), 'baisakhi'],
+    ['Durga Puja 2027', new Date(2027, 9, 9), 'durga-puja'],
+    ['Diwali 2027', new Date(2027, 9, 29), 'diwali'],
+    ['Diwali 2028', new Date(2028, 9, 17), 'diwali'],
+  ])('activates %s only in its curated window', (_name, date, expected) => {
+    expect(resolveFestivalForDate(date)).toBe(expected);
+  });
+
+  it('does not use the former broad October-to-November Diwali range', () => {
+    expect(resolveFestivalForDate(new Date(2027, 9, 16))).toBe('none');
+    expect(resolveFestivalForDate(new Date(2027, 10, 20))).toBe('none');
+  });
+
+  it('does not guess moving festival dates for an unreviewed year', () => {
+    expect(resolveFestivalForDate(new Date(2035, 9, 25))).toBe('none');
+  });
+
+  it('returns none for an invalid date', () => {
+    expect(resolveFestivalForDate(new Date('invalid'))).toBe('none');
   });
 });
 

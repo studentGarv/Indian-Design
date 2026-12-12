@@ -1,13 +1,7 @@
 'use client';
 
 import { useTheme } from '@/components/theme-provider';
-
-const festivalNames = {
-  diwali: 'Diwali',
-  holi: 'Holi',
-  baisakhi: 'Baisakhi',
-  'durga-puja': 'Durga Puja',
-} as const;
+import { useTranslations } from 'next-intl';
 
 function Diya() {
   return (
@@ -50,17 +44,17 @@ export function FestivalFrame() {
 
 export function SeasonalNotice() {
   const { festival, setFestivalPreference } = useTheme();
+  const t = useTranslations('appearance');
 
   if (festival === 'none') return null;
+  const festivalName = t(festival === 'durga-puja' ? 'durgaPuja' : festival);
 
   return (
-    <aside className="seasonal-notice" aria-label="Active seasonal theme">
+    <aside className="seasonal-notice" aria-label={t('noticeLabel')}>
       <span className="seasonal-notice__mark" aria-hidden="true" />
-      <p>
-        Seasonal theme: <strong>{festivalNames[festival]}</strong>
-      </p>
+      <p>{t('notice', { festival: festivalName })}</p>
       <button type="button" onClick={() => setFestivalPreference('none')}>
-        Turn off
+        {t('turnOff')}
       </button>
     </aside>
   );

@@ -162,7 +162,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
                   <button type="button">Text action</button>
                 </div>
               </div>
-              <aside className="scaffold-token-panel">
+              <div className="scaffold-token-panel">
                 <h3>Semantic colour roles</h3>
                 <div className="scaffold-swatches">
                   <span className="scaffold-swatch">
@@ -186,7 +186,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
                     <code>gold</code>
                   </span>
                 </div>
-              </aside>
+              </div>
             </div>
           </div>
         </section>

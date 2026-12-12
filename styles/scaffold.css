@@ -7,6 +7,9 @@
   --scaffold-line: #d3c6ad;
   --scaffold-saffron: #c85b21;
   --scaffold-saffron-strong: #9f3f12;
+  --scaffold-on-ink-accent: #f2c252;
+  --scaffold-action: #9f3f12;
+  --scaffold-on-action: #fffdf7;
   --scaffold-indigo: #203b68;
   --scaffold-green: #24614a;
   --scaffold-gold: #d39b2a;
@@ -29,6 +32,7 @@
   --scaffold-line: #405047;
   --scaffold-saffron: #ff9c5b;
   --scaffold-saffron-strong: #ffb27e;
+  --scaffold-on-ink-accent: #8b350f;
   --scaffold-indigo: #9cbcf2;
   --scaffold-green: #8fd7b3;
   --scaffold-gold: #f2c252;
@@ -420,6 +424,10 @@ select {
   color: var(--scaffold-paper);
 }
 
+.scaffold-section--ink .scaffold-eyebrow {
+  color: var(--scaffold-on-ink-accent);
+}
+
 .scaffold-section--tint {
   background: color-mix(in srgb, var(--scaffold-surface-strong) 58%, var(--scaffold-paper));
 }
@@ -491,7 +499,7 @@ select {
 }
 
 .scaffold-card__number {
-  color: var(--card-accent, var(--scaffold-saffron));
+  color: var(--card-accent, var(--scaffold-saffron-strong));
   font-family: var(--font-editorial), Georgia, serif;
   font-size: 0.9rem;
   font-weight: 700;
@@ -568,9 +576,9 @@ select {
 }
 
 .scaffold-demo-buttons button:first-child {
-  background: var(--scaffold-saffron);
-  border-color: var(--scaffold-saffron);
-  color: #fff;
+  background: var(--scaffold-action);
+  border-color: var(--scaffold-action);
+  color: var(--scaffold-on-action);
 }
 
 .scaffold-token-panel {

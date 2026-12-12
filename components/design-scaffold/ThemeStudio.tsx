@@ -1,6 +1,7 @@
 'use client';
 
 import { RotateCcw } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import {
   useTheme,
   type DensityMode,
@@ -9,34 +10,27 @@ import {
   type ThemePreference,
 } from '@/components/theme-provider';
 
-const colourModes: ReadonlyArray<{ value: ThemePreference; label: string }> = [
-  { value: 'system', label: 'System' },
-  { value: 'light', label: 'Light' },
-  { value: 'dark', label: 'Dark' },
+const colourModes: readonly ThemePreference[] = ['system', 'light', 'dark'];
+
+const styleModes: readonly StyleMode[] = ['restrained', 'balanced', 'expressive'];
+
+const densities: readonly DensityMode[] = ['compact', 'comfortable', 'spacious'];
+
+const festivals: readonly FestivalPreference[] = [
+  'auto',
+  'none',
+  'diwali',
+  'holi',
+  'baisakhi',
+  'durga-puja',
 ];
 
-const styleModes: ReadonlyArray<{ value: StyleMode; label: string }> = [
-  { value: 'restrained', label: 'Restrained' },
-  { value: 'balanced', label: 'Balanced' },
-  { value: 'expressive', label: 'Expressive' },
-];
-
-const densities: ReadonlyArray<{ value: DensityMode; label: string }> = [
-  { value: 'compact', label: 'Compact' },
-  { value: 'comfortable', label: 'Comfortable' },
-  { value: 'spacious', label: 'Spacious' },
-];
-
-const festivals: ReadonlyArray<{ value: FestivalPreference; label: string }> = [
-  { value: 'auto', label: 'Automatic for the season' },
-  { value: 'none', label: 'Off' },
-  { value: 'diwali', label: 'Preview Diwali' },
-  { value: 'holi', label: 'Preview Holi' },
-  { value: 'baisakhi', label: 'Preview Baisakhi' },
-  { value: 'durga-puja', label: 'Preview Durga Puja' },
-];
+function festivalMessageKey(festival: Exclude<FestivalPreference, 'auto' | 'none'>) {
+  return festival === 'durga-puja' ? 'durgaPuja' : festival;
+}
 
 export function ThemeStudio() {
+  const t = useTranslations('appearance');
   const {
     theme,
     themePreference,
@@ -54,77 +48,80 @@ export function ThemeStudio() {
   return (
     <section id="theme-studio" className="scaffold-studio" aria-labelledby="theme-studio-title">
       <div className="scaffold-studio__intro">
-        <p className="scaffold-eyebrow">Live configuration</p>
-        <h2 id="theme-studio-title">Make the central theme your own</h2>
-        <p>
-          Change each axis independently. Accessibility, semantics, and component behaviour stay
-          stable beneath the visual layer.
-        </p>
+        <p className="scaffold-eyebrow">{t('liveConfiguration')}</p>
+        <h2 id="theme-studio-title">{t('title')}</h2>
+        <p>{t('description')}</p>
         <p className="scaffold-studio__status" aria-live="polite">
-          Current: {styleMode} · {density} · {theme} ·{' '}
-          {festival === 'none' ? 'seasonal layer off' : festival.replace('-', ' ')}
+          {t('current')}: {t(styleMode)} · {t(density)} · {t(theme)} ·{' '}
+          {festival === 'none'
+            ? t('seasonalOff')
+            : t(festivalMessageKey(festival))}
         </p>
       </div>
 
       <div className="scaffold-studio__controls">
         <fieldset className="scaffold-control-group">
-          <legend>Expression</legend>
+          <legend>{t('expression')}</legend>
           <div className="scaffold-segmented">
             {styleModes.map((option) => (
               <button
-                key={option.value}
+                key={option}
                 type="button"
-                aria-pressed={styleMode === option.value}
-                onClick={() => setStyleMode(option.value)}
+                aria-pressed={styleMode === option}
+                onClick={() => setStyleMode(option)}
               >
-                {option.label}
+                {t(option)}
               </button>
             ))}
           </div>
         </fieldset>
 
         <fieldset className="scaffold-control-group">
-          <legend>Density</legend>
+          <legend>{t('density')}</legend>
           <div className="scaffold-segmented">
             {densities.map((option) => (
               <button
-                key={option.value}
+                key={option}
                 type="button"
-                aria-pressed={density === option.value}
-                onClick={() => setDensity(option.value)}
+                aria-pressed={density === option}
+                onClick={() => setDensity(option)}
               >
-                {option.label}
+                {t(option)}
               </button>
             ))}
           </div>
         </fieldset>
 
         <fieldset className="scaffold-control-group">
-          <legend>Colour mode</legend>
+          <legend>{t('colourMode')}</legend>
           <div className="scaffold-segmented">
             {colourModes.map((option) => (
               <button
-                key={option.value}
+                key={option}
                 type="button"
-                aria-pressed={themePreference === option.value}
-                onClick={() => setThemePreference(option.value)}
+                aria-pressed={themePreference === option}
+                onClick={() => setThemePreference(option)}
               >
-                {option.label}
+                {t(option)}
               </button>
             ))}
           </div>
         </fieldset>
 
         <div className="scaffold-control-group">
-          <label htmlFor="festival-theme">Seasonal layer</label>
+          <label htmlFor="festival-theme">{t('seasonalLayer')}</label>
           <select
             id="festival-theme"
             value={festivalPreference}
             onChange={(event) => setFestivalPreference(event.target.value as FestivalPreference)}
           >
             {festivals.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
+              <option key={option} value={option}>
+                {option === 'auto'
+                  ? t('auto')
+                  : option === 'none'
+                    ? t('off')
+                    : t('preview', { festival: t(festivalMessageKey(option)) })}
               </option>
             ))}
           </select>
@@ -132,7 +129,7 @@ export function ThemeStudio() {
 
         <button type="button" className="scaffold-reset" onClick={resetAppearance}>
           <RotateCcw aria-hidden="true" />
-          Reset to accessible defaults
+          {t('reset')}
         </button>
       </div>
     </section>

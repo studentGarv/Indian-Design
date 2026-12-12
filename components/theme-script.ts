@@ -1,8 +1,12 @@
+import { FESTIVAL_WINDOWS } from '@/lib/festivals/calendar';
+
 /**
  * Synchronous head script for first-paint appearance. This file stays outside
  * the client boundary so the locale layout can render it on the server.
  */
 export function getThemeScript(): string {
+  const festivalWindows = JSON.stringify(FESTIVAL_WINDOWS);
+
   return [
     '(function() {',
     '  try {',
@@ -33,16 +37,18 @@ export function getThemeScript(): string {
     "    var festivalPreference = readCookie('festival') || 'auto';",
     "    var validFestival = ['auto', 'none', 'diwali', 'holi', 'baisakhi', 'durga-puja'];",
     "    if (validFestival.indexOf(festivalPreference) === -1) festivalPreference = 'auto';",
+    `    var festivalWindows = ${festivalWindows};`,
     '',
     '    var resolveFestival = function() {',
     "      if (festivalPreference !== 'auto') return festivalPreference;",
     '      var now = new Date();',
-    '      var marker = (now.getMonth() + 1) * 100 + now.getDate();',
-    "      if (marker >= 301 && marker <= 320) return 'holi';",
-    "      if (marker >= 410 && marker <= 418) return 'baisakhi';",
-    "      if (marker >= 920 && marker <= 1015) return 'durga-puja';",
-    "      if (marker >= 1016 && marker <= 1120) return 'diwali';",
-    "      return 'none';",
+    '      var windows = festivalWindows[now.getFullYear()];',
+    "      if (!windows) return 'none';",
+    "      var monthDay = String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');",
+    '      var active = windows.find(function(window) {',
+    '        return monthDay >= window.start && monthDay <= window.end;',
+    '      });',
+    "      return active ? active.festival : 'none';",
     '    };',
     '',
     '    var root = document.documentElement;',

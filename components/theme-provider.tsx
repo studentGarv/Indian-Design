@@ -2,7 +2,9 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import { resolveFestivalForDate } from '@/lib/festivals/calendar';
 export { getThemeScript } from '@/components/theme-script';
+export { resolveFestivalForDate } from '@/lib/festivals/calendar';
 
 export type Theme = 'light' | 'dark';
 export type ThemePreference = 'system' | Theme;
@@ -48,20 +50,6 @@ function isOneOf<T extends string>(value: string | null, options: readonly T[]):
 function setPreferenceCookie(name: string, value: string) {
   const maxAge = 31536000;
   document.cookie = name + '=' + value + '; max-age=' + maxAge + '; path=/; SameSite=Strict';
-}
-
-/**
- * Resolve a broad, configurable seasonal window. The date alone is used: no
- * religion, language, location, or identity is inferred.
- */
-export function resolveFestivalForDate(date: Date): Festival {
-  const marker = (date.getMonth() + 1) * 100 + date.getDate();
-
-  if (marker >= 301 && marker <= 320) return 'holi';
-  if (marker >= 410 && marker <= 418) return 'baisakhi';
-  if (marker >= 920 && marker <= 1015) return 'durga-puja';
-  if (marker >= 1016 && marker <= 1120) return 'diwali';
-  return 'none';
 }
 
 export function useTheme(): ThemeContextValue {

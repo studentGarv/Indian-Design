@@ -1,8 +1,13 @@
 import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
 import { LanguageSelector } from '@/components/shell/LanguageSelector';
 import { localeMetadata, supportedLocales, type SupportedLocale } from '@/lib/i18n/config';
 
-export function ScaffoldHeader({ locale }: { locale: string }) {
+export async function ScaffoldHeader({ locale }: { locale: string }) {
+  const [tNav, tCommon] = await Promise.all([
+    getTranslations({ locale, namespace: 'nav' }),
+    getTranslations({ locale, namespace: 'common' }),
+  ]);
   const locales = supportedLocales.map((code) => ({
     code,
     name: localeMetadata[code].name,
@@ -15,7 +20,7 @@ export function ScaffoldHeader({ locale }: { locale: string }) {
         <Link
           href={'/' + locale}
           className="scaffold-brand"
-          aria-label="Indian Design Scaffold home"
+          aria-label={`${tCommon('siteName')} — ${tNav('home')}`}
         >
           <span className="scaffold-brand__mark" aria-hidden="true">
             इ
@@ -26,22 +31,22 @@ export function ScaffoldHeader({ locale }: { locale: string }) {
           </span>
         </Link>
 
-        <nav className="scaffold-nav" aria-label="Primary">
-          <Link href={'/' + locale + '#foundations'}>Foundations</Link>
-          <Link href={'/' + locale + '/components'}>Components</Link>
-          <Link href={'/' + locale + '/patterns'}>Patterns</Link>
-          <Link href={'/' + locale + '#atlas'}>Design Atlas</Link>
-          <Link href={'/' + locale + '/tasks'}>Examples</Link>
+        <nav className="scaffold-nav" aria-label={tNav('mainMenu')}>
+          <Link href={'/' + locale + '#foundations'}>{tNav('foundations')}</Link>
+          <Link href={'/' + locale + '/components'}>{tNav('components')}</Link>
+          <Link href={'/' + locale + '/patterns'}>{tNav('patterns')}</Link>
+          <Link href={'/' + locale + '#atlas'}>{tNav('designAtlas')}</Link>
+          <Link href={'/' + locale + '/tasks'}>{tNav('examples')}</Link>
         </nav>
 
         <div className="scaffold-header__actions">
           <LanguageSelector
             currentLocale={locale as SupportedLocale}
             locales={locales}
-            ariaLabel="Change documentation language"
+            ariaLabel={tNav('changeLanguage')}
           />
           <Link className="scaffold-studio-link" href={'/' + locale + '#theme-studio'}>
-            Theme Studio
+            {tNav('themeStudio')}
           </Link>
         </div>
       </div>
