@@ -139,6 +139,286 @@
     "baisakhi": "ବୈଶାଖୀ",
     "durgaPuja": "ଦୁର୍ଗା ପୂଜା"
   },
+  "home": {
+    "metadata": {
+      "title": "ଭାରତୀୟ ଡିଜାଇନ୍ ସ୍କାଫୋଲ୍ଡ",
+      "description": "ଭାରତୀୟ ଡିଜିଟାଲ୍ ଉତ୍ପାଦ ପାଇଁ ଏକ ଜୀବନ୍ତ ଡିଜାଇନ୍ ଭିତ୍ତି: ସୁଗମ ଉପାଦାନ, ସାଂସ୍କୃତିକ ପ୍ରସଙ୍ଗ, ଅନୁକୂଳ ଥିମ୍ ଏବଂ କାର୍ଯ୍ୟାନ୍ୱୟନ-ପ୍ରସ୍ତୁତ ଆଧାର।"
+    },
+    "hero": {
+      "eyebrow": "ଭାରତୀୟ ଡିଜିଟାଲ୍ ଉତ୍ପାଦ ପାଇଁ ଜୀବନ୍ତ ଭିତ୍ତି",
+      "title": "ଡିଜାଇନ୍ କରନ୍ତୁ",
+      "titleEmphasis": "ପ୍ରସଙ୍ଗ ସହିତ।",
+      "description": "ସୁଗମତା, ବହୁଭାଷୀ କୌଶଳ, ସାଂସ୍କୃତିକ ଗବେଷଣା, ଉପାଦାନ ଏବଂ ଆଧୁନିକ ଭାରତୀୟ ଦୃଶ୍ୟ ଅଭିବ୍ୟକ୍ତିକୁ ଏକତ୍ର କରୁଥିବା ଅନୁକୂଳ, କାର୍ଯ୍ୟାନ୍ୱୟନ-ପ୍ରସ୍ତୁତ ଭିତ୍ତି।",
+      "explore": "ସିଷ୍ଟମ୍ ଦେଖନ୍ତୁ",
+      "tryStudio": "ଥିମ୍ ଷ୍ଟୁଡିଓ ପରଖନ୍ତୁ",
+      "specimenLabel": "ବହୁଭାଷୀ ଅକ୍ଷର ନମୁନା",
+      "starterLocales": "ପ୍ରାରମ୍ଭିକ ଭାଷା",
+      "expressionLevels": "ଅଭିବ୍ୟକ୍ତି ସ୍ତର",
+      "festivalLayers": "ପର୍ବ ସ୍ତର"
+    },
+    "foundations": {
+      "eyebrow": "ଆଧାର",
+      "title": "ପିକ୍ସେଲ୍ ପଛର ସିଦ୍ଧାନ୍ତ",
+      "description": "ଏକ ସହଭାଗୀ କେନ୍ଦ୍ରୀୟ ସିଷ୍ଟମ୍ ଦଳକୁ ସ୍ଥିରତା ଦିଏ। ଅନୁକୂଳ ସ୍ତର ଅର୍ଥ କିମ୍ବା ଆଚରଣ ନ ବଦଳାଇ ଅଭିବ୍ୟକ୍ତି ବଦଳାଏ।",
+      "items": {
+        "language": {
+          "title": "ବିନ୍ୟାସ ପୂର୍ବରୁ ଭାଷା",
+          "text": "ଅକ୍ଷରରୂପ, ବ୍ୟବଧାନ ଏବଂ ବିଷୟବସ୍ତୁ ଢାଞ୍ଚା ଭାରତୀୟ ଲିପିରେ ହିଁ ପରୀକ୍ଷା କରାଯାଏ—ଇଂରାଜୀ ପରେ ଯୋଡ଼ାଯାଏ ନାହିଁ।"
+        },
+        "context": {
+          "title": "ପ୍ରସଙ୍ଗ, କେବଳ ସାଜସଜ୍ଜା ନୁହେଁ",
+          "text": "ଆଞ୍ଚଳିକ ଏବଂ ଐତିହାସିକ ସନ୍ଦର୍ଭର କାରଣ ଓ ଉତ୍ସ ଥାଏ। ଅଳଙ୍କାର କ୍ରମକୁ ସହାୟତା କରେ, ତାହାର ସ୍ଥାନ ନିଏ ନାହିଁ।"
+        },
+        "accessible": {
+          "title": "ମୂଳରୁ ସୁଗମ",
+          "text": "କୀବୋର୍ଡ ବ୍ୟବହାର, କଣ୍ଟ୍ରାଷ୍ଟ, ଗତି ପସନ୍ଦ, ପଠନୀୟ ଘନତା ଏବଂ ଦୃଢ଼ ଉପାଦାନ ସ୍ଥିର ଭିତ୍ତି ଗଢ଼େ।"
+        }
+      }
+    },
+    "components": {
+      "eyebrow": "ଉପାଦାନ କର୍ମଶାଳା",
+      "title": "ସ୍ଥିର ଆଚରଣ, ନମନୀୟ ଅଭିବ୍ୟକ୍ତି",
+      "description": "ଉପାଦାନଗୁଡ଼ିକ ଅର୍ଥପୂର୍ଣ୍ଣ ଟୋକନ୍‌ରୁ ରଙ୍ଗ, ଘନତା, ଲିପି ଏବଂ ଦୃଶ୍ୟ ଚରିତ୍ର ପାଏ। ଦଳଗୁଡ଼ିକ CSS, React ଉପାଦାନ କିମ୍ବା Tailwind ପଦ୍ଧତି ବ୍ୟବହାର କରିପାରିବେ।",
+      "demo": {
+        "saved": "ଆପଣଙ୍କ ଆବେଦନ ସଞ୍ଚୟ ହୋଇଛି",
+        "savedDescription": "ପ୍ରସ୍ତୁତ ହେଲେ ଆଗକୁ ବଢ଼ନ୍ତୁ। ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସୂଚନା ଦାଖଲ ହୋଇନାହିଁ।",
+        "buttonLabel": "ବଟନ୍ ଉଦାହରଣ",
+        "primary": "ମୁଖ୍ୟ କାର୍ଯ୍ୟ",
+        "secondary": "ଦ୍ୱିତୀୟ କାର୍ଯ୍ୟ",
+        "text": "ପାଠ୍ୟ କାର୍ଯ୍ୟ"
+      },
+      "colourRoles": "ଅର୍ଥପୂର୍ଣ୍ଣ ରଙ୍ଗ ଭୂମିକା",
+      "swatches": {
+        "warm": "କାର୍ଯ୍ୟ / ଉଷ୍ମ",
+        "information": "ସୂଚନା",
+        "success": "ସଫଳତା",
+        "attention": "ଧ୍ୟାନ"
+      }
+    },
+    "atlas": {
+      "eyebrow": "ଜୀବନ୍ତ ସଂଗ୍ରହ",
+      "title": "ଡିଜାଇନ୍ ଆଟଲାସ୍",
+      "description": "ଐତିହାସିକ ସନ୍ଦର୍ଭ ଶିକ୍ଷା ସାମଗ୍ରୀ ଭାବେ ଦିଆଯାଇଛି—ଏକ ସମତଳ ‘ଭାରତୀୟ ଶୈଳୀ’ ଭାବେ ନୁହେଁ। ରାଜ୍ୟ ଓ ଆଞ୍ଚଳିକ ଆଟଲାସ୍ ପରେ ଯୋଡ଼ାଯାଇପାରିବ।",
+      "eras": {
+        "inscription": {
+          "time": "ପ୍ରାୟ 250 ଖ୍ରୀ.ପୂ.",
+          "title": "ଶିଳାଲେଖ ଏବଂ ନାଗରିକ ସ୍ପଷ୍ଟତା",
+          "text": "ସ୍ଥାୟୀତ୍ୱ ପାଇଁ ଖୋଦିତ ସାର୍ବଜନୀନ ବାର୍ତ୍ତା ସରଳ ଭାଷା, ଦୃଢ଼ କ୍ରମ ଏବଂ ଉଦ୍ଦେଶ୍ୟପୂର୍ଣ୍ଣ ସ୍ଥାନକୁ ସୂଚାଏ।"
+        },
+        "manuscripts": {
+          "time": "12ଶ–18ଶ ଶତାବ୍ଦୀ",
+          "title": "ପାଣ୍ଡୁଲିପି ବ୍ୟବସ୍ଥା",
+          "text": "ଧାର, ପୃଷ୍ଠା, ଶୀର୍ଷ ସଙ୍କେତ ଏବଂ ଚିତ୍ରିତ ବିରାମ ଘନ ସୂଚନା ପାଇଁ ଉପଯୋଗୀ ସମ୍ପାଦକୀୟ ଗଠନ ଦିଏ।"
+        },
+        "print": {
+          "time": "19ଶ–20ଶ ଶତାବ୍ଦୀ",
+          "title": "ବହୁ ଲିପିରେ ମୁଦ୍ରଣ",
+          "text": "ଖବରକାଗଜ, ଟିକେଟ୍, କ୍ୟାଲେଣ୍ଡର ଏବଂ ପ୍ୟାକେଜିଂ ଲିପି, ସଂଖ୍ୟା ଓ ରଙ୍ଗକୁ ସମତୁଲ କରିବାର ବ୍ୟବହାରିକ ଉପାୟ ଦେଖାଏ।"
+        },
+        "today": {
+          "time": "ଆଜି",
+          "title": "ଏକ ସିଷ୍ଟମ୍, ଅନେକ ପ୍ରସଙ୍ଗ",
+          "text": "ଏହି ଭିତ୍ତି ସେହି ଶିକ୍ଷାକୁ ଟୋକନ୍, ଉପାଦାନ, ବିଷୟବସ୍ତୁ ମାର୍ଗଦର୍ଶନ ଏବଂ ଅନୁକୂଳ ଉତ୍ପାଦ ଢାଞ୍ଚାରେ ପରିଣତ କରେ।"
+        }
+      }
+    },
+    "patterns": {
+      "eyebrow": "ଢାଞ୍ଚା ଏବଂ ଟେମ୍ପଲେଟ୍",
+      "title": "ଉପଯୋଗୀ ଆରମ୍ଭ, କଠୋର ସ୍କ୍ରିନ୍ ନୁହେଁ",
+      "description": "ଉତ୍ପାଦର ସ୍ୱତନ୍ତ୍ର ଆବଶ୍ୟକତା ପାଇଁ ସ୍ଥାନ ରଖି ପରୀକ୍ଷିତ ନାଭିଗେସନ୍, ଫର୍ମ, କାର୍ଯ୍ୟ ପ୍ରବାହ, ବିଷୟବସ୍ତୁ ପୃଷ୍ଠା ଏବଂ ଡ୍ୟାସବୋର୍ଡ ମିଶାନ୍ତୁ।",
+      "guided": {
+        "title": "ମାର୍ଗଦର୍ଶିତ କାର୍ଯ୍ୟ ପ୍ରବାହ",
+        "text": "ସ୍ପଷ୍ଟ ସ୍ଥିତି, ଏକ ସମୟରେ ଗୋଟିଏ ନିଷ୍ପତ୍ତି ଏବଂ ଅନିଶ୍ଚିତତା କମାଉଥିବା ଭାଷା।"
+      },
+      "editorial": {
+        "title": "ସମ୍ପାଦକୀୟ ବ୍ୟାଖ୍ୟା",
+        "text": "ସାରାଂଶ, ଉଦାହରଣ ଏବଂ ବହୁଭାଷୀ ପଠନ ସ୍ଥାନ ସହିତ ବିସ୍ତୃତ ମାର୍ଗଦର୍ଶନ।"
+      },
+      "explore": "ସମସ୍ତ ଢାଞ୍ଚା ଦେଖନ୍ତୁ"
+    },
+    "production": {
+      "eyebrow": "ଆପଣଙ୍କ ପ୍ରଯୁକ୍ତିକୁ ମେଳ ଖାଉଥିବାଟି ବ୍ୟବହାର କରନ୍ତୁ",
+      "title": "ସନ୍ଦର୍ଭରୁ ଉତ୍ପାଦନ ପର୍ଯ୍ୟନ୍ତ",
+      "description": "କେବଳ ଟୋକନ୍‌ରୁ ଆରମ୍ଭ କରନ୍ତୁ, ସୁଗମ ମାର୍କଅପ୍ କପି କରନ୍ତୁ କିମ୍ବା ସମ୍ପୂର୍ଣ୍ଣ ଉପାଦାନ ସ୍ତର ଗ୍ରହଣ କରନ୍ତୁ। ସିଷ୍ଟମ୍‌କୁ ଭାଗରେ ଶିଖାଯାଇପାରିବ।",
+      "formatsLabel": "ସମର୍ଥିତ କାର୍ଯ୍ୟାନ୍ୱୟନ ରୂପ",
+      "cssVariables": "CSS ଭେରିଏବଲ୍",
+      "reactComponents": "React ଉପାଦାନ",
+      "tailwindTokens": "Tailwind ଟୋକନ୍",
+      "localePatterns": "ଭାଷା ଢାଞ୍ଚା",
+      "examples": "ବର୍ତ୍ତମାନର ଉଦାହରଣ ଦେଖନ୍ତୁ",
+      "readAtlas": "ଆଟଲାସ୍ ପଢ଼ନ୍ତୁ"
+    },
+    "footer": {
+      "description": "ଭାରତୀୟ ଡିଜାଇନ୍ ସ୍କାଫୋଲ୍ଡ ଏକ ବିକାଶଶୀଳ ଡିଜାଇନ୍ ଭିତ୍ତି। ସାଂସ୍କୃତିକ ସନ୍ଦର୍ଭ ଗବେଷଣା, ଉତ୍ସ ଉଲ୍ଲେଖ ଏବଂ ସେମାନେ ପ୍ରତିନିଧିତ୍ୱ କରୁଥିବା ସମୁଦାୟ ସହ ସମୀକ୍ଷା ହେବା ଉଚିତ।",
+      "scope": "କେନ୍ଦ୍ରୀୟ ସିଷ୍ଟମ୍ · ଆଞ୍ଚଳିକ ସ୍ତର ପରେ"
+    }
+  },
+  "componentsPage": {
+    "metadata": {
+      "title": "ଉପାଦାନ",
+      "description": "ସଜୀବ ଉଦାହରଣ ଓ କାର୍ଯ୍ୟାନ୍ୱୟନ ମାର୍ଗଦର୍ଶନ ସହ ଭାରତୀୟ ଡିଜିଟାଲ୍ ଉତ୍ପାଦ ପାଇଁ ସୁଗମ ଓ ଅନୁକୂଳନଶୀଳ ଉପାଦାନ।"
+    },
+    "hero": {
+      "eyebrow": "ଉପାଦାନ କର୍ମଶାଳା",
+      "title": "ନିର୍ମାଣର ଆଧାର,",
+      "titleAccent": "ଭାରତୀୟ ଲୟ ସହିତ।",
+      "description": "ବହୁଭାଷୀ ଓ ସାର୍ବଜନୀନ ବ୍ୟବହାର ପାଇଁ ପ୍ରସ୍ତୁତ ନିୟନ୍ତ୍ରଣ। ଲିପି, ଘନତା, ରଙ୍ଗ ଓ ସାଂସ୍କୃତିକ ଅଭିବ୍ୟକ୍ତି ପ୍ରସଙ୍ଗ ଅନୁସାରେ ବଦଳିଲେ ମଧ୍ୟ ଆଚରଣ ଓ ଅର୍ଥ ସ୍ଥିର ରହେ।",
+      "back": "ସାରାଂଶକୁ ଫେରନ୍ତୁ",
+      "patterns": "ପ୍ୟାଟର୍ନ ଦେଖନ୍ତୁ"
+    },
+    "summary": {
+      "label": "Catalogue summary",
+      "groups": "component groups",
+      "primitives": "documented primitives",
+      "languages": "supported languages",
+      "foundation": "shared foundation",
+      "caption": "One component grammar, prepared for many scripts and product contexts."
+    },
+    "foundation": {
+      "eyebrow": "The stable layer",
+      "title": "ଅଳଙ୍କରଣ ବଦଳିଲେ ମଧ୍ୟ ଅର୍ଥ ବଦଳେ ନାହିଁ।",
+      "items": {
+        "behaviour": {
+          "title": "Behaviour first",
+          "text": "Keyboard, focus, validation, and status remain predictable."
+        },
+        "script": {
+          "title": "Script ready",
+          "text": "Controls grow, wrap, and read naturally across Indian scripts."
+        },
+        "context": {
+          "title": "Contextual expression",
+          "text": "Colour and geometry add character without changing meaning."
+        }
+      }
+    },
+    "catalogue": {
+      "general": {
+        "copied": "Copied",
+        "copyFailed": "Copy failed",
+        "copy": "Copy",
+        "liveComponent": "Live component",
+        "copyExample": "Copy {name} example",
+        "componentGroup": "Component group",
+        "categoriesLabel": "Component categories",
+        "onThisPage": "On this page"
+      },
+      "categories": {
+        "actions": {
+          "title": "Actions",
+          "description": "Use one clear primary action per region. Secondary and tertiary actions preserve hierarchy without hiding available choices."
+        },
+        "feedback": {
+          "title": "Feedback",
+          "description": "Pair colour with text and iconography. Use alerts for messages that need context and badges for compact, persistent status."
+        },
+        "forms": {
+          "title": "Forms",
+          "description": "Visible labels, persistent help, native autofill hints, and clear grouping help forms work across scripts and input methods."
+        },
+        "data": {
+          "title": "Data display",
+          "description": "Preserve table semantics on larger screens and provide an intentionally structured card representation when the available space becomes narrow."
+        },
+        "disclosure": {
+          "title": "Disclosure",
+          "description": "Accordions shorten supporting material without hiding a task’s essential requirements or primary decision."
+        },
+        "overlays": {
+          "title": "Overlays",
+          "description": "Reserve modal dialogs for decisions that genuinely interrupt the page. Keep the safe action easy to find and always return focus to the trigger."
+        }
+      },
+      "actions": {
+        "variants": "Variants",
+        "continue": "Continue",
+        "saveDraft": "Save draft",
+        "learnMore": "Learn more",
+        "remove": "Remove",
+        "notifications": "View notifications",
+        "states": "States",
+        "savingDraft": "Saving draft",
+        "saving": "Saving",
+        "disabledReason": "Complete the required fields first.",
+        "submit": "Submit",
+        "notes": {
+          "useTitle": "Use",
+          "useText": "For navigation, submission, confirmation, or a direct interface action.",
+          "avoidTitle": "Avoid",
+          "avoidText": "Multiple primary buttons competing within the same decision area.",
+          "accessibilityTitle": "Accessibility",
+          "accessibilityText": "Icon-only actions require a specific accessible name."
+        }
+      },
+      "feedback": {
+        "beforeTitle": "Before you begin",
+        "beforeText": "Keep your reference number nearby.",
+        "savedTitle": "Draft saved",
+        "savedText": "You can safely return to this work later.",
+        "checkTitle": "Check the document",
+        "checkText": "The uploaded scan is difficult to read.",
+        "failedTitle": "Submission failed",
+        "failedText": "Nothing was sent. Check your connection and try again.",
+        "statusExamples": "Status badge examples",
+        "statuses": {
+          "approved": "Approved",
+          "inReview": "In review",
+          "actionNeeded": "Action needed",
+          "notAccepted": "Not accepted",
+          "information": "Information"
+        }
+      },
+      "forms": {
+        "savedMessage": "Example saved locally for this preview.",
+        "exampleTitle": "Form component example",
+        "fullName": "Full name",
+        "nameHint": "Use the spelling shown on your supporting document.",
+        "namePlaceholder": "Name in your preferred script",
+        "preferredLanguage": "Preferred language",
+        "contactLegend": "How should we contact you?",
+        "email": "Email",
+        "phone": "Phone",
+        "context": "Additional context",
+        "contextHelp": "Write in any supported language.",
+        "reviewLabel": "I reviewed the information above",
+        "reviewDescription": "This example does not submit or store personal data.",
+        "saveExample": "Save example"
+      },
+      "data": {
+        "reference": "Reference",
+        "request": "Request",
+        "updated": "Updated",
+        "status": "Status",
+        "caption": "Recent design system requests",
+        "records": {
+          "grant": "Craft documentation grant",
+          "dateOne": "28 Nov 2026",
+          "review": "Language resource review",
+          "dateTwo": "30 Nov 2026",
+          "archive": "Archive image request",
+          "dateThree": "1 Dec 2026"
+        }
+      },
+      "disclosure": {
+        "whenTitle": "When should I use an accordion?",
+        "whenText": "Use it for optional explanations, definitions, or secondary details. Keep requirements and important warnings visible.",
+        "languageTitle": "Will it work with longer translations?",
+        "languageText": "Yes. Trigger text wraps, spacing uses relative units, and the disclosure icon remains separate from the label."
+      },
+      "overlays": {
+        "open": "Open confirmation example",
+        "title": "Publish this pattern?",
+        "description": "Teams will be able to use it immediately after publishing.",
+        "check": "Check the guidance, accessibility notes, and implementation example before making the pattern available.",
+        "keepEditing": "Keep editing",
+        "publish": "Publish pattern"
+      }
+    },
+    "footer": {
+      "description": "ଏହି ଉଦାହରଣଗୁଡ଼ିକ ଉତ୍ପାଦ ଦଳ ପାଇଁ ଉପଲବ୍ଧ ସେହି ଉପାଦାନଗୁଡ଼ିକୁ ବ୍ୟବହାର କରେ। ଦୃଶ୍ୟ ଶୈଳୀ ଓ ସାଂସ୍କୃତିକ ସ୍ତରରେ ଆଚରଣ ଓ ଅର୍ଥ ସମାନ ରହେ।",
+      "tagline": "ସୁଗମ ଭିତ୍ତି · ଅନୁକୂଳନଶୀଳ ଅଭିବ୍ୟକ୍ତି"
+    }
+  },
   "help": {
     "searchHelp": "ସହାୟତା ଲେଖା ଖୋଜନ୍ତୁ",
     "searchPlaceholder": "ସହାୟତା ଖୋଜନ୍ତୁ…",

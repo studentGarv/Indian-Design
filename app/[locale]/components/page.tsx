@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, Compass } from 'lucide-react';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import {
   ComponentCatalogue,
   FestivalFrame,
@@ -9,15 +9,23 @@ import {
   SeasonalNotice,
 } from '@/components/design-scaffold';
 
-export const metadata: Metadata = {
-  title: 'Components',
-  description:
-    'Accessible, adaptable components for Indian digital products, with live examples and implementation guidance.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  const t = await getTranslations({ locale: params.locale, namespace: 'componentsPage.metadata' });
 
-export default function ComponentsPage({ params }: { params: { locale: string } }) {
+  return {
+    title: t('title'),
+    description: t('description'),
+  };
+}
+
+export default async function ComponentsPage({ params }: { params: { locale: string } }) {
   const { locale } = params;
   setRequestLocale(locale);
+  const t = await getTranslations('componentsPage');
 
   return (
     <div className="scaffold-page catalogue-page">
@@ -28,26 +36,22 @@ export default function ComponentsPage({ params }: { params: { locale: string } 
       <main id="main-content" className="catalogue-main">
         <header className="scaffold-container catalogue-hero">
           <div className="catalogue-hero__copy">
-            <p className="scaffold-eyebrow">Component workshop</p>
+            <p className="scaffold-eyebrow">{t('hero.eyebrow')}</p>
             <h1>
-              Building blocks,
+              {t('hero.title')}
               <br />
-              <em>with Indian rhythm.</em>
+              <em>{t('hero.titleAccent')}</em>
             </h1>
-            <p className="catalogue-hero__lede">
-              Production-ready controls for multilingual, public-facing work. Their behaviour and
-              meaning stay stable while script, density, colour, and cultural expression adapt to
-              the context around them.
-            </p>
+            <p className="catalogue-hero__lede">{t('hero.description')}</p>
             <div className="scaffold-actions">
               <Link className="scaffold-button" href={'/' + locale + '#components'}>
-                <ArrowLeft aria-hidden="true" size={17} /> Back to overview
+                <ArrowLeft aria-hidden="true" size={17} /> {t('hero.back')}
               </Link>
               <Link
                 className="scaffold-button scaffold-button--secondary"
                 href={'/' + locale + '/patterns'}
               >
-                See patterns <ArrowUpRight aria-hidden="true" size={17} />
+                {t('hero.patterns')} <ArrowUpRight aria-hidden="true" size={17} />
               </Link>
             </div>
           </div>
@@ -59,26 +63,26 @@ export default function ComponentsPage({ params }: { params: { locale: string } 
               <span lang="ta">கூறுகள்</span>
               <span lang="gu">ઘટકો</span>
             </div>
-            <div className="catalogue-summary" aria-label="Catalogue summary">
+            <div className="catalogue-summary" aria-label={t('summary.label')}>
               <div>
                 <strong>6</strong>
-                <span>component groups</span>
+                <span>{t('summary.groups')}</span>
               </div>
               <div>
                 <strong>10+</strong>
-                <span>documented primitives</span>
+                <span>{t('summary.primitives')}</span>
               </div>
               <div>
                 <strong>10</strong>
-                <span>supported languages</span>
+                <span>{t('summary.languages')}</span>
               </div>
               <div>
                 <strong>1</strong>
-                <span>shared foundation</span>
+                <span>{t('summary.foundation')}</span>
               </div>
             </div>
             <figcaption id="catalogue-ledger-caption">
-              One component grammar, prepared for many scripts and product contexts.
+              {t('summary.caption')}
             </figcaption>
           </figure>
         </header>
@@ -86,26 +90,26 @@ export default function ComponentsPage({ params }: { params: { locale: string } 
         <section className="catalogue-foundation" aria-labelledby="catalogue-foundation-title">
           <div className="scaffold-container catalogue-foundation__inner">
             <div>
-              <p className="scaffold-eyebrow">The stable layer</p>
-              <h2 id="catalogue-foundation-title">Meaning does not change with the motif.</h2>
+              <p className="scaffold-eyebrow">{t('foundation.eyebrow')}</p>
+              <h2 id="catalogue-foundation-title">{t('foundation.title')}</h2>
             </div>
             {/* Safari can remove list semantics from grid lists with custom styling. */}
             {/* eslint-disable-next-line jsx-a11y/no-redundant-roles */}
             <ol className="catalogue-foundation__list" role="list">
               <li>
                 <span>01</span>
-                <strong>Behaviour first</strong>
-                <p>Keyboard, focus, validation, and status remain predictable.</p>
+                <strong>{t('foundation.items.behaviour.title')}</strong>
+                <p>{t('foundation.items.behaviour.text')}</p>
               </li>
               <li>
                 <span>02</span>
-                <strong>Script ready</strong>
-                <p>Controls grow, wrap, and read naturally across Indian scripts.</p>
+                <strong>{t('foundation.items.script.title')}</strong>
+                <p>{t('foundation.items.script.text')}</p>
               </li>
               <li>
                 <span>03</span>
-                <strong>Contextual expression</strong>
-                <p>Colour and geometry add character without changing meaning.</p>
+                <strong>{t('foundation.items.context.title')}</strong>
+                <p>{t('foundation.items.context.text')}</p>
               </li>
             </ol>
           </div>
@@ -118,12 +122,9 @@ export default function ComponentsPage({ params }: { params: { locale: string } 
 
       <footer className="scaffold-footer">
         <div className="scaffold-container scaffold-footer__inner">
-          <p>
-            These examples use the same components available to product teams. Behaviour and meaning
-            remain consistent across visual styles and cultural layers.
-          </p>
+          <p>{t('footer.description')}</p>
           <span>
-            <Compass aria-hidden="true" size={17} /> Accessible base · adaptable expression
+            <Compass aria-hidden="true" size={17} /> {t('footer.tagline')}
           </span>
         </div>
       </footer>

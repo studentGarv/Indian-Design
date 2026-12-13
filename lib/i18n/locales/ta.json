@@ -139,6 +139,206 @@
     "baisakhi": "பைசாகி",
     "durgaPuja": "துர்கா பூஜை"
   },
+  "home": {
+    "metadata": {"title": "இந்திய வடிவமைப்பு அடித்தளம்", "description": "இந்திய டிஜிட்டல் தயாரிப்புகளுக்கான உயிரோட்டமான வடிவமைப்பு அடித்தளம்: அணுகக்கூடிய கூறுகள், பண்பாட்டுச் சூழல், மாற்றத்தக்க கருப்பொருள்கள் மற்றும் செயலாக்கத் தயார் அடிப்படைகள்."},
+    "hero": {"eyebrow": "இந்திய டிஜிட்டல் தயாரிப்புகளுக்கான உயிரோட்டமான அடித்தளம்", "title": "வடிவமைக்கவும்", "titleEmphasis": "சூழலுடன்.", "description": "அணுகல்தன்மை, பன்மொழித் திறன், பண்பாட்டு ஆய்வு, கூறுகள் மற்றும் சமகால இந்திய காட்சி வெளிப்பாட்டை இணைக்கும் மாற்றத்தக்க, செயலாக்கத் தயார் அடித்தளம்.", "explore": "அமைப்பை ஆராய்க", "tryStudio": "தீம் ஸ்டுடியோவை முயல்க", "specimenLabel": "பன்மொழி எழுத்து மாதிரி", "starterLocales": "தொடக்க மொழிகள்", "expressionLevels": "வெளிப்பாட்டு நிலைகள்", "festivalLayers": "விழா அடுக்குகள்"},
+    "foundations": {
+      "eyebrow": "அடித்தளங்கள்", "title": "பிக்சல்களுக்கு அடியில் உள்ள கொள்கைகள்", "description": "பகிரப்பட்ட மைய அமைப்பு அணிகளுக்கு ஒருமைப்பாட்டை அளிக்கிறது. மாற்றத்தக்க அடுக்குகள் பொருள் அல்லது நடத்தையை மாற்றாமல் தோற்றத்தை மாற்றுகின்றன.",
+      "items": {
+        "language": {"title": "அமைப்புக்கு முன் மொழி", "text": "எழுத்துரு, இடைவெளி மற்றும் உள்ளடக்க வடிவங்கள் இந்திய எழுத்துமுறைகளில் சோதிக்கப்படுகின்றன—ஆங்கிலத்திற்குப் பிறகு சேர்க்கப்படுவதில்லை."},
+        "context": {"title": "சூழல், வெறும் அலங்காரம் அல்ல", "text": "பிராந்திய மற்றும் வரலாற்றுக் குறிப்புகளுக்கு காரணமும் ஆதாரமும் உண்டு. அலங்காரம் படிநிலையை ஆதரிக்கிறது; மாற்றுவதில்லை."},
+        "accessible": {"title": "இயல்பாகவே அணுகக்கூடியது", "text": "விசைப்பலகை பயன்பாடு, நிற வேறுபாடு, அசைவு விருப்பங்கள், வாசிக்கத்தக்க அடர்த்தி மற்றும் உறுதியான கூறுகள் நிலையான அடிப்படையாகின்றன."}
+      }
+    },
+    "components": {
+      "eyebrow": "கூறு பட்டறை", "title": "நிலையான நடத்தை, நெகிழ்வான வெளிப்பாடு", "description": "கூறுகள் பொருள்சார் டோக்கன்கள் மூலம் நிறம், அடர்த்தி, எழுத்துமுறை மற்றும் காட்சித் தன்மையைப் பெறுகின்றன. அணிகள் CSS, React கூறுகள் அல்லது Tailwind முறைகளைப் பயன்படுத்தலாம்.",
+      "demo": {"saved": "உங்கள் விண்ணப்பம் சேமிக்கப்பட்டது", "savedDescription": "தயாரானதும் தொடருங்கள். இதுவரை எந்தத் தகவலும் சமர்ப்பிக்கப்படவில்லை.", "buttonLabel": "பொத்தான் எடுத்துக்காட்டுகள்", "primary": "முதன்மை செயல்", "secondary": "இரண்டாம் செயல்", "text": "உரைச் செயல்"},
+      "colourRoles": "பொருள்சார் நிறப் பங்குகள்", "swatches": {"warm": "செயல் / வெம்மை", "information": "தகவல்", "success": "வெற்றி", "attention": "கவனம்"}
+    },
+    "atlas": {
+      "eyebrow": "உயிரோட்டமான காப்பகம்", "title": "வடிவமைப்பு வரைபடம்", "description": "வரலாற்றுக் குறிப்புகள் கற்றல் பொருளாக வழங்கப்படுகின்றன—ஒரே தட்டையான ‘இந்திய பாணி’யாக அல்ல. மாநில மற்றும் பிராந்திய வரைபடங்களைப் பின்னர் சேர்க்கலாம்.",
+      "eras": {
+        "inscription": {"time": "கி.மு. சுமார் 250", "title": "கல்வெட்டும் குடிமைத் தெளிவும்", "text": "நீடித்திருக்க செதுக்கப்பட்ட பொது செய்திகள் நேரடி மொழி, வலுவான படிநிலை மற்றும் திட்டமிட்ட இடமிடலைக் காட்டுகின்றன."},
+        "manuscripts": {"time": "12–18ஆம் நூற்றாண்டு", "title": "கையெழுத்துப் பிரதி அமைப்புகள்", "text": "விளிம்புகள், ஏடுகள், தலைக்குறிகள் மற்றும் ஓவிய இடைவெளிகள் அடர்த்தியான தகவலுக்கு பயனுள்ள தொகுப்பு அமைப்பை அளிக்கின்றன."},
+        "print": {"time": "19–20ஆம் நூற்றாண்டு", "title": "பல எழுத்துமுறைகளில் அச்சு", "text": "செய்தித்தாள்கள், சீட்டுகள், நாட்காட்டிகள் மற்றும் பொதிகள் எழுத்து, எண், நிறம் ஆகியவற்றைச் சமநிலைப்படுத்தும் நடைமுறைகளை காட்டுகின்றன."},
+        "today": {"time": "இன்று", "title": "ஒரு அமைப்பு, பல சூழல்கள்", "text": "இந்த அடித்தளம் அந்தப் பாடங்களை டோக்கன்கள், கூறுகள், உள்ளடக்க வழிகாட்டல் மற்றும் மாற்றத்தக்க தயாரிப்பு வடிவங்களாக மாற்றுகிறது."}
+      }
+    },
+    "patterns": {
+      "eyebrow": "வடிவங்கள் மற்றும் வார்ப்புருக்கள்", "title": "பயனுள்ள தொடக்கங்கள்; இறுக்கமான திரைகள் அல்ல", "description": "தயாரிப்புக்கே உரிய தேவைகளுக்கு இடமளித்து, சோதிக்கப்பட்ட வழிசெலுத்தல், படிவங்கள், பணிப்பாய்வுகள், உள்ளடக்கப் பக்கங்கள் மற்றும் தகவல் பலகைகளை இணைக்கவும்.",
+      "guided": {"title": "வழிகாட்டப்பட்ட பணிப்பாய்வு", "text": "தெளிவான நிலை, ஒரே நேரத்தில் ஒரு முடிவு, ஐயத்தைக் குறைக்கும் மொழி."},
+      "editorial": {"title": "தொகுப்பியல் விளக்கம்", "text": "சுருக்கங்கள், எடுத்துக்காட்டுகள் மற்றும் பன்மொழி வாசிப்பு இடத்துடன் விரிவான வழிகாட்டல்."},
+      "explore": "அனைத்து வடிவங்களையும் காண்க"
+    },
+    "production": {"eyebrow": "உங்கள் தொழில்நுட்பத்திற்கு ஏற்றதைப் பயன்படுத்துங்கள்", "title": "குறிப்பிலிருந்து தயாரிப்புக்கு", "description": "டோக்கன்களுடன் மட்டும் தொடங்கலாம், அணுகக்கூடிய குறியீட்டை நகலெடுக்கலாம் அல்லது முழுக் கூறு அடுக்கை ஏற்கலாம். அமைப்பை பகுதிகளாகக் கற்கலாம்.", "formatsLabel": "ஆதரிக்கப்படும் செயலாக்க வடிவங்கள்", "cssVariables": "CSS மாறிகள்", "reactComponents": "React கூறுகள்", "tailwindTokens": "Tailwind டோக்கன்கள்", "localePatterns": "மொழி வடிவங்கள்", "examples": "உள்ள எடுத்துக்காட்டுகளைக் காண்க", "readAtlas": "வரைபடத்தைப் படிக்கவும்"},
+    "footer": {"description": "இந்திய வடிவமைப்பு அடித்தளம் தொடர்ந்து வளர்கிறது. பண்பாட்டுக் குறிப்புகள் ஆய்வு செய்யப்பட்டு, ஆதாரம் குறிப்பிடப்பட்டு, அவை சார்ந்த சமூகங்களுடன் மதிப்பாய்வு செய்யப்பட வேண்டும்.", "scope": "மைய அமைப்பு · பிராந்திய அடுக்குகள் பின்னர்"}
+  },
+  "componentsPage": {
+    "metadata": {
+      "title": "கூறுகள்",
+      "description": "நேரடி எடுத்துக்காட்டுகள் மற்றும் செயலாக்க வழிகாட்டுதலுடன், இந்திய டிஜிட்டல் தயாரிப்புகளுக்கான அணுகக்கூடிய, மாற்றத்தக்க கூறுகள்."
+    },
+    "hero": {
+      "eyebrow": "கூறு பணிமனை",
+      "title": "கட்டுமானத் தொகுதிகள்,",
+      "titleAccent": "இந்தியத் தாளத்துடன்.",
+      "description": "பலமொழி, பொதுமக்கள் பயன்பாட்டுக்குத் தயாரான கட்டுப்பாடுகள். எழுத்துமுறை, அடர்த்தி, நிறம் மற்றும் பண்பாட்டு வெளிப்பாடு சூழலுக்கேற்ப மாறினாலும், அவற்றின் நடத்தை மற்றும் பொருள் நிலையாக இருக்கும்.",
+      "back": "மேலோட்டத்திற்குத் திரும்பு",
+      "patterns": "வடிவங்களைப் பார்க்க"
+    },
+    "summary": {
+      "label": "Catalogue summary",
+      "groups": "component groups",
+      "primitives": "documented primitives",
+      "languages": "supported languages",
+      "foundation": "shared foundation",
+      "caption": "One component grammar, prepared for many scripts and product contexts."
+    },
+    "foundation": {
+      "eyebrow": "The stable layer",
+      "title": "அலங்காரம் மாறினாலும் பொருள் மாறாது.",
+      "items": {
+        "behaviour": {
+          "title": "Behaviour first",
+          "text": "Keyboard, focus, validation, and status remain predictable."
+        },
+        "script": {
+          "title": "Script ready",
+          "text": "Controls grow, wrap, and read naturally across Indian scripts."
+        },
+        "context": {
+          "title": "Contextual expression",
+          "text": "Colour and geometry add character without changing meaning."
+        }
+      }
+    },
+    "catalogue": {
+      "general": {
+        "copied": "Copied",
+        "copyFailed": "Copy failed",
+        "copy": "Copy",
+        "liveComponent": "Live component",
+        "copyExample": "Copy {name} example",
+        "componentGroup": "Component group",
+        "categoriesLabel": "Component categories",
+        "onThisPage": "On this page"
+      },
+      "categories": {
+        "actions": {
+          "title": "Actions",
+          "description": "Use one clear primary action per region. Secondary and tertiary actions preserve hierarchy without hiding available choices."
+        },
+        "feedback": {
+          "title": "Feedback",
+          "description": "Pair colour with text and iconography. Use alerts for messages that need context and badges for compact, persistent status."
+        },
+        "forms": {
+          "title": "Forms",
+          "description": "Visible labels, persistent help, native autofill hints, and clear grouping help forms work across scripts and input methods."
+        },
+        "data": {
+          "title": "Data display",
+          "description": "Preserve table semantics on larger screens and provide an intentionally structured card representation when the available space becomes narrow."
+        },
+        "disclosure": {
+          "title": "Disclosure",
+          "description": "Accordions shorten supporting material without hiding a task’s essential requirements or primary decision."
+        },
+        "overlays": {
+          "title": "Overlays",
+          "description": "Reserve modal dialogs for decisions that genuinely interrupt the page. Keep the safe action easy to find and always return focus to the trigger."
+        }
+      },
+      "actions": {
+        "variants": "Variants",
+        "continue": "Continue",
+        "saveDraft": "Save draft",
+        "learnMore": "Learn more",
+        "remove": "Remove",
+        "notifications": "View notifications",
+        "states": "States",
+        "savingDraft": "Saving draft",
+        "saving": "Saving",
+        "disabledReason": "Complete the required fields first.",
+        "submit": "Submit",
+        "notes": {
+          "useTitle": "Use",
+          "useText": "For navigation, submission, confirmation, or a direct interface action.",
+          "avoidTitle": "Avoid",
+          "avoidText": "Multiple primary buttons competing within the same decision area.",
+          "accessibilityTitle": "Accessibility",
+          "accessibilityText": "Icon-only actions require a specific accessible name."
+        }
+      },
+      "feedback": {
+        "beforeTitle": "Before you begin",
+        "beforeText": "Keep your reference number nearby.",
+        "savedTitle": "Draft saved",
+        "savedText": "You can safely return to this work later.",
+        "checkTitle": "Check the document",
+        "checkText": "The uploaded scan is difficult to read.",
+        "failedTitle": "Submission failed",
+        "failedText": "Nothing was sent. Check your connection and try again.",
+        "statusExamples": "Status badge examples",
+        "statuses": {
+          "approved": "Approved",
+          "inReview": "In review",
+          "actionNeeded": "Action needed",
+          "notAccepted": "Not accepted",
+          "information": "Information"
+        }
+      },
+      "forms": {
+        "savedMessage": "Example saved locally for this preview.",
+        "exampleTitle": "Form component example",
+        "fullName": "Full name",
+        "nameHint": "Use the spelling shown on your supporting document.",
+        "namePlaceholder": "Name in your preferred script",
+        "preferredLanguage": "Preferred language",
+        "contactLegend": "How should we contact you?",
+        "email": "Email",
+        "phone": "Phone",
+        "context": "Additional context",
+        "contextHelp": "Write in any supported language.",
+        "reviewLabel": "I reviewed the information above",
+        "reviewDescription": "This example does not submit or store personal data.",
+        "saveExample": "Save example"
+      },
+      "data": {
+        "reference": "Reference",
+        "request": "Request",
+        "updated": "Updated",
+        "status": "Status",
+        "caption": "Recent design system requests",
+        "records": {
+          "grant": "Craft documentation grant",
+          "dateOne": "28 Nov 2026",
+          "review": "Language resource review",
+          "dateTwo": "30 Nov 2026",
+          "archive": "Archive image request",
+          "dateThree": "1 Dec 2026"
+        }
+      },
+      "disclosure": {
+        "whenTitle": "When should I use an accordion?",
+        "whenText": "Use it for optional explanations, definitions, or secondary details. Keep requirements and important warnings visible.",
+        "languageTitle": "Will it work with longer translations?",
+        "languageText": "Yes. Trigger text wraps, spacing uses relative units, and the disclosure icon remains separate from the label."
+      },
+      "overlays": {
+        "open": "Open confirmation example",
+        "title": "Publish this pattern?",
+        "description": "Teams will be able to use it immediately after publishing.",
+        "check": "Check the guidance, accessibility notes, and implementation example before making the pattern available.",
+        "keepEditing": "Keep editing",
+        "publish": "Publish pattern"
+      }
+    },
+    "footer": {
+      "description": "இந்த எடுத்துக்காட்டுகள் தயாரிப்புக் குழுக்களுக்கு கிடைக்கும் அதே கூறுகளைப் பயன்படுத்துகின்றன. காட்சி பாணிகளிலும் பண்பாட்டு அடுக்குகளிலும் நடத்தை மற்றும் பொருள் ஒரேபோல் இருக்கும்.",
+      "tagline": "அணுகக்கூடிய அடித்தளம் · மாற்றத்தக்க வெளிப்பாடு"
+    }
+  },
   "help": {
     "searchHelp": "உதவிக் கட்டுரைகளைத் தேடுக",
     "searchPlaceholder": "உதவியைத் தேடுக…",

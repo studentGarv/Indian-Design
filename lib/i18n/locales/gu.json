@@ -139,6 +139,286 @@
     "baisakhi": "બૈસાખી",
     "durgaPuja": "દુર્ગા પૂજા"
   },
+  "home": {
+    "metadata": {
+      "title": "ભારતીય ડિઝાઇન સ્કેફોલ્ડ",
+      "description": "ભારતીય ડિજિટલ ઉત્પાદનો માટે જીવંત ડિઝાઇન આધાર: સુલભ ઘટકો, સાંસ્કૃતિક સંદર્ભ, અનુકૂળ થીમ અને અમલ માટે તૈયાર પાયા."
+    },
+    "hero": {
+      "eyebrow": "ભારતીય ડિજિટલ ઉત્પાદનો માટે જીવંત આધાર",
+      "title": "ડિઝાઇન કરો",
+      "titleEmphasis": "સંદર્ભ સાથે.",
+      "description": "સુલભતા, બહુભાષી કારીગરી, સાંસ્કૃતિક સંશોધન, ઘટકો અને આધુનિક ભારતીય દૃશ્ય અભિવ્યક્તિને જોડતો અનુકૂળ, અમલ-તૈયાર આધાર.",
+      "explore": "સિસ્ટમ જુઓ",
+      "tryStudio": "થીમ સ્ટુડિયો અજમાવો",
+      "specimenLabel": "બહુભાષી અક્ષર નમૂનો",
+      "starterLocales": "પ્રારંભિક ભાષાઓ",
+      "expressionLevels": "અભિવ્યક્તિના સ્તરો",
+      "festivalLayers": "તહેવારના સ્તરો"
+    },
+    "foundations": {
+      "eyebrow": "પાયા",
+      "title": "પિક્સેલની પાછળના સિદ્ધાંતો",
+      "description": "સાંઝી કેન્દ્રીય સિસ્ટમ ટીમોને સાતત્ય આપે છે. અનુકૂળ સ્તરો અર્થ અથવા વર્તન બદલ્યા વિના અભિવ્યક્તિ બદલે છે.",
+      "items": {
+        "language": {
+          "title": "લેઆઉટ પહેલાં ભાષા",
+          "text": "ટાઇપોગ્રાફી, અંતર અને સામગ્રીના નમૂનાઓ ભારતીય લિપિઓમાં જ ચકાસાય છે—અંગ્રેજી પછી ઉમેરાતા નથી."
+        },
+        "context": {
+          "title": "સંદર્ભ, માત્ર સજાવટ નહીં",
+          "text": "પ્રાદેશિક અને ઐતિહાસિક સંદર્ભનું કારણ અને સ્રોત હોય છે. અલંકાર ક્રમને ટેકો આપે છે, તેનું સ્થાન લેતો નથી."
+        },
+        "accessible": {
+          "title": "મૂળથી જ સુલભ",
+          "text": "કીબોર્ડ ઉપયોગ, કોન્ટ્રાસ્ટ, ગતિ પસંદગી, વાંચી શકાય તેવી ઘનતા અને મજબૂત ઘટકો સ્થિર આધાર બનાવે છે."
+        }
+      }
+    },
+    "components": {
+      "eyebrow": "ઘટક કાર્યશાળા",
+      "title": "સ્થિર વર્તન, લવચીક અભિવ્યક્તિ",
+      "description": "ઘટકો અર્થસભર ટોકનથી રંગ, ઘનતા, લિપિ અને દૃશ્ય સ્વભાવ મેળવે છે. ટીમો CSS, React ઘટકો અથવા Tailwind રીતો વાપરી શકે છે.",
+      "demo": {
+        "saved": "તમારી અરજી સાચવાઈ છે",
+        "savedDescription": "તૈયાર થાઓ ત્યારે આગળ વધો. હજી કોઈ માહિતી મોકલાઈ નથી.",
+        "buttonLabel": "બટનના ઉદાહરણો",
+        "primary": "મુખ્ય ક્રિયા",
+        "secondary": "ગૌણ ક્રિયા",
+        "text": "લખાણ ક્રિયા"
+      },
+      "colourRoles": "અર્થસભર રંગ ભૂમિકાઓ",
+      "swatches": {
+        "warm": "ક્રિયા / ઉષ્મા",
+        "information": "માહિતી",
+        "success": "સફળતા",
+        "attention": "ધ્યાન"
+      }
+    },
+    "atlas": {
+      "eyebrow": "જીવંત સંગ્રહ",
+      "title": "ડિઝાઇન એટલસ",
+      "description": "ઐતિહાસિક સંદર્ભ શીખવાની સામગ્રી છે—એક સપાટ ‘ભારતીય શૈલી’ નહીં. રાજ્ય અને પ્રાદેશિક એટલસ પછી ઉમેરી શકાય.",
+      "eras": {
+        "inscription": {
+          "time": "આશરે ઈ.સ.પૂ. 250",
+          "title": "શિલાલેખ અને નાગરિક સ્પષ્ટતા",
+          "text": "ટકાઉપણું માટે કોતરાયેલા જાહેર સંદેશો સીધી ભાષા, મજબૂત ક્રમ અને વિચારપૂર્વકનું સ્થાન સૂચવે છે."
+        },
+        "manuscripts": {
+          "time": "12મી–18મી સદી",
+          "title": "હસ્તપ્રત પ્રણાલીઓ",
+          "text": "હાંસિયા, પાનાં, શીર્ષ સંકેતો અને ચિત્રિત વિરામ ઘન માહિતી માટે ઉપયોગી સંપાદકીય માળખું આપે છે."
+        },
+        "print": {
+          "time": "19મી–20મી સદી",
+          "title": "અનેક લિપિઓમાં મુદ્રણ",
+          "text": "સમાચારપત્રો, ટિકિટો, કેલેન્ડર અને પેકેજિંગ લિપિ, સંખ્યા અને રંગને સંતુલિત કરવાની વ્યવહારુ રીતો બતાવે છે."
+        },
+        "today": {
+          "time": "આજે",
+          "title": "એક સિસ્ટમ, અનેક સંદર્ભ",
+          "text": "આ આધાર એ શીખને ટોકન, ઘટકો, સામગ્રી માર્ગદર્શન અને અનુકૂળ ઉત્પાદન નમૂનાઓમાં ફેરવે છે."
+        }
+      }
+    },
+    "patterns": {
+      "eyebrow": "નમૂનાઓ અને ટેમ્પલેટ",
+      "title": "ઉપયોગી શરૂઆત, કઠોર સ્ક્રીન નહીં",
+      "description": "ઉત્પાદનની ખાસ જરૂરિયાત માટે જગ્યા રાખીને અજમાયેલ નેવિગેશન, ફોર્મ, કાર્યપ્રવાહ, સામગ્રી પૃષ્ઠો અને ડેશબોર્ડ જોડો.",
+      "guided": {
+        "title": "માર્ગદર્શિત કાર્યપ્રવાહ",
+        "text": "સ્પષ્ટ સ્થિતિ, એક સમયે એક નિર્ણય અને અનિશ્ચિતતા ઘટાડતી ભાષા."
+      },
+      "editorial": {
+        "title": "સંપાદકીય સમજણ",
+        "text": "સારાંશ, ઉદાહરણો અને બહુભાષી વાંચન જગ્યા સાથે વિસ્તૃત માર્ગદર્શન."
+      },
+      "explore": "બધા નમૂનાઓ જુઓ"
+    },
+    "production": {
+      "eyebrow": "તમારી ટેકનોલોજીને અનુકૂળ તે વાપરો",
+      "title": "સંદર્ભથી ઉત્પાદન સુધી",
+      "description": "ફક્ત ટોકનથી શરૂ કરો, સુલભ માર્કઅપ નકલ કરો અથવા સંપૂર્ણ ઘટક સ્તર અપનાવો. સિસ્ટમને ભાગોમાં શીખી શકાય છે.",
+      "formatsLabel": "સમર્થિત અમલ સ્વરૂપો",
+      "cssVariables": "CSS વેરિએબલ",
+      "reactComponents": "React ઘટકો",
+      "tailwindTokens": "Tailwind ટોકન",
+      "localePatterns": "ભાષા નમૂનાઓ",
+      "examples": "હાલના ઉદાહરણો જુઓ",
+      "readAtlas": "એટલસ વાંચો"
+    },
+    "footer": {
+      "description": "ભારતીય ડિઝાઇન સ્કેફોલ્ડ વિકસતો ડિઝાઇન આધાર છે. સાંસ્કૃતિક સંદર્ભોનું સંશોધન, શ્રેય અને તેઓ જે સમુદાયોને દર્શાવે છે તેમની સાથે સમીક્ષા થવી જોઈએ.",
+      "scope": "કેન્દ્રીય સિસ્ટમ · પ્રાદેશિક સ્તરો પછી"
+    }
+  },
+  "componentsPage": {
+    "metadata": {
+      "title": "ઘટકો",
+      "description": "જીવંત ઉદાહરણો અને અમલીકરણ માર્ગદર્શન સાથે ભારતીય ડિજિટલ ઉત્પાદનો માટે સુલભ અને અનુકૂલનક્ષમ ઘટકો."
+    },
+    "hero": {
+      "eyebrow": "ઘટક કાર્યશાળા",
+      "title": "નિર્માણના પાયા,",
+      "titleAccent": "ભારતીય લય સાથે.",
+      "description": "બહુભાષી અને જાહેર ઉપયોગ માટે તૈયાર નિયંત્રણો. લિપિ, ઘનતા, રંગ અને સાંસ્કૃતિક અભિવ્યક્તિ સંદર્ભ પ્રમાણે બદલાય છતાં તેમનું વર્તન અને અર્થ સ્થિર રહે છે.",
+      "back": "ઝાંખી પર પાછા જાઓ",
+      "patterns": "પૅટર્ન જુઓ"
+    },
+    "summary": {
+      "label": "Catalogue summary",
+      "groups": "component groups",
+      "primitives": "documented primitives",
+      "languages": "supported languages",
+      "foundation": "shared foundation",
+      "caption": "One component grammar, prepared for many scripts and product contexts."
+    },
+    "foundation": {
+      "eyebrow": "The stable layer",
+      "title": "અલંકાર બદલાય તો પણ અર્થ બદલાતો નથી.",
+      "items": {
+        "behaviour": {
+          "title": "Behaviour first",
+          "text": "Keyboard, focus, validation, and status remain predictable."
+        },
+        "script": {
+          "title": "Script ready",
+          "text": "Controls grow, wrap, and read naturally across Indian scripts."
+        },
+        "context": {
+          "title": "Contextual expression",
+          "text": "Colour and geometry add character without changing meaning."
+        }
+      }
+    },
+    "catalogue": {
+      "general": {
+        "copied": "Copied",
+        "copyFailed": "Copy failed",
+        "copy": "Copy",
+        "liveComponent": "Live component",
+        "copyExample": "Copy {name} example",
+        "componentGroup": "Component group",
+        "categoriesLabel": "Component categories",
+        "onThisPage": "On this page"
+      },
+      "categories": {
+        "actions": {
+          "title": "Actions",
+          "description": "Use one clear primary action per region. Secondary and tertiary actions preserve hierarchy without hiding available choices."
+        },
+        "feedback": {
+          "title": "Feedback",
+          "description": "Pair colour with text and iconography. Use alerts for messages that need context and badges for compact, persistent status."
+        },
+        "forms": {
+          "title": "Forms",
+          "description": "Visible labels, persistent help, native autofill hints, and clear grouping help forms work across scripts and input methods."
+        },
+        "data": {
+          "title": "Data display",
+          "description": "Preserve table semantics on larger screens and provide an intentionally structured card representation when the available space becomes narrow."
+        },
+        "disclosure": {
+          "title": "Disclosure",
+          "description": "Accordions shorten supporting material without hiding a task’s essential requirements or primary decision."
+        },
+        "overlays": {
+          "title": "Overlays",
+          "description": "Reserve modal dialogs for decisions that genuinely interrupt the page. Keep the safe action easy to find and always return focus to the trigger."
+        }
+      },
+      "actions": {
+        "variants": "Variants",
+        "continue": "Continue",
+        "saveDraft": "Save draft",
+        "learnMore": "Learn more",
+        "remove": "Remove",
+        "notifications": "View notifications",
+        "states": "States",
+        "savingDraft": "Saving draft",
+        "saving": "Saving",
+        "disabledReason": "Complete the required fields first.",
+        "submit": "Submit",
+        "notes": {
+          "useTitle": "Use",
+          "useText": "For navigation, submission, confirmation, or a direct interface action.",
+          "avoidTitle": "Avoid",
+          "avoidText": "Multiple primary buttons competing within the same decision area.",
+          "accessibilityTitle": "Accessibility",
+          "accessibilityText": "Icon-only actions require a specific accessible name."
+        }
+      },
+      "feedback": {
+        "beforeTitle": "Before you begin",
+        "beforeText": "Keep your reference number nearby.",
+        "savedTitle": "Draft saved",
+        "savedText": "You can safely return to this work later.",
+        "checkTitle": "Check the document",
+        "checkText": "The uploaded scan is difficult to read.",
+        "failedTitle": "Submission failed",
+        "failedText": "Nothing was sent. Check your connection and try again.",
+        "statusExamples": "Status badge examples",
+        "statuses": {
+          "approved": "Approved",
+          "inReview": "In review",
+          "actionNeeded": "Action needed",
+          "notAccepted": "Not accepted",
+          "information": "Information"
+        }
+      },
+      "forms": {
+        "savedMessage": "Example saved locally for this preview.",
+        "exampleTitle": "Form component example",
+        "fullName": "Full name",
+        "nameHint": "Use the spelling shown on your supporting document.",
+        "namePlaceholder": "Name in your preferred script",
+        "preferredLanguage": "Preferred language",
+        "contactLegend": "How should we contact you?",
+        "email": "Email",
+        "phone": "Phone",
+        "context": "Additional context",
+        "contextHelp": "Write in any supported language.",
+        "reviewLabel": "I reviewed the information above",
+        "reviewDescription": "This example does not submit or store personal data.",
+        "saveExample": "Save example"
+      },
+      "data": {
+        "reference": "Reference",
+        "request": "Request",
+        "updated": "Updated",
+        "status": "Status",
+        "caption": "Recent design system requests",
+        "records": {
+          "grant": "Craft documentation grant",
+          "dateOne": "28 Nov 2026",
+          "review": "Language resource review",
+          "dateTwo": "30 Nov 2026",
+          "archive": "Archive image request",
+          "dateThree": "1 Dec 2026"
+        }
+      },
+      "disclosure": {
+        "whenTitle": "When should I use an accordion?",
+        "whenText": "Use it for optional explanations, definitions, or secondary details. Keep requirements and important warnings visible.",
+        "languageTitle": "Will it work with longer translations?",
+        "languageText": "Yes. Trigger text wraps, spacing uses relative units, and the disclosure icon remains separate from the label."
+      },
+      "overlays": {
+        "open": "Open confirmation example",
+        "title": "Publish this pattern?",
+        "description": "Teams will be able to use it immediately after publishing.",
+        "check": "Check the guidance, accessibility notes, and implementation example before making the pattern available.",
+        "keepEditing": "Keep editing",
+        "publish": "Publish pattern"
+      }
+    },
+    "footer": {
+      "description": "આ ઉદાહરણો ઉત્પાદન ટીમોને ઉપલબ્ધ એ જ ઘટકો વાપરે છે. દૃશ્ય શૈલીઓ અને સાંસ્કૃતિક સ્તરોમાં વર્તન અને અર્થ એકસરખા રહે છે.",
+      "tagline": "સુલભ પાયો · અનુકૂલનક્ષમ અભિવ્યક્તિ"
+    }
+  },
   "help": {
     "searchHelp": "મદદ લેખો શોધો",
     "searchPlaceholder": "મદદ શોધો…",

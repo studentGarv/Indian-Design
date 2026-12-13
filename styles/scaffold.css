@@ -281,6 +281,13 @@ select {
   font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 0.92;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+html:not(:lang(en)) .scaffold-hero h1 {
+  letter-spacing: -0.02em;
+  line-height: 1.06;
 }
 
 .scaffold-hero h1 em {
@@ -1160,6 +1167,26 @@ select {
 
   .scaffold-header__inner {
     min-height: 4rem;
+    gap: 0.75rem;
+  }
+
+  .scaffold-brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .scaffold-brand__mark {
+    flex: none;
+  }
+
+  .scaffold-brand__mark + span {
+    min-width: 0;
+  }
+
+  .scaffold-brand strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .scaffold-brand small,
@@ -1176,7 +1203,9 @@ select {
   }
 
   .scaffold-hero h1 {
-    font-size: clamp(2.8rem, 15vw, 4.4rem);
+    max-width: 100%;
+    font-size: clamp(2.25rem, 1.5rem + 4vw, 3rem);
+    overflow-wrap: break-word;
   }
 
   .scaffold-card-grid,

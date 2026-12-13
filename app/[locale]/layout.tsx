@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import {
   Noto_Sans,
@@ -87,12 +87,14 @@ export async function generateMetadata({
     notFound();
   }
 
+  const t = await getTranslations({ locale, namespace: 'home.metadata' });
+
   return {
     title: {
-      template: '%s | Indian Design Scaffold',
-      default: 'Indian Design Scaffold',
+      template: `%s | ${t('title')}`,
+      default: t('title'),
     },
-    description: 'An adaptable design scaffold for building inclusive Indian digital products.',
+    description: t('description'),
     metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'),
     alternates: {
       languages: supportedLocales.reduce(

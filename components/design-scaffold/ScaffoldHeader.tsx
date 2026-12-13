@@ -4,9 +4,10 @@ import { LanguageSelector } from '@/components/shell/LanguageSelector';
 import { localeMetadata, supportedLocales, type SupportedLocale } from '@/lib/i18n/config';
 
 export async function ScaffoldHeader({ locale }: { locale: string }) {
-  const [tNav, tCommon] = await Promise.all([
+  const [tNav, tCommon, tHome] = await Promise.all([
     getTranslations({ locale, namespace: 'nav' }),
     getTranslations({ locale, namespace: 'common' }),
+    getTranslations({ locale, namespace: 'home.metadata' }),
   ]);
   const locales = supportedLocales.map((code) => ({
     code,
@@ -26,8 +27,7 @@ export async function ScaffoldHeader({ locale }: { locale: string }) {
             इ
           </span>
           <span>
-            <strong>Indian Design</strong>
-            <small>Scaffold</small>
+            <strong>{tHome('title')}</strong>
           </span>
         </Link>
 

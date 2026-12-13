@@ -139,6 +139,205 @@
     "baisakhi": "Baisakhi",
     "durgaPuja": "Durga Puja"
   },
+  "home": {
+    "metadata": {
+      "title": "Indian Design Scaffold",
+      "description": "A living design scaffold for Indian digital products: accessible components, cultural context, adaptable themes, and implementation-ready foundations."
+    },
+    "hero": {
+      "eyebrow": "A living foundation for Indian digital products",
+      "title": "Design with",
+      "titleEmphasis": "context.",
+      "description": "An adaptable, implementation-ready scaffold that brings together accessibility, multilingual craft, cultural research, components, and contemporary Indian visual expression.",
+      "explore": "Explore the system",
+      "tryStudio": "Try Theme Studio",
+      "specimenLabel": "Multilingual type specimen",
+      "starterLocales": "starter locales",
+      "expressionLevels": "expression levels",
+      "festivalLayers": "festival layers"
+    },
+    "foundations": {
+      "eyebrow": "Foundations",
+      "title": "Principles beneath the pixels",
+      "description": "A shared central system gives teams consistency. Adaptable layers let products change expression without changing meaning or behaviour.",
+      "items": {
+        "language": {
+          "title": "Language before layout",
+          "text": "Typography, spacing, and content patterns are tested across Indian scripts—not retrofitted after English."
+        },
+        "context": {
+          "title": "Context, not costume",
+          "text": "Regional and historic references carry a reason and a source. Ornament supports hierarchy rather than replacing it."
+        },
+        "accessible": {
+          "title": "Accessible by default",
+          "text": "Keyboard use, contrast, motion preferences, readable density, and resilient components form the stable base."
+        }
+      }
+    },
+    "components": {
+      "eyebrow": "Component workshop",
+      "title": "Stable behaviour, flexible expression",
+      "description": "Components inherit colour, density, script, and visual character through semantic tokens. Teams can use the CSS, React components, or Tailwind conventions.",
+      "demo": {
+        "saved": "Your application is saved",
+        "savedDescription": "Continue when you are ready. No information has been submitted yet.",
+        "buttonLabel": "Button examples",
+        "primary": "Primary action",
+        "secondary": "Secondary action",
+        "text": "Text action"
+      },
+      "colourRoles": "Semantic colour roles",
+      "swatches": {
+        "warm": "Action / warm",
+        "information": "Information",
+        "success": "Success",
+        "attention": "Attention"
+      }
+    },
+    "atlas": {
+      "eyebrow": "Living archive",
+      "title": "Design Atlas",
+      "description": "Historical references are presented as learning material—not as a single, flattened “Indian style.” State and regional atlases can be added later.",
+      "eras": {
+        "inscription": {
+          "time": "c. 250 BCE",
+          "title": "Inscription and civic clarity",
+          "text": "Public messages carved for durability suggest direct language, strong hierarchy, and deliberate placement."
+        },
+        "manuscripts": {
+          "time": "12th–18th c.",
+          "title": "Manuscript systems",
+          "text": "Margins, folios, rubrics, and illustrated pauses offer useful editorial structures for dense information."
+        },
+        "print": {
+          "time": "19th–20th c.",
+          "title": "Print in many scripts",
+          "text": "Newspapers, tickets, calendars, and packaging reveal practical ways to balance scripts, numbers, and colour."
+        },
+        "today": {
+          "time": "Today",
+          "title": "One system, many contexts",
+          "text": "The scaffold translates those lessons into tokens, components, content guidance, and adaptable product patterns."
+        }
+      }
+    },
+    "patterns": {
+      "eyebrow": "Patterns and templates",
+      "title": "Useful starting points, not rigid screens",
+      "description": "Combine proven navigation, forms, task flows, content pages, and dashboards while keeping space for product-specific needs.",
+      "guided": {
+        "title": "Guided task flow",
+        "text": "Clear status, one decision at a time, and language that lowers uncertainty."
+      },
+      "editorial": {
+        "title": "Editorial explainer",
+        "text": "Long-form guidance with summaries, examples, and multilingual reading space."
+      },
+      "explore": "Explore all patterns"
+    },
+    "production": {
+      "eyebrow": "Use what fits your stack",
+      "title": "From reference to production",
+      "description": "Start with tokens only, copy accessible markup, or adopt the complete component layer. The system is designed to be learned in pieces.",
+      "formatsLabel": "Supported implementation formats",
+      "cssVariables": "CSS variables",
+      "reactComponents": "React components",
+      "tailwindTokens": "Tailwind tokens",
+      "localePatterns": "Locale patterns",
+      "examples": "View existing examples",
+      "readAtlas": "Read the atlas"
+    },
+    "footer": {
+      "description": "Indian Design Scaffold is an evolving design foundation. Cultural references should be researched, credited, and reviewed with the communities they represent.",
+      "scope": "Central system · regional layers later"
+    }
+  },
+  "componentsPage": {
+    "metadata": {
+      "title": "Components",
+      "description": "Accessible, adaptable components for Indian digital products, with live examples and implementation guidance."
+    },
+    "hero": {
+      "eyebrow": "Component workshop",
+      "title": "Building blocks,",
+      "titleAccent": "with Indian rhythm.",
+      "description": "Production-ready controls for multilingual, public-facing work. Their behaviour and meaning stay stable while script, density, colour, and cultural expression adapt to the context around them.",
+      "back": "Back to overview",
+      "patterns": "See patterns"
+    },
+    "summary": {
+      "label": "Catalogue summary",
+      "groups": "component groups",
+      "primitives": "documented primitives",
+      "languages": "supported languages",
+      "foundation": "shared foundation",
+      "caption": "One component grammar, prepared for many scripts and product contexts."
+    },
+    "foundation": {
+      "eyebrow": "The stable layer",
+      "title": "Meaning does not change with the motif.",
+      "items": {
+        "behaviour": {
+          "title": "Behaviour first",
+          "text": "Keyboard, focus, validation, and status remain predictable."
+        },
+        "script": {
+          "title": "Script ready",
+          "text": "Controls grow, wrap, and read naturally across Indian scripts."
+        },
+        "context": {
+          "title": "Contextual expression",
+          "text": "Colour and geometry add character without changing meaning."
+        }
+      }
+    },
+    "catalogue": {
+      "general": {
+        "copied": "Copied",
+        "copyFailed": "Copy failed",
+        "copy": "Copy",
+        "liveComponent": "Live component",
+        "copyExample": "Copy {name} example",
+        "componentGroup": "Component group",
+        "categoriesLabel": "Component categories",
+        "onThisPage": "On this page"
+      },
+      "categories": {
+        "actions": { "title": "Actions", "description": "Use one clear primary action per region. Secondary and tertiary actions preserve hierarchy without hiding available choices." },
+        "feedback": { "title": "Feedback", "description": "Pair colour with text and iconography. Use alerts for messages that need context and badges for compact, persistent status." },
+        "forms": { "title": "Forms", "description": "Visible labels, persistent help, native autofill hints, and clear grouping help forms work across scripts and input methods." },
+        "data": { "title": "Data display", "description": "Preserve table semantics on larger screens and provide an intentionally structured card representation when the available space becomes narrow." },
+        "disclosure": { "title": "Disclosure", "description": "Accordions shorten supporting material without hiding a task’s essential requirements or primary decision." },
+        "overlays": { "title": "Overlays", "description": "Reserve modal dialogs for decisions that genuinely interrupt the page. Keep the safe action easy to find and always return focus to the trigger." }
+      },
+      "actions": {
+        "variants": "Variants", "continue": "Continue", "saveDraft": "Save draft", "learnMore": "Learn more", "remove": "Remove", "notifications": "View notifications", "states": "States", "savingDraft": "Saving draft", "saving": "Saving", "disabledReason": "Complete the required fields first.", "submit": "Submit",
+        "notes": { "useTitle": "Use", "useText": "For navigation, submission, confirmation, or a direct interface action.", "avoidTitle": "Avoid", "avoidText": "Multiple primary buttons competing within the same decision area.", "accessibilityTitle": "Accessibility", "accessibilityText": "Icon-only actions require a specific accessible name." }
+      },
+      "feedback": {
+        "beforeTitle": "Before you begin", "beforeText": "Keep your reference number nearby.", "savedTitle": "Draft saved", "savedText": "You can safely return to this work later.", "checkTitle": "Check the document", "checkText": "The uploaded scan is difficult to read.", "failedTitle": "Submission failed", "failedText": "Nothing was sent. Check your connection and try again.", "statusExamples": "Status badge examples",
+        "statuses": { "approved": "Approved", "inReview": "In review", "actionNeeded": "Action needed", "notAccepted": "Not accepted", "information": "Information" }
+      },
+      "forms": {
+        "savedMessage": "Example saved locally for this preview.", "exampleTitle": "Form component example", "fullName": "Full name", "nameHint": "Use the spelling shown on your supporting document.", "namePlaceholder": "Name in your preferred script", "preferredLanguage": "Preferred language", "contactLegend": "How should we contact you?", "email": "Email", "phone": "Phone", "context": "Additional context", "contextHelp": "Write in any supported language.", "reviewLabel": "I reviewed the information above", "reviewDescription": "This example does not submit or store personal data.", "saveExample": "Save example"
+      },
+      "data": {
+        "reference": "Reference", "request": "Request", "updated": "Updated", "status": "Status", "caption": "Recent design system requests",
+        "records": { "grant": "Craft documentation grant", "dateOne": "28 Nov 2026", "review": "Language resource review", "dateTwo": "30 Nov 2026", "archive": "Archive image request", "dateThree": "1 Dec 2026" }
+      },
+      "disclosure": {
+        "whenTitle": "When should I use an accordion?", "whenText": "Use it for optional explanations, definitions, or secondary details. Keep requirements and important warnings visible.", "languageTitle": "Will it work with longer translations?", "languageText": "Yes. Trigger text wraps, spacing uses relative units, and the disclosure icon remains separate from the label."
+      },
+      "overlays": {
+        "open": "Open confirmation example", "title": "Publish this pattern?", "description": "Teams will be able to use it immediately after publishing.", "check": "Check the guidance, accessibility notes, and implementation example before making the pattern available.", "keepEditing": "Keep editing", "publish": "Publish pattern"
+      }
+    },
+    "footer": {
+      "description": "These examples use the same components available to product teams. Behaviour and meaning remain consistent across visual styles and cultural layers.",
+      "tagline": "Accessible base · adaptable expression"
+    }
+  },
   "help": {
     "searchHelp": "Search help articles",
     "searchPlaceholder": "Search for help…",

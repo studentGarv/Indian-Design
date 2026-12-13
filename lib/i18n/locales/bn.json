@@ -139,6 +139,191 @@
     "baisakhi": "বৈশাখী",
     "durgaPuja": "দুর্গাপূজা"
   },
+  "home": {
+    "metadata":{"title":"ভারতীয় ডিজাইন স্ক্যাফোল্ড","description":"ভারতীয় ডিজিটাল পণ্যের জীবন্ত ডিজাইন ভিত্তি: সহজলভ্য উপাদান, সাংস্কৃতিক প্রেক্ষিত, মানিয়ে নেওয়া থিম ও বাস্তবায়ন-প্রস্তুত ভিত্তি।"},
+    "hero":{"eyebrow":"ভারতীয় ডিজিটাল পণ্যের জীবন্ত ভিত্তি","title":"ডিজাইন করুন","titleEmphasis":"প্রেক্ষিতসহ।","description":"সহজলভ্যতা, বহুভাষিক কারুকাজ, সাংস্কৃতিক গবেষণা, উপাদান ও সমকালীন ভারতীয় দৃশ্যভাষাকে একত্র করা নমনীয়, বাস্তবায়ন-প্রস্তুত ভিত্তি।","explore":"সিস্টেম দেখুন","tryStudio":"থিম স্টুডিও ব্যবহার করুন","specimenLabel":"বহুভাষিক অক্ষর নমুনা","starterLocales":"প্রারম্ভিক ভাষা","expressionLevels":"প্রকাশের স্তর","festivalLayers":"উৎসবের স্তর"},
+    "foundations":{"eyebrow":"ভিত্তি","title":"পিক্সেলের নিচের নীতি","description":"একটি অভিন্ন কেন্দ্রীয় সিস্টেম দলকে সামঞ্জস্য দেয়। নমনীয় স্তর অর্থ বা আচরণ না বদলে প্রকাশ বদলাতে দেয়।","items":{
+      "language":{"title":"বিন্যাসের আগে ভাষা","text":"টাইপোগ্রাফি, ফাঁক ও বিষয়বস্তুর ধরন ভারতীয় লিপিতেই পরীক্ষা করা হয়—ইংরেজির পরে জুড়ে দেওয়া হয় না।"},
+      "context":{"title":"প্রেক্ষিত, শুধু সাজ নয়","text":"আঞ্চলিক ও ঐতিহাসিক উল্লেখের কারণ ও উৎস থাকে। অলংকরণ ক্রমবিন্যাসকে সহায়তা করে, প্রতিস্থাপন নয়।"},
+      "accessible":{"title":"স্বাভাবিকভাবেই সহজলভ্য","text":"কীবোর্ড ব্যবহার, বৈপরীত্য, গতির পছন্দ, পাঠযোগ্য ঘনত্ব ও দৃঢ় উপাদান স্থায়ী ভিত্তি তৈরি করে।"}
+    }},
+    "components":{"eyebrow":"উপাদান কর্মশালা","title":"স্থির আচরণ, নমনীয় প্রকাশ","description":"অর্থবহ টোকেন থেকে উপাদান রং, ঘনত্ব, লিপি ও দৃশ্যচরিত্র পায়। দল CSS, React উপাদান বা Tailwind রীতি ব্যবহার করতে পারে।","demo":{"saved":"আপনার আবেদন সংরক্ষিত হয়েছে","savedDescription":"প্রস্তুত হলে চালিয়ে যান। এখনও কোনো তথ্য জমা পড়েনি।","buttonLabel":"বোতামের উদাহরণ","primary":"প্রধান কাজ","secondary":"দ্বিতীয় কাজ","text":"লেখা কাজ"},"colourRoles":"অর্থবহ রঙের ভূমিকা","swatches":{"warm":"কাজ / উষ্ণ","information":"তথ্য","success":"সাফল্য","attention":"মনোযোগ"}},
+    "atlas":{"eyebrow":"জীবন্ত সংগ্রহশালা","title":"ডিজাইন অ্যাটলাস","description":"ঐতিহাসিক উল্লেখ শেখার উপকরণ—একটি সমতল ‘ভারতীয় ধরন’ নয়। রাজ্য ও আঞ্চলিক অ্যাটলাস পরে যোগ করা যাবে।","eras":{
+      "inscription":{"time":"আনু. ২৫০ খ্রিস্টপূর্ব","title":"শিলালিপি ও নাগরিক স্পষ্টতা","text":"স্থায়িত্বের জন্য খোদাই করা জনবার্তা সরাসরি ভাষা, দৃঢ় ক্রম ও সচেতন অবস্থানের শিক্ষা দেয়।"},
+      "manuscripts":{"time":"১২শ–১৮শ শতক","title":"পাণ্ডুলিপি ব্যবস্থা","text":"প্রান্ত, পত্র, শিরোনামচিহ্ন ও চিত্রিত বিরতি ঘন তথ্যের উপযোগী সম্পাদকীয় কাঠামো দেয়।"},
+      "print":{"time":"১৯শ–২০শ শতক","title":"বহু লিপিতে মুদ্রণ","text":"সংবাদপত্র, টিকিট, ক্যালেন্ডার ও মোড়ক লিপি, সংখ্যা ও রঙের ভারসাম্যের ব্যবহারিক পথ দেখায়।"},
+      "today":{"time":"আজ","title":"এক সিস্টেম, বহু প্রেক্ষিত","text":"এই ভিত্তি সেই শিক্ষা টোকেন, উপাদান, বিষয় নির্দেশনা ও নমনীয় পণ্যধরনে রূপ দেয়।"}
+    }},
+    "patterns":{"eyebrow":"প্যাটার্ন ও টেমপ্লেট","title":"কাজের সূচনা, কঠোর পর্দা নয়","description":"পণ্যের নিজস্ব প্রয়োজনের জায়গা রেখে পরীক্ষিত নেভিগেশন, ফর্ম, কাজের ধারা, বিষয়পৃষ্ঠা ও ড্যাশবোর্ড মিলিয়ে নিন।","guided":{"title":"নির্দেশিত কাজের ধারা","text":"স্পষ্ট অবস্থা, একবারে এক সিদ্ধান্ত, আর অনিশ্চয়তা কমানো ভাষা।"},"editorial":{"title":"সম্পাদকীয় ব্যাখ্যা","text":"সারাংশ, উদাহরণ ও বহুভাষিক পাঠের জায়গাসহ বিস্তারিত নির্দেশনা।"},"explore":"সব প্যাটার্ন দেখুন"},
+    "production":{"eyebrow":"আপনার প্রযুক্তির উপযোগীটি নিন","title":"তথ্যসূত্র থেকে বাস্তব পণ্য","description":"শুধু টোকেন দিয়ে শুরু করুন, সহজলভ্য মার্কআপ নকল করুন বা সম্পূর্ণ উপাদান স্তর নিন। সিস্টেমটি অংশে শেখা যায়।","formatsLabel":"সমর্থিত বাস্তবায়ন ধরন","cssVariables":"CSS ভেরিয়েবল","reactComponents":"React উপাদান","tailwindTokens":"Tailwind টোকেন","localePatterns":"ভাষার প্যাটার্ন","examples":"বর্তমান উদাহরণ দেখুন","readAtlas":"অ্যাটলাস পড়ুন"},
+    "footer":{"description":"ভারতীয় ডিজাইন স্ক্যাফোল্ড একটি বিকাশমান ভিত্তি। সাংস্কৃতিক উল্লেখ গবেষণা, স্বীকৃতি এবং সংশ্লিষ্ট সম্প্রদায়ের সঙ্গে পর্যালোচনা করা উচিত।","scope":"কেন্দ্রীয় সিস্টেম · আঞ্চলিক স্তর পরে"}
+  },
+  "componentsPage": {
+    "metadata": {
+      "title": "উপাদান",
+      "description": "সরাসরি উদাহরণ ও বাস্তবায়ন নির্দেশিকাসহ ভারতীয় ডিজিটাল পণ্যের জন্য সহজলভ্য ও মানিয়ে নেওয়া যায় এমন উপাদান।"
+    },
+    "hero": {
+      "eyebrow": "উপাদান কর্মশালা",
+      "title": "নির্মাণের ভিত্তি,",
+      "titleAccent": "ভারতীয় ছন্দে।",
+      "description": "বহুভাষিক ও জনসাধারণের ব্যবহারের জন্য প্রস্তুত নিয়ন্ত্রণ। লিপি, ঘনত্ব, রং ও সাংস্কৃতিক প্রকাশ প্রসঙ্গ অনুযায়ী বদলালেও আচরণ ও অর্থ স্থির থাকে।",
+      "back": "সারসংক্ষেপে ফিরুন",
+      "patterns": "প্যাটার্ন দেখুন"
+    },
+    "summary": {
+      "label": "Catalogue summary",
+      "groups": "component groups",
+      "primitives": "documented primitives",
+      "languages": "supported languages",
+      "foundation": "shared foundation",
+      "caption": "One component grammar, prepared for many scripts and product contexts."
+    },
+    "foundation": {
+      "eyebrow": "The stable layer",
+      "title": "অলংকরণ বদলালেও অর্থ বদলায় না।",
+      "items": {
+        "behaviour": {
+          "title": "Behaviour first",
+          "text": "Keyboard, focus, validation, and status remain predictable."
+        },
+        "script": {
+          "title": "Script ready",
+          "text": "Controls grow, wrap, and read naturally across Indian scripts."
+        },
+        "context": {
+          "title": "Contextual expression",
+          "text": "Colour and geometry add character without changing meaning."
+        }
+      }
+    },
+    "catalogue": {
+      "general": {
+        "copied": "Copied",
+        "copyFailed": "Copy failed",
+        "copy": "Copy",
+        "liveComponent": "Live component",
+        "copyExample": "Copy {name} example",
+        "componentGroup": "Component group",
+        "categoriesLabel": "Component categories",
+        "onThisPage": "On this page"
+      },
+      "categories": {
+        "actions": {
+          "title": "Actions",
+          "description": "Use one clear primary action per region. Secondary and tertiary actions preserve hierarchy without hiding available choices."
+        },
+        "feedback": {
+          "title": "Feedback",
+          "description": "Pair colour with text and iconography. Use alerts for messages that need context and badges for compact, persistent status."
+        },
+        "forms": {
+          "title": "Forms",
+          "description": "Visible labels, persistent help, native autofill hints, and clear grouping help forms work across scripts and input methods."
+        },
+        "data": {
+          "title": "Data display",
+          "description": "Preserve table semantics on larger screens and provide an intentionally structured card representation when the available space becomes narrow."
+        },
+        "disclosure": {
+          "title": "Disclosure",
+          "description": "Accordions shorten supporting material without hiding a task’s essential requirements or primary decision."
+        },
+        "overlays": {
+          "title": "Overlays",
+          "description": "Reserve modal dialogs for decisions that genuinely interrupt the page. Keep the safe action easy to find and always return focus to the trigger."
+        }
+      },
+      "actions": {
+        "variants": "Variants",
+        "continue": "Continue",
+        "saveDraft": "Save draft",
+        "learnMore": "Learn more",
+        "remove": "Remove",
+        "notifications": "View notifications",
+        "states": "States",
+        "savingDraft": "Saving draft",
+        "saving": "Saving",
+        "disabledReason": "Complete the required fields first.",
+        "submit": "Submit",
+        "notes": {
+          "useTitle": "Use",
+          "useText": "For navigation, submission, confirmation, or a direct interface action.",
+          "avoidTitle": "Avoid",
+          "avoidText": "Multiple primary buttons competing within the same decision area.",
+          "accessibilityTitle": "Accessibility",
+          "accessibilityText": "Icon-only actions require a specific accessible name."
+        }
+      },
+      "feedback": {
+        "beforeTitle": "Before you begin",
+        "beforeText": "Keep your reference number nearby.",
+        "savedTitle": "Draft saved",
+        "savedText": "You can safely return to this work later.",
+        "checkTitle": "Check the document",
+        "checkText": "The uploaded scan is difficult to read.",
+        "failedTitle": "Submission failed",
+        "failedText": "Nothing was sent. Check your connection and try again.",
+        "statusExamples": "Status badge examples",
+        "statuses": {
+          "approved": "Approved",
+          "inReview": "In review",
+          "actionNeeded": "Action needed",
+          "notAccepted": "Not accepted",
+          "information": "Information"
+        }
+      },
+      "forms": {
+        "savedMessage": "Example saved locally for this preview.",
+        "exampleTitle": "Form component example",
+        "fullName": "Full name",
+        "nameHint": "Use the spelling shown on your supporting document.",
+        "namePlaceholder": "Name in your preferred script",
+        "preferredLanguage": "Preferred language",
+        "contactLegend": "How should we contact you?",
+        "email": "Email",
+        "phone": "Phone",
+        "context": "Additional context",
+        "contextHelp": "Write in any supported language.",
+        "reviewLabel": "I reviewed the information above",
+        "reviewDescription": "This example does not submit or store personal data.",
+        "saveExample": "Save example"
+      },
+      "data": {
+        "reference": "Reference",
+        "request": "Request",
+        "updated": "Updated",
+        "status": "Status",
+        "caption": "Recent design system requests",
+        "records": {
+          "grant": "Craft documentation grant",
+          "dateOne": "28 Nov 2026",
+          "review": "Language resource review",
+          "dateTwo": "30 Nov 2026",
+          "archive": "Archive image request",
+          "dateThree": "1 Dec 2026"
+        }
+      },
+      "disclosure": {
+        "whenTitle": "When should I use an accordion?",
+        "whenText": "Use it for optional explanations, definitions, or secondary details. Keep requirements and important warnings visible.",
+        "languageTitle": "Will it work with longer translations?",
+        "languageText": "Yes. Trigger text wraps, spacing uses relative units, and the disclosure icon remains separate from the label."
+      },
+      "overlays": {
+        "open": "Open confirmation example",
+        "title": "Publish this pattern?",
+        "description": "Teams will be able to use it immediately after publishing.",
+        "check": "Check the guidance, accessibility notes, and implementation example before making the pattern available.",
+        "keepEditing": "Keep editing",
+        "publish": "Publish pattern"
+      }
+    },
+    "footer": {
+      "description": "এই উদাহরণে পণ্য দলের জন্য থাকা একই উপাদান ব্যবহার করা হয়েছে। দৃশ্যশৈলী ও সাংস্কৃতিক স্তরজুড়ে আচরণ ও অর্থ একই থাকে।",
+      "tagline": "সহজলভ্য ভিত্তি · মানিয়ে নেওয়া প্রকাশ"
+    }
+  },
   "help": {
     "searchHelp": "সহায়তা নিবন্ধ খুঁজুন",
     "searchPlaceholder": "সহায়তা খুঁজুন…",

@@ -139,6 +139,286 @@
     "baisakhi": "बैसाखी",
     "durgaPuja": "दुर्गा पूजा"
   },
+  "home": {
+    "metadata": {
+      "title": "भारतीय डिज़ाइन स्कैफोल्ड",
+      "description": "भारतीय डिजिटल उत्पादों के लिए एक जीवंत डिज़ाइन आधार: सुलभ घटक, सांस्कृतिक संदर्भ, अनुकूल थीम और कार्यान्वयन के लिए तैयार नींव।"
+    },
+    "hero": {
+      "eyebrow": "भारतीय डिजिटल उत्पादों के लिए एक जीवंत आधार",
+      "title": "डिज़ाइन करें",
+      "titleEmphasis": "संदर्भ के साथ।",
+      "description": "एक अनुकूल और कार्यान्वयन-तैयार आधार, जो सुलभता, बहुभाषी शिल्प, सांस्कृतिक शोध, घटकों और समकालीन भारतीय दृश्य अभिव्यक्ति को जोड़ता है।",
+      "explore": "सिस्टम देखें",
+      "tryStudio": "थीम स्टूडियो आज़माएँ",
+      "specimenLabel": "बहुभाषी टाइप नमूना",
+      "starterLocales": "आरंभिक भाषाएँ",
+      "expressionLevels": "अभिव्यक्ति स्तर",
+      "festivalLayers": "त्योहार परतें"
+    },
+    "foundations": {
+      "eyebrow": "आधार",
+      "title": "पिक्सेल के पीछे के सिद्धांत",
+      "description": "एक साझा केंद्रीय सिस्टम टीमों को निरंतरता देता है। अनुकूल परतें अर्थ या व्यवहार बदले बिना रूप बदलने देती हैं।",
+      "items": {
+        "language": {
+          "title": "लेआउट से पहले भाषा",
+          "text": "टाइपोग्राफी, अंतराल और सामग्री पैटर्न भारतीय लिपियों में परखे जाते हैं—अंग्रेज़ी के बाद जोड़े नहीं जाते।"
+        },
+        "context": {
+          "title": "संदर्भ, केवल सजावट नहीं",
+          "text": "क्षेत्रीय और ऐतिहासिक संदर्भ कारण और स्रोत के साथ आते हैं। अलंकरण पदानुक्रम को सहारा देता है, उसकी जगह नहीं लेता।"
+        },
+        "accessible": {
+          "title": "मूल रूप से सुलभ",
+          "text": "कीबोर्ड उपयोग, कंट्रास्ट, गति प्राथमिकताएँ, पठनीय घनत्व और मजबूत घटक स्थिर आधार बनाते हैं।"
+        }
+      }
+    },
+    "components": {
+      "eyebrow": "घटक कार्यशाला",
+      "title": "स्थिर व्यवहार, लचीली अभिव्यक्ति",
+      "description": "घटक अर्थपूर्ण टोकन से रंग, घनत्व, लिपि और दृश्य चरित्र लेते हैं। टीमें CSS, React घटक या Tailwind नियम अपना सकती हैं।",
+      "demo": {
+        "saved": "आपका आवेदन सहेजा गया है",
+        "savedDescription": "तैयार होने पर आगे बढ़ें। अभी कोई जानकारी जमा नहीं हुई है।",
+        "buttonLabel": "बटन के उदाहरण",
+        "primary": "मुख्य कार्रवाई",
+        "secondary": "द्वितीयक कार्रवाई",
+        "text": "टेक्स्ट कार्रवाई"
+      },
+      "colourRoles": "अर्थपूर्ण रंग भूमिकाएँ",
+      "swatches": {
+        "warm": "कार्रवाई / गर्म",
+        "information": "जानकारी",
+        "success": "सफलता",
+        "attention": "ध्यान"
+      }
+    },
+    "atlas": {
+      "eyebrow": "जीवंत संग्रह",
+      "title": "डिज़ाइन एटलस",
+      "description": "ऐतिहासिक संदर्भ सीखने की सामग्री हैं—एक सपाट ‘भारतीय शैली’ नहीं। राज्य और क्षेत्रीय एटलस बाद में जोड़े जा सकते हैं।",
+      "eras": {
+        "inscription": {
+          "time": "लगभग 250 ईसा पूर्व",
+          "title": "अभिलेख और नागरिक स्पष्टता",
+          "text": "स्थायित्व के लिए उकेरे सार्वजनिक संदेश सीधी भाषा, मजबूत पदानुक्रम और सोच-समझकर स्थान देने की सीख देते हैं।"
+        },
+        "manuscripts": {
+          "time": "12वीं–18वीं सदी",
+          "title": "पांडुलिपि प्रणालियाँ",
+          "text": "हाशिए, पृष्ठ, शीर्ष संकेत और चित्रित विराम घनी जानकारी के लिए उपयोगी संपादकीय संरचना देते हैं।"
+        },
+        "print": {
+          "time": "19वीं–20वीं सदी",
+          "title": "अनेक लिपियों में मुद्रण",
+          "text": "अख़बार, टिकट, कैलेंडर और पैकेजिंग लिपि, संख्या और रंग संतुलित करने के व्यावहारिक तरीके दिखाते हैं।"
+        },
+        "today": {
+          "time": "आज",
+          "title": "एक सिस्टम, अनेक संदर्भ",
+          "text": "यह आधार उन सीखों को टोकन, घटकों, सामग्री मार्गदर्शन और अनुकूल उत्पाद पैटर्न में बदलता है।"
+        }
+      }
+    },
+    "patterns": {
+      "eyebrow": "पैटर्न और टेम्पलेट",
+      "title": "उपयोगी शुरुआत, कठोर स्क्रीन नहीं",
+      "description": "उत्पाद की खास ज़रूरतों के लिए जगह रखते हुए प्रमाणित नेविगेशन, फ़ॉर्म, कार्य प्रवाह, सामग्री पृष्ठ और डैशबोर्ड जोड़ें।",
+      "guided": {
+        "title": "मार्गदर्शित कार्य प्रवाह",
+        "text": "स्पष्ट स्थिति, एक समय में एक निर्णय और अनिश्चितता कम करने वाली भाषा।"
+      },
+      "editorial": {
+        "title": "संपादकीय व्याख्या",
+        "text": "सारांश, उदाहरण और बहुभाषी पढ़ने की जगह के साथ विस्तृत मार्गदर्शन।"
+      },
+      "explore": "सभी पैटर्न देखें"
+    },
+    "production": {
+      "eyebrow": "अपने तकनीकी ढाँचे के अनुसार चुनें",
+      "title": "संदर्भ से उत्पादन तक",
+      "description": "केवल टोकन से शुरू करें, सुलभ मार्कअप कॉपी करें या पूरी घटक परत अपनाएँ। सिस्टम को हिस्सों में सीखा जा सकता है।",
+      "formatsLabel": "समर्थित कार्यान्वयन प्रारूप",
+      "cssVariables": "CSS वेरिएबल",
+      "reactComponents": "React घटक",
+      "tailwindTokens": "Tailwind टोकन",
+      "localePatterns": "भाषा पैटर्न",
+      "examples": "मौजूदा उदाहरण देखें",
+      "readAtlas": "एटलस पढ़ें"
+    },
+    "footer": {
+      "description": "भारतीय डिज़ाइन स्कैफोल्ड एक विकसित होता डिज़ाइन आधार है। सांस्कृतिक संदर्भों पर शोध हो, स्रोत दिए जाएँ और संबंधित समुदायों के साथ समीक्षा की जाए।",
+      "scope": "केंद्रीय सिस्टम · क्षेत्रीय परतें बाद में"
+    }
+  },
+  "componentsPage": {
+    "metadata": {
+      "title": "घटक",
+      "description": "भारतीय डिजिटल उत्पादों के लिए सुलभ और अनुकूलनीय घटक, जीवंत उदाहरणों और कार्यान्वयन मार्गदर्शन सहित।"
+    },
+    "hero": {
+      "eyebrow": "घटक कार्यशाला",
+      "title": "निर्माण के आधार,",
+      "titleAccent": "भारतीय लय के साथ।",
+      "description": "बहुभाषी और सार्वजनिक उपयोग के लिए तैयार नियंत्रण। लिपि, घनत्व, रंग और सांस्कृतिक अभिव्यक्ति संदर्भ के अनुसार बदलते हैं, जबकि उनका व्यवहार और अर्थ स्थिर रहता है।",
+      "back": "अवलोकन पर वापस जाएँ",
+      "patterns": "पैटर्न देखें"
+    },
+    "summary": {
+      "label": "Catalogue summary",
+      "groups": "component groups",
+      "primitives": "documented primitives",
+      "languages": "supported languages",
+      "foundation": "shared foundation",
+      "caption": "One component grammar, prepared for many scripts and product contexts."
+    },
+    "foundation": {
+      "eyebrow": "The stable layer",
+      "title": "अलंकरण बदलने पर भी अर्थ नहीं बदलता।",
+      "items": {
+        "behaviour": {
+          "title": "Behaviour first",
+          "text": "Keyboard, focus, validation, and status remain predictable."
+        },
+        "script": {
+          "title": "Script ready",
+          "text": "Controls grow, wrap, and read naturally across Indian scripts."
+        },
+        "context": {
+          "title": "Contextual expression",
+          "text": "Colour and geometry add character without changing meaning."
+        }
+      }
+    },
+    "catalogue": {
+      "general": {
+        "copied": "Copied",
+        "copyFailed": "Copy failed",
+        "copy": "Copy",
+        "liveComponent": "Live component",
+        "copyExample": "Copy {name} example",
+        "componentGroup": "Component group",
+        "categoriesLabel": "Component categories",
+        "onThisPage": "On this page"
+      },
+      "categories": {
+        "actions": {
+          "title": "Actions",
+          "description": "Use one clear primary action per region. Secondary and tertiary actions preserve hierarchy without hiding available choices."
+        },
+        "feedback": {
+          "title": "Feedback",
+          "description": "Pair colour with text and iconography. Use alerts for messages that need context and badges for compact, persistent status."
+        },
+        "forms": {
+          "title": "Forms",
+          "description": "Visible labels, persistent help, native autofill hints, and clear grouping help forms work across scripts and input methods."
+        },
+        "data": {
+          "title": "Data display",
+          "description": "Preserve table semantics on larger screens and provide an intentionally structured card representation when the available space becomes narrow."
+        },
+        "disclosure": {
+          "title": "Disclosure",
+          "description": "Accordions shorten supporting material without hiding a task’s essential requirements or primary decision."
+        },
+        "overlays": {
+          "title": "Overlays",
+          "description": "Reserve modal dialogs for decisions that genuinely interrupt the page. Keep the safe action easy to find and always return focus to the trigger."
+        }
+      },
+      "actions": {
+        "variants": "Variants",
+        "continue": "Continue",
+        "saveDraft": "Save draft",
+        "learnMore": "Learn more",
+        "remove": "Remove",
+        "notifications": "View notifications",
+        "states": "States",
+        "savingDraft": "Saving draft",
+        "saving": "Saving",
+        "disabledReason": "Complete the required fields first.",
+        "submit": "Submit",
+        "notes": {
+          "useTitle": "Use",
+          "useText": "For navigation, submission, confirmation, or a direct interface action.",
+          "avoidTitle": "Avoid",
+          "avoidText": "Multiple primary buttons competing within the same decision area.",
+          "accessibilityTitle": "Accessibility",
+          "accessibilityText": "Icon-only actions require a specific accessible name."
+        }
+      },
+      "feedback": {
+        "beforeTitle": "Before you begin",
+        "beforeText": "Keep your reference number nearby.",
+        "savedTitle": "Draft saved",
+        "savedText": "You can safely return to this work later.",
+        "checkTitle": "Check the document",
+        "checkText": "The uploaded scan is difficult to read.",
+        "failedTitle": "Submission failed",
+        "failedText": "Nothing was sent. Check your connection and try again.",
+        "statusExamples": "Status badge examples",
+        "statuses": {
+          "approved": "Approved",
+          "inReview": "In review",
+          "actionNeeded": "Action needed",
+          "notAccepted": "Not accepted",
+          "information": "Information"
+        }
+      },
+      "forms": {
+        "savedMessage": "Example saved locally for this preview.",
+        "exampleTitle": "Form component example",
+        "fullName": "Full name",
+        "nameHint": "Use the spelling shown on your supporting document.",
+        "namePlaceholder": "Name in your preferred script",
+        "preferredLanguage": "Preferred language",
+        "contactLegend": "How should we contact you?",
+        "email": "Email",
+        "phone": "Phone",
+        "context": "Additional context",
+        "contextHelp": "Write in any supported language.",
+        "reviewLabel": "I reviewed the information above",
+        "reviewDescription": "This example does not submit or store personal data.",
+        "saveExample": "Save example"
+      },
+      "data": {
+        "reference": "Reference",
+        "request": "Request",
+        "updated": "Updated",
+        "status": "Status",
+        "caption": "Recent design system requests",
+        "records": {
+          "grant": "Craft documentation grant",
+          "dateOne": "28 Nov 2026",
+          "review": "Language resource review",
+          "dateTwo": "30 Nov 2026",
+          "archive": "Archive image request",
+          "dateThree": "1 Dec 2026"
+        }
+      },
+      "disclosure": {
+        "whenTitle": "When should I use an accordion?",
+        "whenText": "Use it for optional explanations, definitions, or secondary details. Keep requirements and important warnings visible.",
+        "languageTitle": "Will it work with longer translations?",
+        "languageText": "Yes. Trigger text wraps, spacing uses relative units, and the disclosure icon remains separate from the label."
+      },
+      "overlays": {
+        "open": "Open confirmation example",
+        "title": "Publish this pattern?",
+        "description": "Teams will be able to use it immediately after publishing.",
+        "check": "Check the guidance, accessibility notes, and implementation example before making the pattern available.",
+        "keepEditing": "Keep editing",
+        "publish": "Publish pattern"
+      }
+    },
+    "footer": {
+      "description": "इन उदाहरणों में वही घटक हैं जो उत्पाद टीमों के लिए उपलब्ध हैं। दृश्य शैलियों और सांस्कृतिक परतों में व्यवहार और अर्थ एक समान रहते हैं।",
+      "tagline": "सुलभ आधार · अनुकूलनीय अभिव्यक्ति"
+    }
+  },
   "help": {
     "searchHelp": "सहायता लेख खोजें",
     "searchPlaceholder": "सहायता खोजें…",

@@ -139,6 +139,286 @@
     "baisakhi": "ਵਿਸਾਖੀ",
     "durgaPuja": "ਦੁਰਗਾ ਪੂਜਾ"
   },
+  "home": {
+    "metadata": {
+      "title": "ਭਾਰਤੀ ਡਿਜ਼ਾਈਨ ਸਕੈਫੋਲਡ",
+      "description": "ਭਾਰਤੀ ਡਿਜ਼ਿਟਲ ਉਤਪਾਦਾਂ ਲਈ ਜੀਵੰਤ ਡਿਜ਼ਾਈਨ ਆਧਾਰ: ਪਹੁੰਚਯੋਗ ਹਿੱਸੇ, ਸੱਭਿਆਚਾਰਕ ਸੰਦਰਭ, ਢਲਣਯੋਗ ਥੀਮ ਅਤੇ ਲਾਗੂ ਕਰਨ ਲਈ ਤਿਆਰ ਨੀਂਹ।"
+    },
+    "hero": {
+      "eyebrow": "ਭਾਰਤੀ ਡਿਜ਼ਿਟਲ ਉਤਪਾਦਾਂ ਲਈ ਜੀਵੰਤ ਆਧਾਰ",
+      "title": "ਡਿਜ਼ਾਈਨ ਕਰੋ",
+      "titleEmphasis": "ਸੰਦਰਭ ਨਾਲ।",
+      "description": "ਪਹੁੰਚਯੋਗਤਾ, ਬਹੁਭਾਸ਼ੀ ਕਲਾ, ਸੱਭਿਆਚਾਰਕ ਖੋਜ, ਹਿੱਸਿਆਂ ਅਤੇ ਸਮਕਾਲੀ ਭਾਰਤੀ ਦ੍ਰਿਸ਼ ਪ੍ਰਗਟਾਵੇ ਨੂੰ ਜੋੜਦਾ ਢਲਣਯੋਗ, ਲਾਗੂਕਰਨ-ਤਿਆਰ ਆਧਾਰ।",
+      "explore": "ਸਿਸਟਮ ਵੇਖੋ",
+      "tryStudio": "ਥੀਮ ਸਟੂਡੀਓ ਅਜ਼ਮਾਓ",
+      "specimenLabel": "ਬਹੁਭਾਸ਼ੀ ਅੱਖਰ ਨਮੂਨਾ",
+      "starterLocales": "ਸ਼ੁਰੂਆਤੀ ਭਾਸ਼ਾਵਾਂ",
+      "expressionLevels": "ਪ੍ਰਗਟਾਵੇ ਦੇ ਪੱਧਰ",
+      "festivalLayers": "ਤਿਉਹਾਰੀ ਪਰਤਾਂ"
+    },
+    "foundations": {
+      "eyebrow": "ਨੀਂਹ",
+      "title": "ਪਿਕਸਲਾਂ ਪਿੱਛੇ ਦੇ ਸਿਧਾਂਤ",
+      "description": "ਸਾਂਝਾ ਕੇਂਦਰੀ ਸਿਸਟਮ ਟੀਮਾਂ ਨੂੰ ਇਕਸਾਰਤਾ ਦਿੰਦਾ ਹੈ। ਢਲਣਯੋਗ ਪਰਤਾਂ ਅਰਥ ਜਾਂ ਵਿਹਾਰ ਬਦਲੇ ਬਿਨਾਂ ਪ੍ਰਗਟਾਵਾ ਬਦਲਦੀਆਂ ਹਨ।",
+      "items": {
+        "language": {
+          "title": "ਲੇਆਉਟ ਤੋਂ ਪਹਿਲਾਂ ਭਾਸ਼ਾ",
+          "text": "ਅੱਖਰਕਲਾ, ਵਿੱਥ ਅਤੇ ਸਮੱਗਰੀ ਦੇ ਨਮੂਨੇ ਭਾਰਤੀ ਲਿਪੀਆਂ ਵਿੱਚ ਹੀ ਜਾਂਚੇ ਜਾਂਦੇ ਹਨ—ਅੰਗਰੇਜ਼ੀ ਤੋਂ ਬਾਅਦ ਨਹੀਂ ਜੋੜੇ ਜਾਂਦੇ।"
+        },
+        "context": {
+          "title": "ਸੰਦਰਭ, ਸਿਰਫ਼ ਸਜਾਵਟ ਨਹੀਂ",
+          "text": "ਖੇਤਰੀ ਅਤੇ ਇਤਿਹਾਸਕ ਹਵਾਲਿਆਂ ਦਾ ਕਾਰਨ ਅਤੇ ਸਰੋਤ ਹੁੰਦਾ ਹੈ। ਸਜਾਵਟ ਦਰਜੇਬੰਦੀ ਨੂੰ ਸਹਾਰਾ ਦਿੰਦੀ ਹੈ, ਉਸ ਦੀ ਥਾਂ ਨਹੀਂ ਲੈਂਦੀ।"
+        },
+        "accessible": {
+          "title": "ਮੂਲ ਰੂਪ ਵਿੱਚ ਪਹੁੰਚਯੋਗ",
+          "text": "ਕੀਬੋਰਡ ਵਰਤੋਂ, ਰੰਗ-ਫ਼ਰਕ, ਗਤੀ ਪਸੰਦ, ਪੜ੍ਹਨਯੋਗ ਘਣਤਾ ਅਤੇ ਮਜ਼ਬੂਤ ਹਿੱਸੇ ਟਿਕਾਊ ਨੀਂਹ ਬਣਾਉਂਦੇ ਹਨ।"
+        }
+      }
+    },
+    "components": {
+      "eyebrow": "ਹਿੱਸਾ ਵਰਕਸ਼ਾਪ",
+      "title": "ਸਥਿਰ ਵਿਹਾਰ, ਲਚਕੀਲਾ ਪ੍ਰਗਟਾਵਾ",
+      "description": "ਹਿੱਸੇ ਅਰਥਪੂਰਨ ਟੋਕਨਾਂ ਤੋਂ ਰੰਗ, ਘਣਤਾ, ਲਿਪੀ ਅਤੇ ਦ੍ਰਿਸ਼ ਸੁਭਾਅ ਲੈਂਦੇ ਹਨ। ਟੀਮਾਂ CSS, React ਹਿੱਸੇ ਜਾਂ Tailwind ਢੰਗ ਵਰਤ ਸਕਦੀਆਂ ਹਨ।",
+      "demo": {
+        "saved": "ਤੁਹਾਡੀ ਅਰਜ਼ੀ ਸੰਭਾਲੀ ਗਈ ਹੈ",
+        "savedDescription": "ਤਿਆਰ ਹੋਣ ਤੇ ਅੱਗੇ ਵਧੋ। ਹਾਲੇ ਕੋਈ ਜਾਣਕਾਰੀ ਜਮ੍ਹਾਂ ਨਹੀਂ ਹੋਈ।",
+        "buttonLabel": "ਬਟਨ ਉਦਾਹਰਨਾਂ",
+        "primary": "ਮੁੱਖ ਕਾਰਵਾਈ",
+        "secondary": "ਦੂਜੀ ਕਾਰਵਾਈ",
+        "text": "ਲਿਖਤ ਕਾਰਵਾਈ"
+      },
+      "colourRoles": "ਅਰਥਪੂਰਨ ਰੰਗ ਭੂਮਿਕਾਵਾਂ",
+      "swatches": {
+        "warm": "ਕਾਰਵਾਈ / ਨਿੱਘ",
+        "information": "ਜਾਣਕਾਰੀ",
+        "success": "ਸਫਲਤਾ",
+        "attention": "ਧਿਆਨ"
+      }
+    },
+    "atlas": {
+      "eyebrow": "ਜੀਵੰਤ ਸੰਗ੍ਰਹਿ",
+      "title": "ਡਿਜ਼ਾਈਨ ਐਟਲਸ",
+      "description": "ਇਤਿਹਾਸਕ ਹਵਾਲੇ ਸਿੱਖਣ ਦੀ ਸਮੱਗਰੀ ਵਜੋਂ ਹਨ—ਇੱਕੋ ਸਮਤਲ ‘ਭਾਰਤੀ ਸ਼ੈਲੀ’ ਵਜੋਂ ਨਹੀਂ। ਰਾਜ ਅਤੇ ਖੇਤਰੀ ਐਟਲਸ ਬਾਅਦ ਵਿੱਚ ਜੋੜੇ ਜਾ ਸਕਦੇ ਹਨ।",
+      "eras": {
+        "inscription": {
+          "time": "ਲਗਭਗ 250 ਈ.ਪੂ.",
+          "title": "ਸ਼ਿਲਾਲੇਖ ਅਤੇ ਨਾਗਰਿਕ ਸਪਸ਼ਟਤਾ",
+          "text": "ਲੰਮੇ ਸਮੇਂ ਲਈ ਉੱਕਰੇ ਜਨਤਕ ਸੁਨੇਹੇ ਸਿੱਧੀ ਭਾਸ਼ਾ, ਮਜ਼ਬੂਤ ਦਰਜਾ ਅਤੇ ਸੋਚੀ-ਸਮਝੀ ਥਾਂ ਦਾ ਸੰਕੇਤ ਦਿੰਦੇ ਹਨ।"
+        },
+        "manuscripts": {
+          "time": "12ਵੀਂ–18ਵੀਂ ਸਦੀ",
+          "title": "ਹੱਥਲਿਖਤ ਪ੍ਰਣਾਲੀਆਂ",
+          "text": "ਹਾਸ਼ੀਏ, ਪੱਤਰੇ, ਸਿਰਲੇਖ ਚਿੰਨ੍ਹ ਅਤੇ ਚਿੱਤਰਿਤ ਵਿਰਾਮ ਸੰਘਣੀ ਜਾਣਕਾਰੀ ਲਈ ਲਾਭਦਾਇਕ ਸੰਪਾਦਕੀ ਢਾਂਚਾ ਦਿੰਦੇ ਹਨ।"
+        },
+        "print": {
+          "time": "19ਵੀਂ–20ਵੀਂ ਸਦੀ",
+          "title": "ਕਈ ਲਿਪੀਆਂ ਵਿੱਚ ਛਪਾਈ",
+          "text": "ਅਖ਼ਬਾਰ, ਟਿਕਟਾਂ, ਕੈਲੰਡਰ ਅਤੇ ਪੈਕੇਜਿੰਗ ਲਿਪੀ, ਅੰਕ ਅਤੇ ਰੰਗ ਨੂੰ ਸੰਤੁਲਿਤ ਕਰਨ ਦੇ ਵਰਤੋਂਯੋਗ ਰਸਤੇ ਦਿਖਾਉਂਦੇ ਹਨ।"
+        },
+        "today": {
+          "time": "ਅੱਜ",
+          "title": "ਇੱਕ ਸਿਸਟਮ, ਕਈ ਸੰਦਰਭ",
+          "text": "ਇਹ ਆਧਾਰ ਉਨ੍ਹਾਂ ਸਿੱਖਿਆਵਾਂ ਨੂੰ ਟੋਕਨਾਂ, ਹਿੱਸਿਆਂ, ਸਮੱਗਰੀ ਮਾਰਗਦਰਸ਼ਨ ਅਤੇ ਢਲਣਯੋਗ ਉਤਪਾਦ ਨਮੂਨਿਆਂ ਵਿੱਚ ਬਦਲਦਾ ਹੈ।"
+        }
+      }
+    },
+    "patterns": {
+      "eyebrow": "ਨਮੂਨੇ ਅਤੇ ਟੈਂਪਲੇਟ",
+      "title": "ਲਾਭਦਾਇਕ ਸ਼ੁਰੂਆਤਾਂ, ਸਖ਼ਤ ਸਕ੍ਰੀਨਾਂ ਨਹੀਂ",
+      "description": "ਉਤਪਾਦ ਦੀਆਂ ਖ਼ਾਸ ਲੋੜਾਂ ਲਈ ਥਾਂ ਰੱਖਦੇ ਹੋਏ ਪਰਖੀ ਨੈਵੀਗੇਸ਼ਨ, ਫਾਰਮ, ਕਾਰਜ-ਪ੍ਰਵਾਹ, ਸਮੱਗਰੀ ਸਫ਼ੇ ਅਤੇ ਡੈਸ਼ਬੋਰਡ ਜੋੜੋ।",
+      "guided": {
+        "title": "ਮਾਰਗਦਰਸ਼ਿਤ ਕਾਰਜ-ਪ੍ਰਵਾਹ",
+        "text": "ਸਪਸ਼ਟ ਹਾਲਤ, ਇੱਕ ਵੇਲੇ ਇੱਕ ਫ਼ੈਸਲਾ ਅਤੇ ਅਨਿਸ਼ਚਿਤਤਾ ਘਟਾਉਂਦੀ ਭਾਸ਼ਾ।"
+      },
+      "editorial": {
+        "title": "ਸੰਪਾਦਕੀ ਵਿਆਖਿਆ",
+        "text": "ਸਾਰ, ਉਦਾਹਰਨਾਂ ਅਤੇ ਬਹੁਭਾਸ਼ੀ ਪੜ੍ਹਨ ਦੀ ਥਾਂ ਨਾਲ ਵਿਸਤ੍ਰਿਤ ਮਾਰਗਦਰਸ਼ਨ।"
+      },
+      "explore": "ਸਾਰੇ ਨਮੂਨੇ ਵੇਖੋ"
+    },
+    "production": {
+      "eyebrow": "ਆਪਣੀ ਤਕਨੀਕ ਨੂੰ ਢੁੱਕਵਾਂ ਚੁਣੋ",
+      "title": "ਹਵਾਲੇ ਤੋਂ ਉਤਪਾਦਨ ਤੱਕ",
+      "description": "ਸਿਰਫ਼ ਟੋਕਨਾਂ ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ, ਪਹੁੰਚਯੋਗ ਮਾਰਕਅੱਪ ਨਕਲ ਕਰੋ ਜਾਂ ਪੂਰੀ ਹਿੱਸਾ ਪਰਤ ਅਪਣਾਓ। ਸਿਸਟਮ ਨੂੰ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸਿੱਖਿਆ ਜਾ ਸਕਦਾ ਹੈ।",
+      "formatsLabel": "ਸਮਰਥਿਤ ਲਾਗੂਕਰਨ ਰੂਪ",
+      "cssVariables": "CSS ਵੇਰੀਏਬਲ",
+      "reactComponents": "React ਹਿੱਸੇ",
+      "tailwindTokens": "Tailwind ਟੋਕਨ",
+      "localePatterns": "ਭਾਸ਼ਾ ਨਮੂਨੇ",
+      "examples": "ਮੌਜੂਦਾ ਉਦਾਹਰਨਾਂ ਵੇਖੋ",
+      "readAtlas": "ਐਟਲਸ ਪੜ੍ਹੋ"
+    },
+    "footer": {
+      "description": "ਭਾਰਤੀ ਡਿਜ਼ਾਈਨ ਸਕੈਫੋਲਡ ਵਧਦਾ ਹੋਇਆ ਡਿਜ਼ਾਈਨ ਆਧਾਰ ਹੈ। ਸੱਭਿਆਚਾਰਕ ਹਵਾਲਿਆਂ ਦੀ ਖੋਜ, ਸਰੋਤ ਅਤੇ ਉਹਨਾਂ ਨਾਲ ਜੁੜੇ ਭਾਈਚਾਰਿਆਂ ਨਾਲ ਸਮੀਖਿਆ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
+      "scope": "ਕੇਂਦਰੀ ਸਿਸਟਮ · ਖੇਤਰੀ ਪਰਤਾਂ ਬਾਅਦ ਵਿੱਚ"
+    }
+  },
+  "componentsPage": {
+    "metadata": {
+      "title": "ਭਾਗ",
+      "description": "ਜੀਵੰਤ ਉਦਾਹਰਨਾਂ ਅਤੇ ਲਾਗੂ ਕਰਨ ਦੀ ਰਹਿਨੁਮਾਈ ਨਾਲ ਭਾਰਤੀ ਡਿਜ਼ਿਟਲ ਉਤਪਾਦਾਂ ਲਈ ਪਹੁੰਚਯੋਗ ਅਤੇ ਢਲਣਯੋਗ ਭਾਗ।"
+    },
+    "hero": {
+      "eyebrow": "ਭਾਗ ਕਾਰਜਸ਼ਾਲਾ",
+      "title": "ਨਿਰਮਾਣ ਦੇ ਆਧਾਰ,",
+      "titleAccent": "ਭਾਰਤੀ ਲੈਅ ਨਾਲ।",
+      "description": "ਬਹੁਭਾਸ਼ੀ ਅਤੇ ਜਨਤਕ ਵਰਤੋਂ ਲਈ ਤਿਆਰ ਨਿਯੰਤਰਣ। ਲਿਪੀ, ਘਣਤਾ, ਰੰਗ ਅਤੇ ਸੱਭਿਆਚਾਰਕ ਪ੍ਰਗਟਾਵਾ ਸੰਦਰਭ ਅਨੁਸਾਰ ਬਦਲਦੇ ਹਨ, ਪਰ ਵਿਹਾਰ ਅਤੇ ਅਰਥ ਸਥਿਰ ਰਹਿੰਦੇ ਹਨ।",
+      "back": "ਝਲਕ ਵੱਲ ਵਾਪਸ",
+      "patterns": "ਪੈਟਰਨ ਵੇਖੋ"
+    },
+    "summary": {
+      "label": "Catalogue summary",
+      "groups": "component groups",
+      "primitives": "documented primitives",
+      "languages": "supported languages",
+      "foundation": "shared foundation",
+      "caption": "One component grammar, prepared for many scripts and product contexts."
+    },
+    "foundation": {
+      "eyebrow": "The stable layer",
+      "title": "ਸਜਾਵਟ ਬਦਲਣ ਨਾਲ ਅਰਥ ਨਹੀਂ ਬਦਲਦਾ।",
+      "items": {
+        "behaviour": {
+          "title": "Behaviour first",
+          "text": "Keyboard, focus, validation, and status remain predictable."
+        },
+        "script": {
+          "title": "Script ready",
+          "text": "Controls grow, wrap, and read naturally across Indian scripts."
+        },
+        "context": {
+          "title": "Contextual expression",
+          "text": "Colour and geometry add character without changing meaning."
+        }
+      }
+    },
+    "catalogue": {
+      "general": {
+        "copied": "Copied",
+        "copyFailed": "Copy failed",
+        "copy": "Copy",
+        "liveComponent": "Live component",
+        "copyExample": "Copy {name} example",
+        "componentGroup": "Component group",
+        "categoriesLabel": "Component categories",
+        "onThisPage": "On this page"
+      },
+      "categories": {
+        "actions": {
+          "title": "Actions",
+          "description": "Use one clear primary action per region. Secondary and tertiary actions preserve hierarchy without hiding available choices."
+        },
+        "feedback": {
+          "title": "Feedback",
+          "description": "Pair colour with text and iconography. Use alerts for messages that need context and badges for compact, persistent status."
+        },
+        "forms": {
+          "title": "Forms",
+          "description": "Visible labels, persistent help, native autofill hints, and clear grouping help forms work across scripts and input methods."
+        },
+        "data": {
+          "title": "Data display",
+          "description": "Preserve table semantics on larger screens and provide an intentionally structured card representation when the available space becomes narrow."
+        },
+        "disclosure": {
+          "title": "Disclosure",
+          "description": "Accordions shorten supporting material without hiding a task’s essential requirements or primary decision."
+        },
+        "overlays": {
+          "title": "Overlays",
+          "description": "Reserve modal dialogs for decisions that genuinely interrupt the page. Keep the safe action easy to find and always return focus to the trigger."
+        }
+      },
+      "actions": {
+        "variants": "Variants",
+        "continue": "Continue",
+        "saveDraft": "Save draft",
+        "learnMore": "Learn more",
+        "remove": "Remove",
+        "notifications": "View notifications",
+        "states": "States",
+        "savingDraft": "Saving draft",
+        "saving": "Saving",
+        "disabledReason": "Complete the required fields first.",
+        "submit": "Submit",
+        "notes": {
+          "useTitle": "Use",
+          "useText": "For navigation, submission, confirmation, or a direct interface action.",
+          "avoidTitle": "Avoid",
+          "avoidText": "Multiple primary buttons competing within the same decision area.",
+          "accessibilityTitle": "Accessibility",
+          "accessibilityText": "Icon-only actions require a specific accessible name."
+        }
+      },
+      "feedback": {
+        "beforeTitle": "Before you begin",
+        "beforeText": "Keep your reference number nearby.",
+        "savedTitle": "Draft saved",
+        "savedText": "You can safely return to this work later.",
+        "checkTitle": "Check the document",
+        "checkText": "The uploaded scan is difficult to read.",
+        "failedTitle": "Submission failed",
+        "failedText": "Nothing was sent. Check your connection and try again.",
+        "statusExamples": "Status badge examples",
+        "statuses": {
+          "approved": "Approved",
+          "inReview": "In review",
+          "actionNeeded": "Action needed",
+          "notAccepted": "Not accepted",
+          "information": "Information"
+        }
+      },
+      "forms": {
+        "savedMessage": "Example saved locally for this preview.",
+        "exampleTitle": "Form component example",
+        "fullName": "Full name",
+        "nameHint": "Use the spelling shown on your supporting document.",
+        "namePlaceholder": "Name in your preferred script",
+        "preferredLanguage": "Preferred language",
+        "contactLegend": "How should we contact you?",
+        "email": "Email",
+        "phone": "Phone",
+        "context": "Additional context",
+        "contextHelp": "Write in any supported language.",
+        "reviewLabel": "I reviewed the information above",
+        "reviewDescription": "This example does not submit or store personal data.",
+        "saveExample": "Save example"
+      },
+      "data": {
+        "reference": "Reference",
+        "request": "Request",
+        "updated": "Updated",
+        "status": "Status",
+        "caption": "Recent design system requests",
+        "records": {
+          "grant": "Craft documentation grant",
+          "dateOne": "28 Nov 2026",
+          "review": "Language resource review",
+          "dateTwo": "30 Nov 2026",
+          "archive": "Archive image request",
+          "dateThree": "1 Dec 2026"
+        }
+      },
+      "disclosure": {
+        "whenTitle": "When should I use an accordion?",
+        "whenText": "Use it for optional explanations, definitions, or secondary details. Keep requirements and important warnings visible.",
+        "languageTitle": "Will it work with longer translations?",
+        "languageText": "Yes. Trigger text wraps, spacing uses relative units, and the disclosure icon remains separate from the label."
+      },
+      "overlays": {
+        "open": "Open confirmation example",
+        "title": "Publish this pattern?",
+        "description": "Teams will be able to use it immediately after publishing.",
+        "check": "Check the guidance, accessibility notes, and implementation example before making the pattern available.",
+        "keepEditing": "Keep editing",
+        "publish": "Publish pattern"
+      }
+    },
+    "footer": {
+      "description": "ਇਹ ਉਦਾਹਰਨਾਂ ਉਤਪਾਦ ਟੀਮਾਂ ਲਈ ਉਪਲਬਧ ਉਹੀ ਭਾਗ ਵਰਤਦੀਆਂ ਹਨ। ਦ੍ਰਿਸ਼ ਸ਼ੈਲੀਆਂ ਅਤੇ ਸੱਭਿਆਚਾਰਕ ਪਰਤਾਂ ਵਿੱਚ ਵਿਹਾਰ ਅਤੇ ਅਰਥ ਇੱਕਸਾਰ ਰਹਿੰਦੇ ਹਨ।",
+      "tagline": "ਪਹੁੰਚਯੋਗ ਨੀਂਹ · ਢਲਣਯੋਗ ਪ੍ਰਗਟਾਵਾ"
+    }
+  },
   "help": {
     "searchHelp": "ਮਦਦ ਲੇਖ ਖੋਜੋ",
     "searchPlaceholder": "ਮਦਦ ਖੋਜੋ…",

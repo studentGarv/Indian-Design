@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { Bell, Check, Clipboard, Send } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import {
   Accordion,
   AccordionContent,
@@ -36,114 +37,6 @@ type CatalogueCategory = {
   nativeLang: string;
   description: string;
 };
-
-const categories: CatalogueCategory[] = [
-  {
-    id: 'actions',
-    number: '01',
-    title: 'Actions',
-    nativeTitle: 'कार्य',
-    nativeLang: 'hi',
-    description:
-      'Use one clear primary action per region. Secondary and tertiary actions preserve hierarchy without hiding available choices.',
-  },
-  {
-    id: 'feedback',
-    number: '02',
-    title: 'Feedback',
-    nativeTitle: 'প্রতিক্রিয়া',
-    nativeLang: 'bn',
-    description:
-      'Pair colour with text and iconography. Use alerts for messages that need context and badges for compact, persistent status.',
-  },
-  {
-    id: 'forms',
-    number: '03',
-    title: 'Forms',
-    nativeTitle: 'படிவம்',
-    nativeLang: 'ta',
-    description:
-      'Visible labels, persistent help, native autofill hints, and clear grouping help forms work across scripts and input methods.',
-  },
-  {
-    id: 'data-display',
-    number: '04',
-    title: 'Data display',
-    nativeTitle: 'માહિતી',
-    nativeLang: 'gu',
-    description:
-      'Preserve table semantics on larger screens and provide an intentionally structured card representation when the available space becomes narrow.',
-  },
-  {
-    id: 'disclosure',
-    number: '05',
-    title: 'Disclosure',
-    nativeTitle: 'ವಿವರ',
-    nativeLang: 'kn',
-    description:
-      'Accordions shorten supporting material without hiding a task’s essential requirements or primary decision.',
-  },
-  {
-    id: 'overlays',
-    number: '06',
-    title: 'Overlays',
-    nativeTitle: 'ਪੁਸ਼ਟੀ',
-    nativeLang: 'pa',
-    description:
-      'Reserve modal dialogs for decisions that genuinely interrupt the page. Keep the safe action easy to find and always return focus to the trigger.',
-  },
-];
-
-const records: ApplicationRow[] = [
-  {
-    id: 'IN-24018',
-    service: 'Craft documentation grant',
-    updated: '28 Nov 2026',
-    status: 'success',
-    statusLabel: 'Approved',
-  },
-  {
-    id: 'IN-24027',
-    service: 'Language resource review',
-    updated: '30 Nov 2026',
-    status: 'pending',
-    statusLabel: 'In review',
-  },
-  {
-    id: 'IN-24031',
-    service: 'Archive image request',
-    updated: '1 Dec 2026',
-    status: 'warning',
-    statusLabel: 'Action needed',
-  },
-];
-
-const columns: TableColumn<ApplicationRow>[] = [
-  {
-    id: 'id',
-    header: 'Reference',
-    cell: (row) => <code>{row.id}</code>,
-    sortable: true,
-    sortValue: (row) => row.id,
-  },
-  {
-    id: 'service',
-    header: 'Request',
-    cell: (row) => row.service,
-    sortable: true,
-    sortValue: (row) => row.service,
-  },
-  {
-    id: 'updated',
-    header: 'Updated',
-    cell: (row) => row.updated,
-  },
-  {
-    id: 'status',
-    header: 'Status',
-    cell: (row) => <StatusBadge variant={row.status} label={row.statusLabel} />,
-  },
-];
 
 const snippets = {
   button: [
@@ -194,6 +87,7 @@ const snippets = {
 } as const;
 
 function CopySnippet({ targetId }: { targetId: string }) {
+  const t = useTranslations('componentsPage.catalogue');
   const [message, setMessage] = React.useState('');
   const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastMessageRef = React.useRef('');
@@ -221,21 +115,21 @@ function CopySnippet({ targetId }: { targetId: string }) {
 
     try {
       await navigator.clipboard.writeText(text);
-      report('Copied');
+      report(t('general.copied'));
     } catch {
-      report('Copy failed');
+      report(t('general.copyFailed'));
     }
   };
 
   return (
     <span className="catalogue-copy">
       <button type="button" onClick={copy}>
-        {message.startsWith('Copied') ? (
+        {message.startsWith(t('general.copied')) ? (
           <Check aria-hidden="true" />
         ) : (
           <Clipboard aria-hidden="true" />
         )}
-        Copy
+        {t('general.copy')}
       </button>
       <span className="catalogue-copy__status" role="status">
         {message}
@@ -268,6 +162,7 @@ function ComponentSpec({
   children: React.ReactNode;
   code: string;
 }) {
+  const t = useTranslations('componentsPage.catalogue');
   const codeId = 'code-' + name.toLowerCase().replace(/\s+/g, '-');
   const titleId = codeId + '-title';
 
@@ -275,13 +170,13 @@ function ComponentSpec({
     <article className="catalogue-spec" aria-labelledby={titleId}>
       <div className="catalogue-spec__bar">
         <div>
-          <span>Live component</span>
+          <span>{t('general.liveComponent')}</span>
           <h3 id={titleId}>{name}</h3>
         </div>
         <code>{source}</code>
       </div>
       <div className="catalogue-preview">{children}</div>
-      <CodeSnippet id={codeId} label={'Copy ' + name + ' example'}>
+      <CodeSnippet id={codeId} label={t('general.copyExample', { name })}>
         {code}
       </CodeSnippet>
     </article>
@@ -289,6 +184,7 @@ function ComponentSpec({
 }
 
 function CategoryHeading({ category }: { category: CatalogueCategory }) {
+  const t = useTranslations('componentsPage.catalogue');
   return (
     <div className="catalogue-entry__head">
       <span className="catalogue-entry__number" aria-hidden="true">
@@ -298,7 +194,7 @@ function CategoryHeading({ category }: { category: CatalogueCategory }) {
         <p className="catalogue-entry__native">
           <span lang={category.nativeLang}>{category.nativeTitle}</span>
           <span aria-hidden="true">·</span>
-          Component group
+          {t('general.componentGroup')}
         </p>
         <h2 id={category.id + '-title'}>{category.title}</h2>
       </div>
@@ -308,14 +204,114 @@ function CategoryHeading({ category }: { category: CatalogueCategory }) {
 }
 
 export function ComponentCatalogue() {
+  const t = useTranslations('componentsPage.catalogue');
   const [dialogOpen, setDialogOpen] = React.useState(false);
   const [formMessage, setFormMessage] = React.useState('');
   const dialogTriggerRef = React.useRef<HTMLButtonElement>(null);
+  const categories: CatalogueCategory[] = [
+    {
+      id: 'actions',
+      number: '01',
+      title: t('categories.actions.title'),
+      nativeTitle: 'कार्य',
+      nativeLang: 'hi',
+      description: t('categories.actions.description'),
+    },
+    {
+      id: 'feedback',
+      number: '02',
+      title: t('categories.feedback.title'),
+      nativeTitle: 'প্রতিক্রিয়া',
+      nativeLang: 'bn',
+      description: t('categories.feedback.description'),
+    },
+    {
+      id: 'forms',
+      number: '03',
+      title: t('categories.forms.title'),
+      nativeTitle: 'படிவம்',
+      nativeLang: 'ta',
+      description: t('categories.forms.description'),
+    },
+    {
+      id: 'data-display',
+      number: '04',
+      title: t('categories.data.title'),
+      nativeTitle: 'માહિતી',
+      nativeLang: 'gu',
+      description: t('categories.data.description'),
+    },
+    {
+      id: 'disclosure',
+      number: '05',
+      title: t('categories.disclosure.title'),
+      nativeTitle: 'ವಿವರ',
+      nativeLang: 'kn',
+      description: t('categories.disclosure.description'),
+    },
+    {
+      id: 'overlays',
+      number: '06',
+      title: t('categories.overlays.title'),
+      nativeTitle: 'ਪੁਸ਼ਟੀ',
+      nativeLang: 'pa',
+      description: t('categories.overlays.description'),
+    },
+  ];
+  const records: ApplicationRow[] = [
+    {
+      id: 'IN-24018',
+      service: t('data.records.grant'),
+      updated: t('data.records.dateOne'),
+      status: 'success',
+      statusLabel: t('feedback.statuses.approved'),
+    },
+    {
+      id: 'IN-24027',
+      service: t('data.records.review'),
+      updated: t('data.records.dateTwo'),
+      status: 'pending',
+      statusLabel: t('feedback.statuses.inReview'),
+    },
+    {
+      id: 'IN-24031',
+      service: t('data.records.archive'),
+      updated: t('data.records.dateThree'),
+      status: 'warning',
+      statusLabel: t('feedback.statuses.actionNeeded'),
+    },
+  ];
+  const columns: TableColumn<ApplicationRow>[] = [
+    {
+      id: 'id',
+      header: t('data.reference'),
+      cell: (row) => <code>{row.id}</code>,
+      sortable: true,
+      sortValue: (row) => row.id,
+    },
+    {
+      id: 'service',
+      header: t('data.request'),
+      cell: (row) => row.service,
+      sortable: true,
+      sortValue: (row) => row.service,
+    },
+    {
+      id: 'updated',
+      header: t('data.updated'),
+      cell: (row) => row.updated,
+    },
+    {
+      id: 'status',
+      header: t('data.status'),
+      cell: (row) => <StatusBadge variant={row.status} label={row.statusLabel} />,
+    },
+  ];
 
   return (
     <div className="catalogue-layout">
-      <nav className="catalogue-index" aria-label="Component categories">
-        <p>On this page</p>
+      <nav className="catalogue-index" aria-label={t('general.categoriesLabel')}>
+        <p>{t('general.onThisPage')}</p>
         <ol>
           {categories.map((category) => (
             <li key={category.id}>
@@ -334,29 +330,29 @@ export function ComponentCatalogue() {
           <ComponentSpec name="Button" source="components/ui/button.tsx" code={snippets.button}>
             <div className="catalogue-preview--grid">
               <div className="catalogue-variant">
-                <span>Variants</span>
+                <span>{t('actions.variants')}</span>
                 <div className="catalogue-variant__content">
-                  <Button variant="primary">Continue</Button>
-                  <Button variant="secondary">Save draft</Button>
-                  <Button variant="tertiary">Learn more</Button>
-                  <Button variant="destructive">Remove</Button>
-                  <Button variant="icon" aria-label="View notifications">
+                  <Button variant="primary">{t('actions.continue')}</Button>
+                  <Button variant="secondary">{t('actions.saveDraft')}</Button>
+                  <Button variant="tertiary">{t('actions.learnMore')}</Button>
+                  <Button variant="destructive">{t('actions.remove')}</Button>
+                  <Button variant="icon" aria-label={t('actions.notifications')}>
                     <Bell aria-hidden="true" size={18} />
                   </Button>
                 </div>
               </div>
               <div className="catalogue-variant">
-                <span>States</span>
+                <span>{t('actions.states')}</span>
                 <div className="catalogue-variant__content">
-                  <Button variant="primary" loading loadingText="Saving draft">
-                    Saving
+                  <Button variant="primary" loading loadingText={t('actions.savingDraft')}>
+                    {t('actions.saving')}
                   </Button>
                   <Button
                     variant="secondary"
                     disabled
-                    disabledReason="Complete the required fields first."
+                    disabledReason={t('actions.disabledReason')}
                   >
-                    Submit
+                    {t('actions.submit')}
                   </Button>
                 </div>
               </div>
@@ -364,16 +360,16 @@ export function ComponentCatalogue() {
           </ComponentSpec>
           <div className="catalogue-notes">
             <div className="catalogue-note">
-              <strong>Use</strong>
-              <span>For navigation, submission, confirmation, or a direct interface action.</span>
+              <strong>{t('actions.notes.useTitle')}</strong>
+              <span>{t('actions.notes.useText')}</span>
             </div>
             <div className="catalogue-note">
-              <strong>Avoid</strong>
-              <span>Multiple primary buttons competing within the same decision area.</span>
+              <strong>{t('actions.notes.avoidTitle')}</strong>
+              <span>{t('actions.notes.avoidText')}</span>
             </div>
             <div className="catalogue-note">
-              <strong>Accessibility</strong>
-              <span>Icon-only actions require a specific accessible name.</span>
+              <strong>{t('actions.notes.accessibilityTitle')}</strong>
+              <span>{t('actions.notes.accessibilityText')}</span>
             </div>
           </div>
         </section>
@@ -382,25 +378,25 @@ export function ComponentCatalogue() {
           <CategoryHeading category={categories[1]} />
           <ComponentSpec name="Alert" source="components/patterns/Alert.tsx" code={snippets.alert}>
             <div className="catalogue-alerts">
-              <Alert variant="info" title="Before you begin">
-                Keep your reference number nearby.
+              <Alert variant="info" title={t('feedback.beforeTitle')}>
+                {t('feedback.beforeText')}
               </Alert>
-              <Alert variant="success" title="Draft saved">
-                You can safely return to this work later.
+              <Alert variant="success" title={t('feedback.savedTitle')}>
+                {t('feedback.savedText')}
               </Alert>
-              <Alert variant="warning" title="Check the document">
-                The uploaded scan is difficult to read.
+              <Alert variant="warning" title={t('feedback.checkTitle')}>
+                {t('feedback.checkText')}
               </Alert>
-              <Alert variant="error" title="Submission failed">
-                Nothing was sent. Check your connection and try again.
+              <Alert variant="error" title={t('feedback.failedTitle')}>
+                {t('feedback.failedText')}
               </Alert>
             </div>
-            <div className="catalogue-statuses" aria-label="Status badge examples">
-              <StatusBadge variant="success" label="Approved" />
-              <StatusBadge variant="pending" label="In review" />
-              <StatusBadge variant="warning" label="Action needed" />
-              <StatusBadge variant="error" label="Not accepted" />
-              <StatusBadge variant="info" label="Information" />
+            <div className="catalogue-statuses" aria-label={t('feedback.statusExamples')}>
+              <StatusBadge variant="success" label={t('feedback.statuses.approved')} />
+              <StatusBadge variant="pending" label={t('feedback.statuses.inReview')} />
+              <StatusBadge variant="warning" label={t('feedback.statuses.actionNeeded')} />
+              <StatusBadge variant="error" label={t('feedback.statuses.notAccepted')} />
+              <StatusBadge variant="info" label={t('feedback.statuses.information')} />
             </div>
           </ComponentSpec>
         </section>
@@ -415,30 +411,28 @@ export function ComponentCatalogue() {
               method="get"
               onSubmit={(event) => {
                 event.preventDefault();
-                setFormMessage('Example saved locally for this preview.');
+                setFormMessage(t('forms.savedMessage'));
               }}
             >
               <h3 id="demo-form-title" className="sr-only">
-                Form component example
+                {t('forms.exampleTitle')}
               </h3>
               <div className="catalogue-form__row">
                 <div className="catalogue-field">
-                  <label htmlFor="catalogue-name">Full name</label>
-                  <small id="catalogue-name-hint">
-                    Use the spelling shown on your supporting document.
-                  </small>
+                  <label htmlFor="catalogue-name">{t('forms.fullName')}</label>
+                  <small id="catalogue-name-hint">{t('forms.nameHint')}</small>
                   <Input
                     id="catalogue-name"
                     name="fullName"
                     autoComplete="name"
                     aria-describedby="catalogue-name-hint"
                     enterKeyHint="next"
-                    placeholder="Name in your preferred script"
+                    placeholder={t('forms.namePlaceholder')}
                     required
                   />
                 </div>
                 <div className="catalogue-field">
-                  <label htmlFor="catalogue-language">Preferred language</label>
+                  <label htmlFor="catalogue-language">{t('forms.preferredLanguage')}</label>
                   <Select
                     id="catalogue-language"
                     name="language"
@@ -458,25 +452,25 @@ export function ComponentCatalogue() {
                   />
                 </div>
               </div>
-              <RadioGroup legend="How should we contact you?" defaultValue="email" name="contact">
-                <RadioGroupItem value="email" label="Email" />
-                <RadioGroupItem value="phone" label="Phone" />
+              <RadioGroup legend={t('forms.contactLegend')} defaultValue="email" name="contact">
+                <RadioGroupItem value="email" label={t('forms.email')} />
+                <RadioGroupItem value="phone" label={t('forms.phone')} />
               </RadioGroup>
               <Textarea
-                label="Additional context"
+                label={t('forms.context')}
                 name="context"
-                helpText="Write in any supported language."
+                helpText={t('forms.contextHelp')}
                 maxLength={280}
                 showCharCount
               />
               <Checkbox
                 name="review"
-                label="I reviewed the information above"
-                description="This example does not submit or store personal data."
+                label={t('forms.reviewLabel')}
+                description={t('forms.reviewDescription')}
               />
               <div className="catalogue-variant__content">
                 <Button variant="primary" type="submit">
-                  <Send aria-hidden="true" size={17} /> Save example
+                  <Send aria-hidden="true" size={17} /> {t('forms.saveExample')}
                 </Button>
                 <p className="catalogue-form__result" role="status">
                   {formMessage}
@@ -490,19 +484,19 @@ export function ComponentCatalogue() {
           <CategoryHeading category={categories[3]} />
           <ComponentSpec name="Table" source="components/ui/table.tsx" code={snippets.table}>
             <Table
-              caption="Recent design system requests"
+              caption={t('data.caption')}
               data={records}
               columns={columns}
               getRowKey={(row) => row.id}
               mobileRenderer={(row) => (
                 <div className="catalogue-mobile-record">
                   <div>
-                    <span>Reference</span>
+                    <span>{t('data.reference')}</span>
                     <code>{row.id}</code>
                   </div>
                   <strong>{row.service}</strong>
                   <div>
-                    <span>Updated</span>
+                    <span>{t('data.updated')}</span>
                     <span>{row.updated}</span>
                   </div>
                   <StatusBadge variant={row.status} label={row.statusLabel} />
@@ -521,18 +515,12 @@ export function ComponentCatalogue() {
           >
             <Accordion type="single" collapsible headingLevel="h3" className="catalogue-disclosure">
               <AccordionItem value="usage">
-                <AccordionTrigger>When should I use an accordion?</AccordionTrigger>
-                <AccordionContent>
-                  Use it for optional explanations, definitions, or secondary details. Keep
-                  requirements and important warnings visible.
-                </AccordionContent>
+                <AccordionTrigger>{t('disclosure.whenTitle')}</AccordionTrigger>
+                <AccordionContent>{t('disclosure.whenText')}</AccordionContent>
               </AccordionItem>
               <AccordionItem value="language">
-                <AccordionTrigger>Will it work with longer translations?</AccordionTrigger>
-                <AccordionContent>
-                  Yes. Trigger text wraps, spacing uses relative units, and the disclosure icon
-                  remains separate from the label.
-                </AccordionContent>
+                <AccordionTrigger>{t('disclosure.languageTitle')}</AccordionTrigger>
+                <AccordionContent>{t('disclosure.languageText')}</AccordionContent>
               </AccordionItem>
             </Accordion>
           </ComponentSpec>
@@ -542,25 +530,24 @@ export function ComponentCatalogue() {
           <CategoryHeading category={categories[5]} />
           <ComponentSpec name="Dialog" source="components/ui/dialog.tsx" code={snippets.dialog}>
             <Button ref={dialogTriggerRef} variant="secondary" onClick={() => setDialogOpen(true)}>
-              Open confirmation example
+              {t('overlays.open')}
             </Button>
             <Dialog
               open={dialogOpen}
               onOpenChange={setDialogOpen}
               triggerRef={dialogTriggerRef}
-              title="Publish this pattern?"
-              description="Teams will be able to use it immediately after publishing."
+              title={t('overlays.title')}
+              description={t('overlays.description')}
             >
               <p className="text-sm text-content-secondary">
-                Check the guidance, accessibility notes, and implementation example before making
-                the pattern available.
+                {t('overlays.check')}
               </p>
               <div className="catalogue-dialog-actions">
                 <Button variant="secondary" onClick={() => setDialogOpen(false)}>
-                  Keep editing
+                  {t('overlays.keepEditing')}
                 </Button>
                 <Button variant="primary" onClick={() => setDialogOpen(false)}>
-                  Publish pattern
+                  {t('overlays.publish')}
                 </Button>
               </div>
             </Dialog>
