@@ -24,6 +24,7 @@ export default defineConfig({
         '**/*.test.{ts,tsx}',
         '**/*.property.test.{ts,tsx}',
         '**/*.stories.{ts,tsx}',
+        'components/design-scaffold/**',
         'lib/i18n/locales/**',
       ],
       thresholds: {
